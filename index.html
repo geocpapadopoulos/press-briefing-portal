@@ -33,7 +33,7 @@ h1{font-family:"Noto Serif",Georgia,serif;font-size:28px;margin:4px 0 2px;font-w
 .cal .d .ct{display:block;font-size:10px;color:var(--mut)}.cal .d.on .ct{color:#dfe5ef}
 .btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 12px;color:var(--ink)}.btn:hover{border-color:var(--navy)}
 .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.full{width:100%;margin-top:10px}
-.bal .row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px;cursor:pointer}.bal .bar{flex:1;height:8px;background:#eef0f4;border-radius:4px;overflow:hidden}.bal .bar i{display:block;height:100%}
+.bal .row{display:flex;align-items:center;gap:8px;margin:4px 0;padding:6px 8px;font-size:13px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(11,37,69,.18);width:100%;min-height:44px;border:1px solid transparent;border-radius:8px;background:none;color:inherit;font-family:inherit;text-align:left;-webkit-appearance:none;appearance:none}.bal .row:hover{background:#f1f4f9;border-color:#d5dceb}.bal .row:active{background:#e3e9f3}.bal .row:focus-visible{outline:2px solid var(--navy);outline-offset:1px}.bal .row.on{background:#eef2f8;border-color:var(--navy);box-shadow:inset 3px 0 0 var(--navy);font-weight:700}.bal .row>*{pointer-events:none}.bal .bar{flex:1;height:8px;background:#eef0f4;border-radius:4px;overflow:hidden}.bal .bar i{display:block;height:100%}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px}.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .dayhead h2{font-family:"Noto Serif",serif;margin:0;font-size:22px}.mut{color:var(--mut);font-size:13px}
@@ -61,7 +61,9 @@ h1{font-family:"Noto Serif",Georgia,serif;font-size:28px;margin:4px 0 2px;font-w
 .drawer .meta b{color:var(--mut);font-weight:600}.drawer h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:20px 0 6px}
 .reb{border-left:4px solid var(--navy);padding:10px 14px;background:#f4f7fc;border-radius:0 10px 10px 0}
 .srcs{padding-left:18px}.srcs li{margin:4px 0}.close{float:right}
-.empty{padding:30px;text-align:center;color:var(--mut);background:var(--paper);border:1px dashed var(--line);border-radius:12px}
+.empty .btn{min-height:44px;touch-action:manipulation;cursor:pointer}.empty{padding:30px;text-align:center;color:var(--mut);background:var(--paper);border:1px dashed var(--line);border-radius:12px}
+.home{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;touch-action:manipulation;font-weight:600;white-space:nowrap}.home:hover,.home:active{background:#ffffff22}.home:focus-visible{outline:2px solid #d9c48f}
+#view{scroll-margin-top:12px}
 [hidden]{display:none!important}.drawer{visibility:hidden}.drawer.on{visibility:visible}
 .sess{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.who{font-size:13px;color:#dfe5ef}
 .sess .out{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 12px}
@@ -79,7 +81,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;color:var(--mut);font-
 <body>
 <header class="mast"><div class="mast-in">
 <div><div class="kicker" id="kicker"></div><h1 id="h1"></h1><p class="sub" id="sub"></p><div class="upd" id="upd"></div></div>
-<div class="sess"><span class="who" id="who" hidden></span><button class="out" id="signout" hidden></button><div class="lang"><button data-l="el" class="on">EL</button><button data-l="en">EN</button></div></div>
+<button type="button" class="home" id="homeBtn">Αρχική σελίδα</button><div class="sess"><span class="who" id="who" hidden></span><button class="out" id="signout" hidden></button><div class="lang"><button data-l="el" class="on">EL</button><button data-l="en">EN</button></div></div>
 </div></header>
 <main class="login" id="login" hidden><div class="lcard">
 <h2 id="lH"></h2><p class="mut" id="lP"></p>
@@ -111,8 +113,8 @@ const TIERS=["VP","MP","MN","N","VN"],NEG=["MN","N","VN"],SEV={VN:0,N:1,MN:2,MP:
 const COL={VP:"var(--vp)",MP:"var(--mp)",MN:"var(--mn)",N:"var(--n)",VN:"var(--vn)"};
 const TL={el:{VP:"Πολύ Θετικό",MP:"Ήπια Θετικό",MN:"Ήπια Αρνητικό",N:"Αρνητικό",VN:"Πολύ Αρνητικό"},en:{VP:"Very Positive",MP:"Mildly Positive",MN:"Mildly Negative",N:"Negative",VN:"Very Negative"}};
 const ENT={"Πρόεδρος Χριστοδουλίδης":"President Christodoulides","Κυβερνητικός Εκπρόσωπος":"Government Spokesperson","Κυβέρνηση / Υπουργικό":"Government / Cabinet"};
-const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Κατάταξη και Αντικρούσεις",sub:"Πίνακας Ειδήσεων της ημέρας.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλοι οι στόχοι",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",allDays:"Όλες οι ημέρες: 10 έως 16 Δεκεμβρίου 2026",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη αντίκρουση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες."},
-en:{kicker:"Daily Press Briefing",h1:"Classification and Rebuttals",sub:"Table of the day's news.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All targets",allT:"All classes",items:"items",pages:"pages",allDays:"All days: 10 to 16 December 2026",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details."}};
+const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Κατάταξη και Αντικρούσεις",sub:"Πίνακας Ειδήσεων της ημέρας.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλα τα Υπουργεία και Κυβερνητικό Έργο",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",allDays:"Όλες οι ημέρες: 10 έως 16 Δεκεμβρίου 2026",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",allMatch:"Εμφάνιση αποτελεσμάτων από όλες τις ημέρες",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη αντίκρουση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},home:"Αρχική σελίδα",foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες."},
+en:{kicker:"Daily Press Briefing",h1:"Classification and Rebuttals",sub:"Table of the day's news.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All Ministries and Government Work",allT:"All classes",items:"items",pages:"pages",allDays:"All days: 10 to 16 December 2026",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",allMatch:"Show results from all days",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},home:"Home",foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details."}};
 const MON={el:["Ιανουαρίου","Φεβρουαρίου","Μαρτίου","Απριλίου","Μαΐου","Ιουνίου","Ιουλίου","Αυγούστου","Σεπτεμβρίου","Οκτωβρίου","Νοεμβρίου","Δεκεμβρίου"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 const WD={el:["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
 const days=DATA.days.slice().sort(function(a,b){return a.date<b.date?-1:1});
@@ -127,19 +129,27 @@ function tgt(t){return S.lang==="en"?(ENT[t]||t):t}
 function title(i){return S.lang==="en"&&i.title_en?i.title_en:i.title_el}
 function tierB(t){return '<span class="tier"><span class="dot" style="background:'+COL[t]+'"></span>'+TL[S.lang][t]+'</span>'}
 function scope(){return S.allDays?all:all.filter(function(i){return i._date===S.date})}
-function filtered(){const q=S.q.trim().toLowerCase();return scope().filter(function(i){
- if(S.topic&&i.topic!==S.topic)return false;if(S.outlet&&i.outlet!==S.outlet)return false;if(S.target&&i.target!==S.target)return false;
+function norm(s){return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ς/g,"σ").replace(/\s+/g," ").trim()}
+function hay(i){return norm([i.title_el,i.title_en,i.summary,i.rebuttal,i.outlet,i.topic,i.target,tgt(i.target),(i.sources||[]).map(function(s){return s.label}).join(" ")].join(" "))}
+function matchF(i){const words=norm(S.q).split(" ").filter(Boolean);
+ if(S.topic&&norm(i.topic)!==norm(S.topic))return false;if(S.outlet&&norm(i.outlet)!==norm(S.outlet))return false;if(S.target&&norm(i.target)!==norm(S.target))return false;
  if(S.tiers.length&&S.tiers.indexOf(i.tier)<0)return false;
- if(q){const h=[i.title_el,i.title_en,i.summary,i.rebuttal,i.outlet,i.topic,i.target].join(" ").toLowerCase();if(h.indexOf(q)<0)return false}return true})}
+ if(words.length){const h=hay(i);for(let k=0;k<words.length;k++)if(h.indexOf(words[k])<0)return false}return true}
+function activeF(){return !!(S.topic||S.outlet||S.target||S.tiers.length||norm(S.q))}
+function filtered(){return scope().filter(matchF)}
+function emptyHtml(reb){const u=U[S.lang];let h='<div class="empty">'+u.none;
+ if(!S.allDays&&activeF()){let n=all.filter(matchF);if(reb)n=n.filter(function(i){return NEG.indexOf(i.tier)>=0});
+  if(n.length)h+='<div style="margin-top:12px"><button type="button" class="btn on" data-allmatch="1">'+u.allMatch+' ('+n.length+')</button></div>'}
+ return h+'</div>'}
 function sorted(list){const k=S.sort,d=S.dir;return list.slice().sort(function(a,b){let x,y;
  if(k==="tier"){x=SEV[a.tier];y=SEV[b.tier]}else if(k==="page"){x=a.page;y=b.page}else if(k==="date"){x=a._date;y=b._date}else if(k==="title"){x=title(a);y=title(b)}else{x=a[k]||"";y=b[k]||""}
  return (x<y?-1:x>y?1:(a._date<b._date?1:-1))*d})}
-function opts(sel,label,key){const vals=Array.from(new Set(all.map(function(i){return i[key]}))).sort();
+function opts(sel,label,key){const vals=Array.from(new Set(all.map(function(i){return i[key]})));if(S[key]&&vals.indexOf(S[key])<0)vals.push(S[key]);vals.sort(function(a,b){return a.localeCompare(b,"el")});
  sel.innerHTML='<option value="">'+esc(label)+'</option>'+vals.map(function(v){return '<option value="'+esc(v)+'"'+(S[key]===v?" selected":"")+'>'+esc(key==="target"?tgt(v):v)+'</option>'}).join("")}
 function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  $("kicker").textContent=u.kicker;$("h1").textContent=u.h1;$("sub").textContent=u.sub;$("upd").textContent=u.upd+fmt(DATA.generated);
  $("calT").textContent=u.cal;$("allBtn").textContent=u.all;$("allBtn").className="btn full"+(S.allDays?" on":"");$("balT").textContent=u.bal;
- $("prev").textContent=u.prev;$("next").textContent=u.next;$("q").placeholder=u.q;$("foot").textContent=u.foot;
+ $("prev").textContent=u.prev;$("next").textContent=u.next;$("q").placeholder=u.q;$("foot").textContent=u.foot;$("homeBtn").textContent=u.home;
  opts($("fTopic"),u.topic,"topic");opts($("fOutlet"),u.outlet,"outlet");opts($("fTarget"),u.target,"target");
  document.querySelectorAll(".lang button").forEach(function(b){b.className=b.dataset.l===S.lang?"on":""});
  const negN=all.filter(function(i){return NEG.indexOf(i.tier)>=0}).length;
@@ -154,7 +164,7 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  $("cal").innerHTML=h;
  const sc=scope();const mx=Math.max(1,sc.length);
  $("bal").innerHTML=TIERS.map(function(t){const n=sc.filter(function(i){return i.tier===t}).length;
-  return '<div class="row" data-tier="'+t+'"><span style="width:118px">'+tierB(t)+'</span><span class="bar"><i style="width:'+(100*n/mx)+'%;background:'+COL[t]+'"></i></span><b style="width:22px;text-align:right">'+n+'</b></div>'}).join("");
+  const sel=S.tiers.length===1&&S.tiers[0]===t;return '<button type="button" class="row'+(sel?" on":"")+'" data-tier="'+t+'" aria-pressed="'+(sel?"true":"false")+'" title="'+esc(TL[S.lang][t])+'"><span style="width:118px">'+tierB(t)+'</span><span class="bar"><i style="width:'+(100*n/mx)+'%;background:'+COL[t]+'"></i></span><b style="width:22px;text-align:right">'+n+'</b></button>'}).join("");
  const di=days.findIndex(function(x){return x.date===S.date});const day=days[di];
  $("dTitle").textContent=S.allDays?u.allDays:fmt(S.date);
  $("dMeta").textContent=S.allDays?(all.length+" "+u.items+" · "+days.length+" "+(S.lang==="el"?"ημέρες":"days")):(day.items.length+" "+u.items+" · "+day.pdf+" · "+day.pages+" "+u.pages);
@@ -163,12 +173,12 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
   return '<button class="chip'+(S.tiers.indexOf(t)>=0?" on":"")+'" data-chip="'+t+'"><span class="dot" style="background:'+COL[t]+'"></span>'+TL[S.lang][t]+' · '+n+'</button>'}).join("");
  const list=sorted(filtered());const v=$("view");
  if(S.tab==="front"){
-  if(!list.length){v.innerHTML='<div class="empty">'+u.none+'</div>';return}
+  if(!list.length){v.innerHTML=emptyHtml();return}
   const cols=[["tier",u.th[0],""],["title",u.th[1],""],["target",u.th[2],"hm"],["topic",u.th[3],"hm"],["outlet",u.th[4],"hm"],["page",u.th[5],"hm"]];if(S.allDays)cols.push(["date",u.th[6],"hm"]);
   v.innerHTML='<table class="tbl"><thead><tr>'+cols.map(function(c){return '<th class="'+c[2]+'" data-sort="'+c[0]+'">'+c[1]+(S.sort===c[0]?(S.dir>0?" ▲":" ▼"):"")+'</th>'}).join("")+'</tr></thead><tbody>'+
   list.map(function(i){return '<tr class="it" data-id="'+esc(i.id)+'"><td>'+tierB(i.tier)+'</td><td><div class="t">'+esc(title(i))+'</div><div class="s">'+esc(i.summary)+'</div></td><td class="hm">'+esc(tgt(i.target))+'</td><td class="hm">'+esc(i.topic)+'</td><td class="hm">'+esc(i.outlet)+'</td><td class="hm">'+esc(i.page)+'</td>'+(S.allDays?'<td class="hm">'+short(i._date)+'</td>':"")+'</tr>'}).join("")+'</tbody></table>'}
  else if(S.tab==="reb"){const ng=list.filter(function(i){return NEG.indexOf(i.tier)>=0});
-  if(!ng.length){v.innerHTML='<div class="empty">'+u.none+'</div>';return}
+  if(!ng.length){v.innerHTML=emptyHtml(true);return}
   v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+COL[i.tier]+'">'+tierB(i.tier)+' <span class="mut">· '+esc(i.outlet)+', '+u.page+' '+esc(i.page)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4><p>'+esc(i.rebuttal||i.summary)+'</p></div>'}).join("")+'</div>'}
  else{const maxD=Math.max.apply(null,days.map(function(d){return d.items.length}));
   const perDay=days.map(function(d){return '<div class="trow" data-d="'+d.date+'"><span>'+short(d.date)+'</span><span class="stack" style="width:'+(100*d.items.length/maxD)+'%">'+TIERS.map(function(t){const n=d.items.filter(function(i){return i.tier===t}).length;return n?'<i title="'+TL[S.lang][t]+': '+n+'" style="flex:'+n+';background:'+COL[t]+'"></i>':""}).join("")+'</span><b>'+d.items.length+'</b></div>'}).join("");
@@ -187,18 +197,20 @@ function openItem(id){const i=all.find(function(x){return x.id===id});if(!i)retu
  if(i.sources&&i.sources.length)h+='<h3>'+u.src+'</h3><ol class="srcs">'+i.sources.map(function(s){return '<li><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>'}).join("")+'</ol>';
  $("drawer").innerHTML=h;$("drawer").classList.add("on");$("ov").classList.add("on");$("closeD").onclick=closeItem;$("closeD").focus()}
 function closeItem(){$("drawer").classList.remove("on");$("ov").classList.remove("on")}
-document.addEventListener("click",function(e){const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f]");if(!t||t.closest("#drawer"))return;
+document.addEventListener("click",function(e){const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch]");if(!t||t.closest("#drawer"))return;
  if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){S.tab=t.dataset.t}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false}
  else if(t.dataset.chip!==undefined){const c=t.dataset.chip;if(!c)S.tiers=[];else{const k=S.tiers.indexOf(c);k>=0?S.tiers.splice(k,1):S.tiers.push(c)}}
- else if(t.dataset.tier){S.tiers=[t.dataset.tier];S.tab="front"}
+ else if(t.dataset.tier){const tr=t.dataset.tier;const was=S.tiers.length===1&&S.tiers[0]===tr;S.tiers=was?[]:[tr];S.tab="front";render();if(window.matchMedia("(max-width:900px)").matches||window.innerWidth<=900){setTimeout(function(){const v=$("view");try{v.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){const top=v.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo(0,Math.max(0,top))}},60)}return}
+ else if(t.dataset.allmatch){S.allDays=true}
  else if(t.dataset.f){S[t.dataset.f]=t.dataset.v;S.allDays=true;S.tab="front"}
  else if(t.dataset.sort){if(S.sort===t.dataset.sort)S.dir=-S.dir;else{S.sort=t.dataset.sort;S.dir=1}}
  else if(t.dataset.id){openItem(t.dataset.id);return}
  render()});
+$("homeBtn").onclick=function(){closeItem();S.q="";S.topic="";S.outlet="";S.target="";S.tiers=[];S.tab="front";S.allDays=false;S.date=days[days.length-1].date;S.sort="tier";S.dir=1;$("q").value="";render();try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}};
 $("allBtn").onclick=function(){S.allDays=!S.allDays;render()};
 $("prev").onclick=function(){const i=days.findIndex(function(x){return x.date===S.date});if(i>0){S.date=days[i-1].date;render()}};
 $("next").onclick=function(){const i=days.findIndex(function(x){return x.date===S.date});if(i<days.length-1){S.date=days[i+1].date;render()}};
-$("q").oninput=function(e){S.q=e.target.value;render();$("q").focus()};
+function onQ(e){S.q=e.target.value;render();$("q").focus()}$("q").oninput=onQ;$("q").addEventListener("search",onQ);
 ["fTopic","fOutlet","fTarget"].forEach(function(id){$(id).onchange=function(e){S[{fTopic:"topic",fOutlet:"outlet",fTarget:"target"}[id]]=e.target.value;render()}});
 $("ov").onclick=closeItem;document.addEventListener("keydown",function(e){if(e.key==="Escape")closeItem()});
 render();
@@ -219,7 +231,7 @@ function paint(){["h","p"].forEach(function(k){$("l"+k.toUpperCase()).textConten
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.dataset.l;window.LOGIN_LANG=lang;paint()})});
 var hash=new URLSearchParams(location.hash.slice(1));var linkErr=hash.get("error_code")||hash.get("error");
 var sb=supabase.createClient(CFG.url,CFG.key,{auth:{flowType:"implicit",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
-function show(v){$("login").hidden=v!=="login";$("loading").hidden=v!=="loading";$("dash").hidden=v!=="dash";$("foot").hidden=v!=="dash"}
+function show(v){$("login").hidden=v!=="login";$("loading").hidden=v!=="loading";$("dash").hidden=v!=="dash";$("foot").hidden=v!=="dash";$("homeBtn").hidden=v!=="dash"}
 function step(c){$("stepE").hidden=c;$("stepC").hidden=!c;if(c)setTimeout(function(){$("code").focus()},50)}
 function errKey(e){var s=((e&&(e.code||e.error_code))||"")+" "+((e&&e.message)||"")+" "+((e&&e.status)||"");s=s.toLowerCase();
  if(s.indexOf("rate")>=0||s.indexOf("429")>=0||s.indexOf("seconds")>=0)return"rate";if(s.indexOf("not authorized")>=0||s.indexOf("smtp")>=0||s.indexOf("sending")>=0)return"mail";
