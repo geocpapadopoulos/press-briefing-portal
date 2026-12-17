@@ -255,6 +255,9 @@ function matchF(i){const words=norm(S.q).split(" ").filter(Boolean);
  if(S.topic&&norm(i.topic)!==norm(S.topic))return false;if(S.outlet&&norm(i.outlet)!==norm(S.outlet))return false;if(S.target&&norm(i.target)!==norm(S.target))return false;
  if(S.tiers.length&&S.tiers.indexOf(i.tier)<0)return false;
  if(words.length){const h=hay(i);for(let k=0;k<words.length;k++)if(h.indexOf(words[k])<0)return false}return true}
+function matchBase(i){const words=norm(S.q).split(" ").filter(Boolean);
+ if(S.topic&&norm(i.topic)!==norm(S.topic))return false;if(S.outlet&&norm(i.outlet)!==norm(S.outlet))return false;if(S.target&&norm(i.target)!==norm(S.target))return false;
+ if(words.length){const h=hay(i);for(let k=0;k<words.length;k++)if(h.indexOf(words[k])<0)return false}return true}
 function activeF(){return !!(S.topic||S.outlet||S.target||S.tiers.length||norm(S.q))}
 function filtered(){return scope().filter(matchF)}
 function emptyHtml(reb){const u=U[S.lang];let h='<div class="empty">'+u.none;
@@ -282,14 +285,15 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
    h+='<button class="d has'+(!S.allDays&&S.date===ds?" on":"")+'" data-d="'+ds+'">'+dd+'<small>'+ng+' '+u.neg+'</small></button>'}
   else h+='<div class="d">'+dd+'</div>'}
  $("cal").innerHTML=h;
- const sc=scope();const mx=Math.max(1,sc.length);
- $("bal").innerHTML=TIERS.map(function(t){const n=sc.filter(function(i){return i.tier===t}).length;
+ const sc=scope();const sb=sc.filter(matchBase);const mx=Math.max(1,sb.length);
+ $("bal").innerHTML=TIERS.map(function(t){const n=sb.filter(function(i){return i.tier===t}).length;
   const sel=S.tiers.length===1&&S.tiers[0]===t;return '<button type="button" class="row'+(sel?" on":"")+'" data-tier="'+t+'" aria-pressed="'+(sel?"true":"false")+'" title="'+esc(TL[S.lang][t])+'"><span style="width:118px">'+tierB(t)+'</span><span class="bar"><i style="width:'+(100*n/mx)+'%;background:'+COL[t]+'"></i></span><b style="width:22px;text-align:right">'+n+'</b></button>'}).join("");
  const di=days.findIndex(function(x){return x.date===S.date});const day=days[di];
  $("dTitle").textContent=S.allDays?u.allDays:fmt(S.date);
- $("dMeta").textContent=S.allDays?(all.length+" "+u.items+" · "+days.length+" "+(S.lang==="el"?"ημέρες":"days")):(day.items.length+" "+u.items+" · "+(day.pages?day.pdf+" · "+day.pages+" "+u.pages:srcName(day.pdf)));
+ const fN=sc.filter(matchF).length;const cnt=activeF()?(fN+" "+(S.lang==="el"?"από":"of")+" "+sc.length+" "+u.items):(sc.length+" "+u.items);
+ $("dMeta").textContent=cnt+(S.allDays?(" · "+days.length+" "+(S.lang==="el"?"ημέρες":"days")):(" · "+(day.pages?day.pdf+" · "+day.pages+" "+u.pages:srcName(day.pdf))));
  $("prev").disabled=S.allDays||di<=0;$("next").disabled=S.allDays||di>=days.length-1;
- $("chips").innerHTML='<button class="chip'+(S.tiers.length?"":" on")+'" data-chip="">'+u.allT+'</button>'+TIERS.map(function(t){const n=sc.filter(function(i){return i.tier===t}).length;
+ $("chips").innerHTML='<button class="chip'+(S.tiers.length?"":" on")+'" data-chip="">'+u.allT+'</button>'+TIERS.map(function(t){const n=sb.filter(function(i){return i.tier===t}).length;
   return '<button class="chip'+(S.tiers.indexOf(t)>=0?" on":"")+'" data-chip="'+t+'"><span class="dot" style="background:'+COL[t]+'"></span>'+TL[S.lang][t]+' · '+n+'</button>'}).join("");
  const list=sorted(filtered());const v=$("view");
  if(S.tab==="front"){
