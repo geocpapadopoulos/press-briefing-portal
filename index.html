@@ -78,6 +78,36 @@ h1{font-family:"Noto Serif",Georgia,serif;font-size:28px;margin:4px 0 2px;font-w
 .lmsg{min-height:20px;margin:14px 0 0;font-size:13.5px}.lmsg.err{color:var(--vn)}.lmsg.ok{color:var(--vp)}
 .loading{text-align:center;padding:60px;color:var(--mut)}
 footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;color:var(--mut);font-size:12px}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.rh b{font-size:12px;letter-spacing:.02em;color:var(--navy)}
+.rh3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rh3 h3{margin:16px 0 8px}
+a.more{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);border-radius:8px;padding:6px 11px;min-height:34px;text-decoration:none;touch-action:manipulation;white-space:nowrap}a.more:hover{background:#163a66}a.more:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.briefmode header.mast,body.briefmode .wrap,body.briefmode #foot,body.briefmode .ov,body.briefmode .drawer{display:none!important}
+#brief{padding:0 0 40px}
+.btop{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--navy);color:#fff;box-shadow:0 2px 8px #0002}
+.bbtn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:7px 13px;min-height:40px;font:600 14px "Noto Sans",sans-serif;cursor:pointer;text-decoration:none;touch-action:manipulation;white-space:nowrap}.bbtn:hover{background:#ffffff22}.bbtn:disabled{opacity:.6;cursor:wait}.bpdf{background:var(--gold);border-color:var(--gold);color:#1b1404}
+.bsp{flex:1}.bwho{font-size:12px;background:#ffffff1f;border-radius:20px;padding:4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.blang button{background:none;border:1px solid #ffffff55;color:#fff;padding:6px 10px;min-height:36px;cursor:pointer;font-weight:600}.blang button.on{background:#fff;color:var(--navy)}.blang button:first-child{border-radius:6px 0 0 6px}.blang button:last-child{border-radius:0 6px 6px 0}
+.ddoc{max-width:920px;margin:22px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 36px;overflow-wrap:anywhere}
+.ddoc .dk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ddoc h1.dt{font-family:"Noto Serif",Georgia,serif;font-size:26px;line-height:1.28;margin:6px 0 6px;color:var(--navy)}.ddoc .dsub{color:var(--mut);font-size:14px;margin-bottom:6px}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:10px 0 6px;align-items:center}.dbadge{color:#fff;border-radius:20px;padding:3px 11px;font-weight:700;font-size:12px}
+.dnote{font-size:12.5px;color:var(--mut);font-style:italic}
+.ddoc section{margin-top:22px}.ddoc h2{font-family:"Noto Serif",serif;font-size:20px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:5px;margin:0 0 10px}
+.ddoc h3{font-family:"Noto Serif",serif;font-size:16px;margin:16px 0 6px;color:var(--ink)}.ddoc p{margin:0 0 10px;text-align:justify;hyphens:auto}
+.dsum{background:var(--bg);border-left:4px solid var(--vn);padding:10px 14px;border-radius:0 10px 10px 0}
+.dind li,.dsb li,.dsrc li{margin:5px 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+figure.chart{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}figure.chart svg{display:block;width:100%;height:auto}figure.chart figcaption{font-size:12px;color:var(--mut);padding:4px 4px 0}
+.dhl{font-size:12.5px;color:var(--ink2);display:flex;gap:8px;align-items:center;margin-top:8px}.dhl .sw{flex:none;width:14px;height:14px;border-radius:3px;background:#d35400}
+.tblw{overflow-x:auto;max-width:100%}.dtbl{width:100%;border-collapse:collapse;font-size:13.5px}.dtbl th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;font-weight:600}.dtbl td{border-bottom:1px solid var(--line);padding:7px 9px;vertical-align:top}.dtbl tr:nth-child(even) td{background:#f8f9fb}
+.cap{font-size:12px;color:var(--mut);margin-top:6px}
+.ddoc .comms{text-align:justify}
+.dsb li{font-weight:600;color:var(--navy)}
+.qai{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}.qai .qq{color:var(--navy)}.qai .aa{margin:0}
+.dsrc a{color:#1a4f8b;word-break:break-word}.dgen{margin-top:22px!important;font-size:12px;color:var(--mut)}
+.ddoc.pdfmode{margin:0;border:0;border-radius:0;padding:26px 34px;max-width:none;width:794px}.ddoc.pdfmode .charts{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.ddoc{margin:0;border-radius:0;border-left:0;border-right:0;padding:18px 16px}.ddoc h1.dt{font-size:21px}.btop{padding:8px 10px;gap:6px}.bbtn{padding:6px 10px;font-size:13px}.bsp{display:none}.bwho{order:5;flex-basis:100%;text-align:center}.ddoc p{text-align:left}.dtbl{font-size:12.5px}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}.btop{display:none!important}.ddoc{border:0;margin:0;padding:0;max-width:none}figure.chart,.qai,.dtbl tr,.comms,.dsum{break-inside:avoid}.ddoc h2,.ddoc h3{break-after:avoid}.charts{grid-template-columns:1fr 1fr}.dsrc a{color:#000}a.more{display:none}}
 </style>
 </head>
 <body>
@@ -105,18 +135,106 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;color:var(--mut);font-
 <div id="view"></div>
 </main>
 </div>
+<main id="brief" hidden></main>
 <footer id="foot" hidden></footer>
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true"></aside>
+<script>
+window.Dossier=(function(){
+"use strict";
+var HL="#d35400",NAVY="#0b2545";
+var L={el:{home:"Αρχική σελίδα",pdf:"Λήψη PDF",pdfBusy:"Δημιουργία PDF…",kicker:"Φάκελος Ενημέρωσης Εκπροσώπου",s1:"Τι υποστηρίζει το δημοσίευμα",s2:"Εκτενής Τεκμηριωμένη Αντίκρουση",s3:"Δεδομένα και Διαγράμματα",s4:"Επικοινωνιακή Απάντηση και Οδηγός Εκπροσώπου",s5:"Πηγές και Τεκμηρίωση",comms:"Επικοινωνιακή Απάντηση",sb:"3 Βασικά Μηνύματα",qa:"Πιθανές Δύσκολες Ερωτήσεις και Απαντήσεις",q:"Ερώτηση",a:"Απάντηση",th:["Δείκτης","Τιμή","Περίοδος","Πηγή"],tbl:"Βασικά μεγέθη",outlet:"Μέσο",date:"Ημερομηνία",page:"Σελίδα",tier:"Κατάταξη",topic:"Θεματική",target:"Στόχος",hl:"Το 2023 (Φεβρουάριος 2023, ανάληψη της Προεδρίας) επισημαίνεται με έντονη γραφή και ξεχωριστό χρώμα.",nf:"Ο φάκελος δεν βρέθηκε.",gen:"Φάκελος ενημέρωσης για εσωτερική χρήση. Όλα τα στοιχεία προέρχονται από δημόσιες, επαληθεύσιμες πηγές.",note:""},
+en:{home:"Home",pdf:"Download PDF",pdfBusy:"Creating PDF…",kicker:"Spokesperson Briefing Dossier",s1:"What the article claims",s2:"Extended Fact-based Rebuttal",s3:"Data and Charts",s4:"Communications Response and Spokesperson Guide",s5:"Sources and Documentation",comms:"Communications Response",sb:"3 Key Messages",qa:"Likely Tough Questions and Answers",q:"Question",a:"Answer",th:["Indicator","Value","Period","Source"],tbl:"Key figures",outlet:"Outlet",date:"Date",page:"Page",tier:"Class",topic:"Topic",target:"Target",hl:"2023 (February 2023, start of the Presidency) is shown in bold and a distinct colour.",nf:"Dossier not found.",gen:"Briefing dossier for internal use. All figures come from public, verifiable sources.",note:"Dossier content is in Greek."}};
+var TL={el:{VP:"Πολύ Θετικό",MP:"Ήπια Θετικό",MN:"Ήπια Αρνητικό",N:"Αρνητικό",VN:"Πολύ Αρνητικό"},en:{VP:"Very Positive",MP:"Mildly Positive",MN:"Mildly Negative",N:"Negative",VN:"Very Negative"}};
+var COL={VP:"var(--vp)",MP:"var(--mp)",MN:"var(--mn)",N:"var(--n)",VN:"var(--vn)"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(v,d){var s=Number(v).toFixed(d);var p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p.join(",")}
+function dmy(s){var p=String(s).split("-");return p.length===3?(+p[2])+"."+(+p[1])+"."+p[0]:s}
+function chart(c,idx){
+ var W=560,Hh=300,ml=46,mr=16,mt=40,mb=46,pw=W-ml-mr,ph=Hh-mt-mb,pts=c.points,n=pts.length,d=c.dec==null?1:c.dec;
+ var vals=pts.map(function(p){return +p[1]}),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
+ var lo=c.type==="line"?Math.max(0,mn-(mx-mn)*0.6-(mx===mn?1:0)):0,hi=mx+(mx-lo)*0.12;if(hi===lo)hi=lo+1;
+ function y(v){return mt+ph-(v-lo)/(hi-lo)*ph}
+ var step=pw/n,o=[];
+ o.push('<svg class="dchart" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(c.title)+'" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Arial, sans-serif">');
+ o.push('<rect x="0" y="0" width="'+W+'" height="'+Hh+'" fill="#ffffff"/>');
+ o.push('<text x="'+ml+'" y="22" font-size="15" font-weight="700" fill="'+NAVY+'">'+esc(c.title)+'</text>');
+ o.push('<text x="'+(W-mr)+'" y="22" font-size="12" text-anchor="end" fill="#6b7486">'+esc(c.unit)+'</text>');
+ for(var g=0;g<=4;g++){var gv=lo+(hi-lo)*g/4,gy=y(gv);o.push('<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#e3e6ec"/>');o.push('<text x="'+(ml-6)+'" y="'+(gy+4).toFixed(1)+'" font-size="11" text-anchor="end" fill="#6b7486">'+fmt(gv,gv>=100?0:(d>0?1:0))+'</text>')}
+ var line=[];
+ pts.forEach(function(p,i){var cx=ml+step*i+step/2,v=+p[1],is23=String(p[0])==="2023",col=is23?HL:NAVY,yy=y(v);
+  if(c.type==="bar"){var bw=Math.min(70,step*0.58);o.push('<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(mt+ph-yy).toFixed(1)+'" rx="3" fill="'+col+'"'+(is23?' stroke="#8a3600" stroke-width="2"':'')+'/>')}
+  else line.push([cx,yy,is23,v]);
+  o.push('<text x="'+cx.toFixed(1)+'" y="'+(yy-8).toFixed(1)+'" font-size="'+(is23?13:12)+'" text-anchor="middle" font-weight="'+(is23?800:600)+'" fill="'+col+'">'+fmt(v,d)+'</text>');
+  o.push('<text x="'+cx.toFixed(1)+'" y="'+(mt+ph+20)+'" font-size="'+(is23?14:12.5)+'" text-anchor="middle" font-weight="'+(is23?800:500)+'" fill="'+(is23?HL:"#3d4a63")+'">'+esc(p[0])+'</text>')});
+ if(line.length){o.push('<polyline fill="none" stroke="'+NAVY+'" stroke-width="2.5" points="'+line.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")+'"/>');
+  line.forEach(function(q){o.push('<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(q[2]?7:4.5)+'" fill="'+(q[2]?HL:NAVY)+'" stroke="#fff" stroke-width="1.5"/>')})}
+ o.push('<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+(mt+ph)+'" y2="'+(mt+ph)+'" stroke="#9aa3b2"/></svg>');
+ return '<figure class="chart">'+o.join("")+'<figcaption>'+esc(c.source)+'</figcaption></figure>'}
+function render(el,D,opt){
+ opt=opt||{};var lang=opt.lang||"el",u=L[lang];
+ if(!D){el.innerHTML='<div class="btop"><a class="bbtn" href="'+esc(opt.home)+'">⌂ '+u.home+'</a></div><div class="ddoc"><p>'+u.nf+'</p></div>';return}
+ var has23=D.charts.some(function(c){return c.points.some(function(p){return String(p[0])==="2023"})});
+ var h=[];
+ h.push('<div class="btop" id="btop"><a class="bbtn bhome" id="bHome" href="'+esc(opt.home)+'">⌂ '+u.home+'</a><button class="bbtn bpdf" id="bPdf" type="button">⤓ '+u.pdf+'</button><span class="bsp"></span>'+(opt.email?'<span class="bwho" id="bWho">'+esc(opt.email)+'</span>':'')+'<span class="blang"><button type="button" data-bl="el" class="'+(lang==="el"?"on":"")+'">EL</button><button type="button" data-bl="en" class="'+(lang==="en"?"on":"")+'">EN</button></span></div>');
+ h.push('<article class="ddoc" id="dossierDoc">');
+ h.push('<div class="dk">'+u.kicker+'</div><h1 class="dt">'+esc(lang==="en"?D.title_en:D.title_el)+'</h1>'+(lang==="en"?'<div class="dsub">'+esc(D.title_el)+'</div>':''));
+ h.push('<div class="dmeta"><span class="dbadge" style="background:'+(COL[D.tier]||NAVY)+'">'+esc(TL[lang][D.tier]||D.tier)+'</span><span><b>'+u.outlet+':</b> '+esc(D.outlet)+'</span><span><b>'+u.date+':</b> '+dmy(D.day)+'</span><span><b>'+u.page+':</b> '+esc(D.page)+'</span><span><b>'+u.topic+':</b> '+esc(D.topic)+'</span><span><b>'+u.target+':</b> '+esc(D.target)+'</span></div>');
+ if(u.note)h.push('<p class="dnote">'+u.note+'</p>');
+ h.push('<section><h2>1. '+u.s1+'</h2><p class="dsum">'+esc(D.summary)+'</p></section>');
+ h.push('<section><h2>2. '+u.s2+'</h2>');
+ D.analysis.forEach(function(a,i){h.push('<h3>2.'+(i+1)+' '+esc(a.h)+'</h3>');if(a.p)h.push('<p>'+esc(a.p)+'</p>');if(a.list)h.push('<ul class="dind">'+a.list.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>')});
+ h.push('</section><section><h2>3. '+u.s3+'</h2><div class="charts">'+D.charts.map(chart).join("")+'</div>'+(has23?'<p class="dhl"><span class="sw"></span>'+u.hl+'</p>':''));
+ h.push('<h3>'+u.tbl+'</h3><div class="tblw"><table class="dtbl"><thead><tr>'+u.th.map(function(t){return'<th>'+t+'</th>'}).join("")+'</tr></thead><tbody>'+D.table.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>');
+ h.push('<p class="cap">'+(lang==="en"?"Sources: ":"Πηγές: ")+esc(Array.from(new Set(D.table.map(function(r){return r[3]}))).join(", "))+'.</p></section>');
+ h.push('<section><h2>4. '+u.s4+'</h2><h3>'+u.comms+'</h3><div class="comms">'+esc(D.comms)+'</div>');
+ h.push('<h3>'+u.sb+'</h3><ol class="dsb">'+D.soundbites.map(function(s){return'<li>«'+esc(s)+'»</li>'}).join("")+'</ol>');
+ h.push('<h3>'+u.qa+'</h3><div class="dqa">'+D.qa.map(function(x,i){return'<div class="qai"><p class="qq"><b>'+u.q+' '+(i+1)+':</b> '+esc(x.q)+'</p><p class="aa"><b>'+u.a+':</b> '+esc(x.a)+'</p></div>'}).join("")+'</div></section>');
+ h.push('<section><h2>5. '+u.s5+'</h2><ol class="dsrc">'+D.sources.map(function(s){return'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label)+'</a></li>'}).join("")+'</ol></section>');
+ h.push('<p class="dgen">'+u.gen+'</p></article>');
+ el.innerHTML=h.join("");
+ document.title=(lang==="en"?"Dossier ":"Φάκελος ")+D.id+" · "+(lang==="en"?D.title_en:D.title_el);
+ el.querySelectorAll("[data-bl]").forEach(function(b){b.onclick=function(){opt.lang=b.dataset.bl;if(opt.onLang)opt.onLang(opt.lang);render(el,D,opt)}});
+ el.querySelector("#bPdf").onclick=function(){pdf(D,u,this)}}
+var libs=null;
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=function(){rej(new Error("load "+src))};document.head.appendChild(s)})}
+function ensureLibs(){if(!libs)libs=Promise.all([window.html2canvas?1:loadScript("html2canvas.min.js"),window.jspdf?1:loadScript("jspdf.umd.min.js")]);return libs}
+function pdf(D,u,btn){
+ var label=btn.innerHTML;btn.disabled=true;btn.innerHTML=u.pdfBusy;var host;
+ ensureLibs().then(function(){return document.fonts&&document.fonts.ready}).then(function(){
+  var src=document.getElementById("dossierDoc");host=document.createElement("div");
+  host.style.cssText="position:absolute;left:-20000px;top:0;width:794px;background:#fff";
+  var cl=src.cloneNode(true);cl.removeAttribute("id");cl.classList.add("pdfmode");host.appendChild(cl);document.body.appendChild(host);
+  var t0=cl.getBoundingClientRect().top;
+  var blocks=[].map.call(cl.querySelectorAll("h1,h2,h3,p,li,tr,figure,.dmeta,.comms,.qai"),function(e){var r=e.getBoundingClientRect();return[r.top-t0,r.bottom-t0]});
+  var headers=[].map.call(cl.querySelectorAll("h2,h3"),function(e){var r=e.getBoundingClientRect();return r.top-t0});
+  return window.html2canvas(cl,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false,width:794,windowWidth:794}).then(function(cv){return[cv,blocks,headers]})
+ }).then(function(r){
+  var cv=r[0],blocks=r[1],heads=r[2],k=cv.width/794,mm=210/794,M=8,H=(297-2*M)/mm,total=cv.height/k,y0=0,cuts=[];
+  while(y0<total-1){var lim=y0+H;if(lim>=total){cuts.push([y0,total]);break}
+   var cut=y0;blocks.forEach(function(b){if(b[1]<=lim&&b[1]>cut){var cross=blocks.some(function(o){return o[0]<b[1]-0.5&&o[1]>b[1]+0.5&&o[1]-o[0]<H*0.8});if(!cross)cut=b[1]}});
+   heads.forEach(function(t){if(t>y0+H*0.5&&t<cut&&t>cut-60)cut=t-6});
+   if(cut<y0+H*0.4)cut=lim;cuts.push([y0,cut]);y0=cut}
+  var P=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
+  cuts.forEach(function(c,i){var hpx=Math.ceil((c[1]-c[0])*k),pc=document.createElement("canvas");pc.width=cv.width;pc.height=hpx;var g=pc.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,pc.width,hpx);g.drawImage(cv,0,Math.floor(c[0]*k),cv.width,hpx,0,0,cv.width,hpx);
+   if(i)P.addPage();P.addImage(pc.toDataURL("image/jpeg",0.93),"JPEG",0,M,210,(c[1]-c[0])*mm,undefined,"FAST");P.setFontSize(8);P.setTextColor(120);P.text((i+1)+" / "+cuts.length,105,292,{align:"center"})});
+  P.setProperties({title:"Briefing "+D.id});P.save("Briefing-"+D.id+".pdf");
+ }).catch(function(e){console.warn("pdf",e);alert("PDF: "+e.message)}).finally(function(){if(host&&host.parentNode)host.parentNode.removeChild(host);btn.disabled=false;btn.innerHTML=label})}
+function briefId(){var v=new URLSearchParams(location.search).get("brief");return v&&/^[a-z0-9-]{3,20}$/i.test(v)?v:null}
+function enter(){document.body.classList.add("briefmode")}
+function bootEmbedded(){var id=briefId();if(!id||!window.DOSSIERS)return;enter();var el=document.getElementById("brief");el.hidden=false;var lang=(window.matchMedia&&0)||"el";render(el,window.DOSSIERS[id]||null,{lang:lang,home:location.pathname})}
+return{render:render,briefId:briefId,enter:enter,bootEmbedded:bootEmbedded,chart:chart}})();
+</script>
 <script src="supabase.min.js"></script>
+
 <script>
 window.startDashboard=function(DATA){
 const TIERS=["VP","MP","MN","N","VN"],NEG=["MN","N","VN"],SEV={VN:0,N:1,MN:2,MP:3,VP:4};
 const COL={VP:"var(--vp)",MP:"var(--mp)",MN:"var(--mn)",N:"var(--n)",VN:"var(--vn)"};
 const TL={el:{VP:"Πολύ Θετικό",MP:"Ήπια Θετικό",MN:"Ήπια Αρνητικό",N:"Αρνητικό",VN:"Πολύ Αρνητικό"},en:{VP:"Very Positive",MP:"Mildly Positive",MN:"Mildly Negative",N:"Negative",VN:"Very Negative"}};
 const ENT={"Πρόεδρος Χριστοδουλίδης":"President Christodoulides","Κυβερνητικός Εκπρόσωπος":"Government Spokesperson","Κυβέρνηση / Υπουργικό":"Government / Cabinet"};
-const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Κατάταξη και Αντικρούσεις",sub:"Πίνακας Ειδήσεων της ημέρας.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλα τα Υπουργεία και το Κυβερνητικό Έργο",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",allDays:"Όλες οι ημέρες: 10 έως 16 Δεκεμβρίου 2026",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",allMatch:"Εμφάνιση αποτελεσμάτων από όλες τις ημέρες",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη αντίκρουση",comms:"Επικοινωνιακή Απάντηση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},home:"Αρχική σελίδα",foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες."},
-en:{kicker:"Daily Press Briefing",h1:"Classification and Rebuttals",sub:"Table of the day's news.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All Ministries and the Government's Work",allT:"All classes",items:"items",pages:"pages",allDays:"All days: 10 to 16 December 2026",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",allMatch:"Show results from all days",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",comms:"Communications response (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},home:"Home",foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details."}};
+const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Κατάταξη και Αντικρούσεις",sub:"Πίνακας Ειδήσεων της ημέρας.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλα τα Υπουργεία και το Κυβερνητικό Έργο",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",allDays:"Όλες οι ημέρες: 10 έως 16 Δεκεμβρίου 2026",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",allMatch:"Εμφάνιση αποτελεσμάτων από όλες τις ημέρες",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη Αντίκρουση",more:"Περισσότερες πληροφορίες",comms:"Επικοινωνιακή Απάντηση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},home:"Αρχική σελίδα",foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες."},
+en:{kicker:"Daily Press Briefing",h1:"Classification and Rebuttals",sub:"Table of the day's news.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All Ministries and the Government's Work",allT:"All classes",items:"items",pages:"pages",allDays:"All days: 10 to 16 December 2026",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",allMatch:"Show results from all days",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",more:"More information",comms:"Communications response (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},home:"Home",foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details."}};
 const MON={el:["Ιανουαρίου","Φεβρουαρίου","Μαρτίου","Απριλίου","Μαΐου","Ιουνίου","Ιουλίου","Αυγούστου","Σεπτεμβρίου","Οκτωβρίου","Νοεμβρίου","Δεκεμβρίου"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 const WD={el:["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
 const days=DATA.days.slice().sort(function(a,b){return a.date<b.date?-1:1});
@@ -181,7 +299,7 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
   list.map(function(i){return '<tr class="it" data-id="'+esc(i.id)+'"><td>'+tierB(i.tier)+'</td><td><div class="t">'+esc(title(i))+'</div><div class="s">'+esc(i.summary)+'</div></td><td class="hm">'+esc(tgt(i.target))+'</td><td class="hm">'+esc(i.topic)+'</td><td class="hm">'+esc(i.outlet)+'</td><td class="hm">'+esc(i.page)+'</td>'+(S.allDays?'<td class="hm">'+short(i._date)+'</td>':"")+'</tr>'}).join("")+'</tbody></table>'}
  else if(S.tab==="reb"){const ng=list.filter(function(i){return NEG.indexOf(i.tier)>=0});
   if(!ng.length){v.innerHTML=emptyHtml(true);return}
-  v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+COL[i.tier]+'">'+tierB(i.tier)+' <span class="mut">· '+esc(i.outlet)+', '+u.page+' '+esc(i.page)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4><p>'+esc(i.rebuttal||i.summary)+'</p>'+(i.comms_response?'<div class="cr"><b>'+esc(u.comms)+'</b><p>'+esc(i.comms_response)+'</p></div>':'')+'</div>'}).join("")+'</div>'}
+  v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+COL[i.tier]+'">'+tierB(i.tier)+' <span class="mut">· '+esc(i.outlet)+', '+u.page+' '+esc(i.page)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4>'+(i.rebuttal?'<div class="rh"><b>'+esc(u.rebut)+'</b>'+'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>'+'</div>':'')+'<p>'+esc(i.rebuttal||i.summary)+'</p>'+(i.comms_response?'<div class="cr"><b>'+esc(u.comms)+'</b><p>'+esc(i.comms_response)+'</p></div>':'')+'</div>'}).join("")+'</div>'}
  else{const maxD=Math.max.apply(null,days.map(function(d){return d.items.length}));
   const perDay=days.map(function(d){return '<div class="trow" data-d="'+d.date+'"><span>'+short(d.date)+'</span><span class="stack" style="width:'+(100*d.items.length/maxD)+'%">'+TIERS.map(function(t){const n=d.items.filter(function(i){return i.tier===t}).length;return n?'<i title="'+TL[S.lang][t]+': '+n+'" style="flex:'+n+';background:'+COL[t]+'"></i>':""}).join("")+'</span><b>'+d.items.length+'</b></div>'}).join("");
   function counts(arr,key){const m={};arr.forEach(function(i){m[i[key]]=(m[i[key]]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
@@ -195,11 +313,11 @@ function openItem(id){const i=all.find(function(x){return x.id===id});if(!i)retu
  h+='<div class="meta"><b>'+u.dateL+'</b><span>'+fmt(i._date)+'</span><b>'+u.outletL+'</b><span>'+esc(i.outlet)+', '+u.page+' '+esc(i.page)+'</span><b>'+u.tgtL+'</b><span>'+esc(tgt(i.target))+'</span><b>'+u.topL+'</b><span>'+esc(i.topic)+'</span><b>'+u.pdfL+'</b><span>'+esc(i._pdf)+'</span></div>';
  h+='<h3>'+u.rat+'</h3><p>'+esc(u.ratTxt(i))+'</p>';
  if(S.lang==="en")h+='<h3>'+u.summ+'</h3><p>'+esc(i.summary)+'</p>';
- if(i.rebuttal)h+='<h3>'+u.rebut+'</h3><div class="reb">'+esc(i.rebuttal)+'</div>';if(i.comms_response)h+='<h3>'+u.comms+'</h3><div class="comms">'+esc(i.comms_response)+'</div>';
+ if(i.rebuttal)h+='<div class="rh3"><h3>'+u.rebut+'</h3>'+'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>'+'</div><div class="reb">'+esc(i.rebuttal)+'</div>';if(i.comms_response)h+='<h3>'+u.comms+'</h3><div class="comms">'+esc(i.comms_response)+'</div>';
  if(i.sources&&i.sources.length)h+='<h3>'+u.src+'</h3><ol class="srcs">'+i.sources.map(function(s){return '<li><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>'}).join("")+'</ol>';
  $("drawer").innerHTML=h;$("drawer").classList.add("on");$("ov").classList.add("on");$("closeD").onclick=closeItem;$("closeD").focus()}
 function closeItem(){$("drawer").classList.remove("on");$("ov").classList.remove("on")}
-document.addEventListener("click",function(e){const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch]");if(!t||t.closest("#drawer"))return;
+document.addEventListener("click",function(e){if(e.target.closest("a.more"))return;const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch]");if(!t||t.closest("#drawer"))return;
  if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){S.tab=t.dataset.t}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false}
  else if(t.dataset.chip!==undefined){const c=t.dataset.chip;if(!c)S.tiers=[];else{const k=S.tiers.indexOf(c);k>=0?S.tiers.splice(k,1):S.tiers.push(c)}}
  else if(t.dataset.tier){const tr=t.dataset.tier;const was=S.tiers.length===1&&S.tiers[0]===tr;S.tiers=was?[]:[tr];S.tab="front";render();if(window.matchMedia("(max-width:900px)").matches||window.innerWidth<=900){setTimeout(function(){const v=$("view");try{v.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){const top=v.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo(0,Math.max(0,top))}},60)}return}
@@ -223,7 +341,7 @@ render();
 var CFG={url:"https://dnrksgxycgjzclzdikax.supabase.co",key:"sb_publishable_sqVedy86pf7gus64p9AfWQ_fMd8p8Ta"};
 var L={el:{h:"Είσοδος",p:"Η πρόσβαση επιτρέπεται μόνο σε εξουσιοδοτημένες διευθύνσεις ηλεκτρονικού ταχυδρομείου.",e:"Διεύθυνση email",send:"Αποστολή κωδικού",sent:"Στείλαμε κωδικό επαλήθευσης στη διεύθυνση ",c:"Κωδικός επαλήθευσης (6 ψηφία)",verify:"Επαλήθευση και είσοδος",back:"Αλλαγή διεύθυνσης",resend:"Νέος κωδικός",out:"Αποσύνδεση",load:"Φόρτωση δεδομένων…",bad:"Μη έγκυρη διεύθυνση email.",deny:"Η διεύθυνση αυτή δεν έχει πρόσβαση.",code:"Ο κωδικός δεν είναι σωστός ή έχει λήξει. Ζητήστε νέο κωδικό.",rate:"Πολλές προσπάθειες. Δοκιμάστε ξανά σε λίγα λεπτά.",mail:"Η αποστολή email δεν είναι ακόμη διαθέσιμη. Επικοινωνήστε με τον διαχειριστή.",link:"Ο σύνδεσμος έληξε ή χρησιμοποιήθηκε ήδη. Εισαγάγετε τον 6ψήφιο κωδικό από το email.",nod:"Ο λογαριασμός δεν έχει πρόσβαση στα δεδομένα.",err:"Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά."},
 en:{h:"Sign in",p:"Access is limited to authorised email addresses.",e:"Email address",send:"Send code",sent:"We sent a verification code to ",c:"Verification code (6 digits)",verify:"Verify and sign in",back:"Change address",resend:"New code",out:"Sign out",load:"Loading data…",bad:"Invalid email address.",deny:"This address does not have access.",code:"The code is wrong or has expired. Request a new code.",rate:"Too many attempts. Try again in a few minutes.",mail:"Email delivery is not available yet. Contact the administrator.",link:"The link has expired or was already used. Enter the 6-digit code from the email.",nod:"This account has no access to the data.",err:"Something went wrong. Please try again."}};
-var lang="el",email="",started=false;window.LOGIN_LANG=lang;
+var lang="el",email="",started=false,BID=Dossier.briefId();window.LOGIN_LANG=lang;
 function $(i){return document.getElementById(i)}
 function t(k){return L[lang][k]}
 function msg(k,ok){var m=$("lmsg");m.textContent=k?t(k):"";m.className="lmsg"+(k?(ok?" ok":" err"):"")}
@@ -233,14 +351,14 @@ function paint(){["h","p"].forEach(function(k){$("l"+k.toUpperCase()).textConten
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.dataset.l;window.LOGIN_LANG=lang;paint()})});
 var hash=new URLSearchParams(location.hash.slice(1));var linkErr=hash.get("error_code")||hash.get("error");
 var sb=supabase.createClient(CFG.url,CFG.key,{auth:{flowType:"implicit",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
-function show(v){$("login").hidden=v!=="login";$("loading").hidden=v!=="loading";$("dash").hidden=v!=="dash";$("foot").hidden=v!=="dash";$("homeBtn").hidden=v!=="dash"}
+function show(v){$("login").hidden=v!=="login";$("loading").hidden=v!=="loading";$("dash").hidden=v!=="dash";$("foot").hidden=v!=="dash";$("homeBtn").hidden=v!=="dash";$("brief").hidden=v!=="brief"}
 function step(c){$("stepE").hidden=c;$("stepC").hidden=!c;if(c)setTimeout(function(){$("code").focus()},50)}
 function errKey(e){var s=((e&&(e.code||e.error_code))||"")+" "+((e&&e.message)||"")+" "+((e&&e.status)||"");s=s.toLowerCase();
  if(s.indexOf("rate")>=0||s.indexOf("429")>=0||s.indexOf("seconds")>=0)return"rate";if(s.indexOf("not authorized")>=0||s.indexOf("smtp")>=0||s.indexOf("sending")>=0)return"mail";
  if(s.indexOf("signup")>=0||s.indexOf("not allowed")>=0||s.indexOf("database error")>=0||s.indexOf("422")>=0)return"deny";if(s.indexOf("expired")>=0||s.indexOf("invalid")>=0||s.indexOf("403")>=0)return"code";return"err"}
 function send(){var v=$("em").value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg("bad");return}
  email=v;$("send").disabled=true;$("resend").disabled=true;msg("");
- sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}).then(function(r){$("send").disabled=false;$("resend").disabled=false;
+ sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.search}}).then(function(r){$("send").disabled=false;$("resend").disabled=false;
   if(r.error){msg(errKey(r.error));return}paint();step(true)})}
 function verify(){var c=$("code").value.replace(/\D/g,"");if(c.length<6){msg("code");return}$("verify").disabled=true;msg("");
  sb.auth.verifyOtp({email:email,token:c,type:"email"}).then(function(r){$("verify").disabled=false;if(r.error){msg(errKey(r.error));return}})}
@@ -249,11 +367,15 @@ $("verify").onclick=verify;$("code").onkeydown=function(e){if(e.key==="Enter")ve
 $("back").onclick=function(){step(false);msg("")};$("resend").onclick=send;
 $("signout").onclick=function(){sb.auth.signOut().finally(function(){location.replace(location.pathname)})};
 function load(session){if(started)return;started=true;show("loading");$("who").textContent=session.user.email;$("who").hidden=false;$("signout").hidden=false;
+ if(BID){if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+  sb.from("briefing_dossiers").select("dossier").eq("item_id",BID).maybeSingle().then(function(r){
+   if(r.error){started=false;show("login");msg("nod");return}
+   Dossier.enter();show("brief");Dossier.render($("brief"),r.data?r.data.dossier:null,{lang:lang,email:session.user.email,home:location.pathname})});return}
  sb.from("briefing_days").select("day,pdf,pages,items,updated_at").order("day").then(function(r){
   if(r.error||!r.data||!r.data.length){started=false;show("login");msg("nod");return}
   var gen=r.data.reduce(function(m,d){var u=(d.updated_at||"").slice(0,10);return u>m?u:m},r.data[r.data.length-1].day);
   var data={generated:gen,days:r.data.map(function(d){return{date:d.day,pdf:d.pdf,pages:d.pages,items:d.items||[]}})};
-  if(location.hash)history.replaceState(null,"",location.pathname);
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
   show("dash");window.startDashboard(data)})}
 sb.auth.onAuthStateChange(function(ev,session){if(session&&session.user)load(session);else if(ev==="SIGNED_OUT"){location.replace(location.pathname)}});
 paint();show("loading");
