@@ -29,8 +29,7 @@ h1{font-family:"Noto Serif",Georgia,serif;font-size:28px;margin:4px 0 2px;font-w
 .cal .d{padding:6px 0 4px;border-radius:8px;color:#aab1bf;border:1px solid transparent;min-height:42px}
 .cal .d.has{color:var(--ink);background:#eef2f8;border-color:#d5dceb;font-weight:600}.cal .d.has:hover{border-color:var(--navy)}
 .cal .d.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.cal .d small{display:block;font-size:10px;font-weight:600;color:var(--vn)}.cal .d.on small{color:#ffd9d4}
-.cal .d .ct{display:block;font-size:10px;color:var(--mut)}.cal .d.on .ct{color:#dfe5ef}
+.cal .d small{display:block;white-space:nowrap;font-size:10px;font-weight:600;color:var(--vn)}.cal .d.on small{color:#ff6b6b}
 .btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 12px;color:var(--ink)}.btn:hover{border-color:var(--navy)}
 .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.full{width:100%;margin-top:10px}
 .bal .row{display:flex;align-items:center;gap:8px;margin:4px 0;padding:6px 8px;font-size:13px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(11,37,69,.18);width:100%;min-height:44px;border:1px solid transparent;border-radius:8px;background:none;color:inherit;font-family:inherit;text-align:left;-webkit-appearance:none;appearance:none}.bal .row:hover{background:#f1f4f9;border-color:#d5dceb}.bal .row:active{background:#e3e9f3}.bal .row:focus-visible{outline:2px solid var(--navy);outline-offset:1px}.bal .row.on{background:#eef2f8;border-color:var(--navy);box-shadow:inset 3px 0 0 var(--navy);font-weight:700}.bal .row>*{pointer-events:none}.bal .bar{flex:1;height:8px;background:#eef0f4;border-radius:4px;overflow:hidden}.bal .bar i{display:block;height:100%}
@@ -279,8 +278,8 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  let h=u.dow.map(function(d){return '<div class="dow">'+d+'</div>'}).join("");const first=(new Date("2026-12-01T12:00:00").getDay()+6)%7;
  for(let k=0;k<first;k++)h+="<div></div>";
  for(let dd=1;dd<=31;dd++){const ds="2026-12-"+(dd<10?"0":"")+dd;const day=days.find(function(x){return x.date===ds});
-  if(day){const n=day.items.length,ng=day.items.filter(function(i){return NEG.indexOf(i.tier)>=0}).length;
-   h+='<button class="d has'+(!S.allDays&&S.date===ds?" on":"")+'" data-d="'+ds+'">'+dd+'<span class="ct">'+n+'</span><small>'+ng+' '+u.neg+'</small></button>'}
+  if(day){const ng=day.items.filter(function(i){return NEG.indexOf(i.tier)>=0}).length;
+   h+='<button class="d has'+(!S.allDays&&S.date===ds?" on":"")+'" data-d="'+ds+'">'+dd+'<small>'+ng+' '+u.neg+'</small></button>'}
   else h+='<div class="d">'+dd+'</div>'}
  $("cal").innerHTML=h;
  const sc=scope();const mx=Math.max(1,sc.length);
