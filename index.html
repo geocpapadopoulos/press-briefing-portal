@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ημερήσια Ανασκόπηση Τύπου: Κατάταξη και Αντικρούσεις</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2545'/%3E%3Crect x='14' y='18' width='36' height='5' fill='%23b08d3c'/%3E%3Crect x='14' y='29' width='36' height='4' fill='%23fff'/%3E%3Crect x='14' y='38' width='28' height='4' fill='%23fff'/%3E%3Crect x='14' y='47' width='20' height='4' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Noto+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#14213d;--ink2:#3d4a63;--mut:#6b7486;--line:#e3e6ec;--paper:#fff;--bg:#f5f6f8;--navy:#0b2545;--gold:#b08d3c;
+--vp:#1d7a46;--mp:#5aa66f;--mn:#d8a128;--n:#d0652b;--vn:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+a{color:var(--navy)}button{font:inherit;cursor:pointer}
+.mast{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.mast-in{max-width:1320px;margin:0 auto;padding:22px 24px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9c48f;font-weight:600}
+h1{font-family:"Noto Serif",Georgia,serif;font-size:28px;margin:4px 0 2px;font-weight:700}
+.sub{margin:0;color:#dfe5ef}.upd{font-size:12px;color:#c3cbd8}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:8px;overflow:hidden}.lang button{background:none;border:0;color:#fff;padding:6px 12px}.lang button.on{background:#ffffff22;font-weight:700}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 24px 60px;display:grid;grid-template-columns:300px 1fr;gap:20px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:14px}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.panel h3{margin:0 0 10px;font-family:"Noto Serif",serif;font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.cal .dow{color:var(--mut);font-size:11px;font-weight:600;padding:2px 0}
+.cal .d{padding:6px 0 4px;border-radius:8px;color:#aab1bf;border:1px solid transparent;min-height:42px}
+.cal .d.has{color:var(--ink);background:#eef2f8;border-color:#d5dceb;font-weight:600}.cal .d.has:hover{border-color:var(--navy)}
+.cal .d.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal .d small{display:block;font-size:10px;font-weight:600;color:var(--vn)}.cal .d.on small{color:#ffd9d4}
+.cal .d .ct{display:block;font-size:10px;color:var(--mut)}.cal .d.on .ct{color:#dfe5ef}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 12px;color:var(--ink)}.btn:hover{border-color:var(--navy)}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.full{width:100%;margin-top:10px}
+.bal .row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px;cursor:pointer}.bal .bar{flex:1;height:8px;background:#eef0f4;border-radius:4px;overflow:hidden}.bal .bar i{display:block;height:100%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px}.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dayhead h2{font-family:"Noto Serif",serif;margin:0;font-size:22px}.mut{color:var(--mut);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filters input,.filters select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);font:inherit;color:var(--ink)}
+.filters input{flex:1;min-width:220px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 10px;font-size:12.5px;display:inline-flex;gap:6px;align-items:center}
+.chip.on{border-color:var(--ink);background:#eef2f8;font-weight:600}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:10px;border-bottom:1px solid var(--line);background:#fafbfc;cursor:pointer;white-space:nowrap;user-select:none}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.tbl tr.it{cursor:pointer}.tbl tr.it:hover td{background:#f4f7fc}
+.tbl .t{font-weight:600}.tbl .s{color:var(--ink2);font-size:13px;margin-top:2px}
+.tier{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap}
+@media(max-width:700px){.tbl .hm{display:none}}
+.cards{display:grid;gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;border-left:4px solid var(--line)}.card:hover{border-color:var(--navy)}
+.card h4{margin:4px 0 6px;font-family:"Noto Serif",serif;font-size:16px}.card p{margin:0;color:var(--ink2);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.stack{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#eef0f4}.stack i{display:block;height:100%}
+.trow{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:13px;cursor:pointer}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:8px}
+.ov{position:fixed;inset:0;background:#0b254566;display:none}.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:var(--paper);box-shadow:-8px 0 30px #0002;transform:translateX(100%);transition:transform .2s;overflow:auto;padding:22px 26px 40px}
+.drawer.on{transform:none}.drawer h2{font-family:"Noto Serif",serif;font-size:21px;margin:10px 0 8px;line-height:1.3}
+.drawer .meta{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:13.5px;margin:14px 0;padding:12px;background:#fafbfc;border:1px solid var(--line);border-radius:10px}
+.drawer .meta b{color:var(--mut);font-weight:600}.drawer h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:20px 0 6px}
+.reb{border-left:4px solid var(--navy);padding:10px 14px;background:#f4f7fc;border-radius:0 10px 10px 0}
+.srcs{padding-left:18px}.srcs li{margin:4px 0}.close{float:right}
+.empty{padding:30px;text-align:center;color:var(--mut);background:var(--paper);border:1px dashed var(--line);border-radius:12px}
+[hidden]{display:none!important}.drawer{visibility:hidden}.drawer.on{visibility:visible}
+.sess{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.who{font-size:13px;color:#dfe5ef}
+.sess .out{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 12px}
+.login{max-width:440px;margin:56px auto;padding:0 16px}.lcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px}
+.lcard h2{font-family:"Noto Serif",serif;margin:0 0 6px;font-size:22px}.lcard label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+.lcard input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font:inherit;font-size:16px}
+.lcard input.code{letter-spacing:.35em;font-size:22px;text-align:center}
+.lcard .go{width:100%;margin-top:14px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:11px;font-weight:600}
+.lcard .go:disabled{opacity:.6}.lcard .lnk{background:none;border:0;color:var(--navy);padding:10px 0 0;text-decoration:underline;font-size:13px}
+.lmsg{min-height:20px;margin:14px 0 0;font-size:13.5px}.lmsg.err{color:var(--vn)}.lmsg.ok{color:var(--vp)}
+.loading{text-align:center;padding:60px;color:var(--mut)}
+footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-in">
+<div><div class="kicker" id="kicker"></div><h1 id="h1"></h1><p class="sub" id="sub"></p><div class="upd" id="upd"></div></div>
+<div class="sess"><span class="who" id="who" hidden></span><button class="out" id="signout" hidden></button><div class="lang"><button data-l="el" class="on">EL</button><button data-l="en">EN</button></div></div>
+</div></header>
+<main class="login" id="login" hidden><div class="lcard">
+<h2 id="lH"></h2><p class="mut" id="lP"></p>
+<div id="stepE"><label for="em" id="lE"></label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="name@presidency.gov.cy"><button class="go" id="send"></button></div>
+<div id="stepC" hidden><p class="mut" id="lSent"></p><label for="code" id="lC"></label><input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000"><button class="go" id="verify"></button><button class="lnk" id="back"></button> <button class="lnk" id="resend"></button></div>
+<p class="lmsg" id="lmsg" role="status"></p></div></main>
+<div class="loading" id="loading"></div>
+<div class="wrap" id="dash" hidden>
+<aside>
+<div class="panel"><h3 id="calT"></h3><div class="cal" id="cal"></div><button class="btn full" id="allBtn"></button></div>
+<div class="panel"><h3 id="balT"></h3><div class="bal" id="bal"></div></div>
+</aside>
+<main>
+<nav class="tabs" id="tabs"></nav>
+<div class="dayhead"><div><h2 id="dTitle"></h2><div class="mut" id="dMeta"></div></div>
+<div style="display:flex;gap:6px"><button class="btn" id="prev"></button><button class="btn" id="next"></button></div></div>
+<div class="filters"><input id="q" type="search"><select id="fTopic"></select><select id="fOutlet"></select><select id="fTarget"></select></div>
+<div class="filters" id="chips"></div>
+<div id="view"></div>
+</main>
+</div>
+<footer id="foot" hidden></footer>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true"></aside>
+<script src="supabase.min.js"></script>
+<script>
+window.startDashboard=function(DATA){
+const TIERS=["VP","MP","MN","N","VN"],NEG=["MN","N","VN"],SEV={VN:0,N:1,MN:2,MP:3,VP:4};
+const COL={VP:"var(--vp)",MP:"var(--mp)",MN:"var(--mn)",N:"var(--n)",VN:"var(--vn)"};
+const TL={el:{VP:"Πολύ Θετικό",MP:"Ήπια Θετικό",MN:"Ήπια Αρνητικό",N:"Αρνητικό",VN:"Πολύ Αρνητικό"},en:{VP:"Very Positive",MP:"Mildly Positive",MN:"Mildly Negative",N:"Negative",VN:"Very Negative"}};
+const ENT={"Πρόεδρος Χριστοδουλίδης":"President Christodoulides","Κυβερνητικός Εκπρόσωπος":"Government Spokesperson","Κυβέρνηση / Υπουργικό":"Government / Cabinet"};
+const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Κατάταξη και Αντικρούσεις",sub:"Πίνακας Ειδήσεων της ημέρας.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλοι οι στόχοι",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",allDays:"Όλες οι ημέρες: 10 έως 16 Δεκεμβρίου 2026",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη αντίκρουση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες."},
+en:{kicker:"Daily Press Briefing",h1:"Classification and Rebuttals",sub:"Table of the day's news.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All targets",allT:"All classes",items:"items",pages:"pages",allDays:"All days: 10 to 16 December 2026",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details."}};
+const MON={el:["Ιανουαρίου","Φεβρουαρίου","Μαρτίου","Απριλίου","Μαΐου","Ιουνίου","Ιουλίου","Αυγούστου","Σεπτεμβρίου","Οκτωβρίου","Νοεμβρίου","Δεκεμβρίου"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+const WD={el:["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
+const days=DATA.days.slice().sort(function(a,b){return a.date<b.date?-1:1});
+const all=[];days.forEach(function(d){d.items.forEach(function(i){i._date=d.date;i._pdf=d.pdf;all.push(i)})});
+const S={lang:(window.LOGIN_LANG||"el"),tab:"front",date:days[days.length-1].date,allDays:false,q:"",topic:"",outlet:"",target:"",tiers:[],sort:"tier",dir:1};
+const $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:"#"}
+function fmt(d){const x=new Date(d+"T12:00:00");return WD[S.lang][x.getDay()]+" "+x.getDate()+" "+MON[S.lang][x.getMonth()]+" "+x.getFullYear()}
+function short(d){const x=new Date(d+"T12:00:00");return x.getDate()+" "+MON[S.lang][x.getMonth()].slice(0,3)}
+function tgt(t){return S.lang==="en"?(ENT[t]||t):t}
+function title(i){return S.lang==="en"&&i.title_en?i.title_en:i.title_el}
+function tierB(t){return '<span class="tier"><span class="dot" style="background:'+COL[t]+'"></span>'+TL[S.lang][t]+'</span>'}
+function scope(){return S.allDays?all:all.filter(function(i){return i._date===S.date})}
+function filtered(){const q=S.q.trim().toLowerCase();return scope().filter(function(i){
+ if(S.topic&&i.topic!==S.topic)return false;if(S.outlet&&i.outlet!==S.outlet)return false;if(S.target&&i.target!==S.target)return false;
+ if(S.tiers.length&&S.tiers.indexOf(i.tier)<0)return false;
+ if(q){const h=[i.title_el,i.title_en,i.summary,i.rebuttal,i.outlet,i.topic,i.target].join(" ").toLowerCase();if(h.indexOf(q)<0)return false}return true})}
+function sorted(list){const k=S.sort,d=S.dir;return list.slice().sort(function(a,b){let x,y;
+ if(k==="tier"){x=SEV[a.tier];y=SEV[b.tier]}else if(k==="page"){x=a.page;y=b.page}else if(k==="date"){x=a._date;y=b._date}else if(k==="title"){x=title(a);y=title(b)}else{x=a[k]||"";y=b[k]||""}
+ return (x<y?-1:x>y?1:(a._date<b._date?1:-1))*d})}
+function opts(sel,label,key){const vals=Array.from(new Set(all.map(function(i){return i[key]}))).sort();
+ sel.innerHTML='<option value="">'+esc(label)+'</option>'+vals.map(function(v){return '<option value="'+esc(v)+'"'+(S[key]===v?" selected":"")+'>'+esc(key==="target"?tgt(v):v)+'</option>'}).join("")}
+function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
+ $("kicker").textContent=u.kicker;$("h1").textContent=u.h1;$("sub").textContent=u.sub;$("upd").textContent=u.upd+fmt(DATA.generated);
+ $("calT").textContent=u.cal;$("allBtn").textContent=u.all;$("allBtn").className="btn full"+(S.allDays?" on":"");$("balT").textContent=u.bal;
+ $("prev").textContent=u.prev;$("next").textContent=u.next;$("q").placeholder=u.q;$("foot").textContent=u.foot;
+ opts($("fTopic"),u.topic,"topic");opts($("fOutlet"),u.outlet,"outlet");opts($("fTarget"),u.target,"target");
+ document.querySelectorAll(".lang button").forEach(function(b){b.className=b.dataset.l===S.lang?"on":""});
+ const negN=all.filter(function(i){return NEG.indexOf(i.tier)>=0}).length;
+ $("tabs").innerHTML=[["front",u.front],["reb",u.reb+" ("+negN+")"],["trends",u.trends]].map(function(t){return '<button class="tab'+(S.tab===t[0]?" on":"")+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'}).join("");
+ // calendar Dec 2026 (Dec 1 = Tuesday)
+ let h=u.dow.map(function(d){return '<div class="dow">'+d+'</div>'}).join("");const first=(new Date("2026-12-01T12:00:00").getDay()+6)%7;
+ for(let k=0;k<first;k++)h+="<div></div>";
+ for(let dd=1;dd<=31;dd++){const ds="2026-12-"+(dd<10?"0":"")+dd;const day=days.find(function(x){return x.date===ds});
+  if(day){const n=day.items.length,ng=day.items.filter(function(i){return NEG.indexOf(i.tier)>=0}).length;
+   h+='<button class="d has'+(!S.allDays&&S.date===ds?" on":"")+'" data-d="'+ds+'">'+dd+'<span class="ct">'+n+'</span><small>'+ng+' '+u.neg+'</small></button>'}
+  else h+='<div class="d">'+dd+'</div>'}
+ $("cal").innerHTML=h;
+ const sc=scope();const mx=Math.max(1,sc.length);
+ $("bal").innerHTML=TIERS.map(function(t){const n=sc.filter(function(i){return i.tier===t}).length;
+  return '<div class="row" data-tier="'+t+'"><span style="width:118px">'+tierB(t)+'</span><span class="bar"><i style="width:'+(100*n/mx)+'%;background:'+COL[t]+'"></i></span><b style="width:22px;text-align:right">'+n+'</b></div>'}).join("");
+ const di=days.findIndex(function(x){return x.date===S.date});const day=days[di];
+ $("dTitle").textContent=S.allDays?u.allDays:fmt(S.date);
+ $("dMeta").textContent=S.allDays?(all.length+" "+u.items+" · "+days.length+" "+(S.lang==="el"?"ημέρες":"days")):(day.items.length+" "+u.items+" · "+day.pdf+" · "+day.pages+" "+u.pages);
+ $("prev").disabled=S.allDays||di<=0;$("next").disabled=S.allDays||di>=days.length-1;
+ $("chips").innerHTML='<button class="chip'+(S.tiers.length?"":" on")+'" data-chip="">'+u.allT+'</button>'+TIERS.map(function(t){const n=sc.filter(function(i){return i.tier===t}).length;
+  return '<button class="chip'+(S.tiers.indexOf(t)>=0?" on":"")+'" data-chip="'+t+'"><span class="dot" style="background:'+COL[t]+'"></span>'+TL[S.lang][t]+' · '+n+'</button>'}).join("");
+ const list=sorted(filtered());const v=$("view");
+ if(S.tab==="front"){
+  if(!list.length){v.innerHTML='<div class="empty">'+u.none+'</div>';return}
+  const cols=[["tier",u.th[0],""],["title",u.th[1],""],["target",u.th[2],"hm"],["topic",u.th[3],"hm"],["outlet",u.th[4],"hm"],["page",u.th[5],"hm"]];if(S.allDays)cols.push(["date",u.th[6],"hm"]);
+  v.innerHTML='<table class="tbl"><thead><tr>'+cols.map(function(c){return '<th class="'+c[2]+'" data-sort="'+c[0]+'">'+c[1]+(S.sort===c[0]?(S.dir>0?" ▲":" ▼"):"")+'</th>'}).join("")+'</tr></thead><tbody>'+
+  list.map(function(i){return '<tr class="it" data-id="'+esc(i.id)+'"><td>'+tierB(i.tier)+'</td><td><div class="t">'+esc(title(i))+'</div><div class="s">'+esc(i.summary)+'</div></td><td class="hm">'+esc(tgt(i.target))+'</td><td class="hm">'+esc(i.topic)+'</td><td class="hm">'+esc(i.outlet)+'</td><td class="hm">'+esc(i.page)+'</td>'+(S.allDays?'<td class="hm">'+short(i._date)+'</td>':"")+'</tr>'}).join("")+'</tbody></table>'}
+ else if(S.tab==="reb"){const ng=list.filter(function(i){return NEG.indexOf(i.tier)>=0});
+  if(!ng.length){v.innerHTML='<div class="empty">'+u.none+'</div>';return}
+  v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+COL[i.tier]+'">'+tierB(i.tier)+' <span class="mut">· '+esc(i.outlet)+', '+u.page+' '+esc(i.page)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4><p>'+esc(i.rebuttal||i.summary)+'</p></div>'}).join("")+'</div>'}
+ else{const maxD=Math.max.apply(null,days.map(function(d){return d.items.length}));
+  const perDay=days.map(function(d){return '<div class="trow" data-d="'+d.date+'"><span>'+short(d.date)+'</span><span class="stack" style="width:'+(100*d.items.length/maxD)+'%">'+TIERS.map(function(t){const n=d.items.filter(function(i){return i.tier===t}).length;return n?'<i title="'+TL[S.lang][t]+': '+n+'" style="flex:'+n+';background:'+COL[t]+'"></i>':""}).join("")+'</span><b>'+d.items.length+'</b></div>'}).join("");
+  function counts(arr,key){const m={};arr.forEach(function(i){m[i[key]]=(m[i[key]]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+  const negs=all.filter(function(i){return NEG.indexOf(i.tier)>=0});const bt=counts(negs,"topic"),bo=counts(all,"outlet");
+  function bars(arr,key){const m=Math.max.apply(null,arr.map(function(x){return x[1]}));return arr.map(function(x){return '<div class="trow" data-f="'+key+'" data-v="'+esc(x[0])+'"><span>'+esc(x[0])+'</span><span class="stack" style="width:'+(100*x[1]/m)+'%"><i style="flex:1;background:var(--navy)"></i></span><b>'+x[1]+'</b></div>'}).join("")}
+  v.innerHTML='<div class="panel"><h3>'+u.perDay+'</h3>'+perDay+'<div class="legend">'+TIERS.map(function(t){return '<span>'+tierB(t)+'</span>'}).join("")+'</div></div><div class="grid2"><div class="panel"><h3>'+u.byTopic+'</h3>'+bars(bt,"topic")+'</div><div class="panel"><h3>'+u.byOut+'</h3>'+bars(bo,"outlet")+'</div></div>'}
+}
+function openItem(id){const i=all.find(function(x){return x.id===id});if(!i)return;const u=U[S.lang];
+ let h='<button class="btn close" id="closeD">'+u.close+'</button>'+tierB(i.tier)+'<h2>'+esc(title(i))+'</h2>';
+ if(S.lang==="en"&&i.title_el)h+='<div class="mut">'+esc(i.title_el)+'</div>';
+ h+='<div class="meta"><b>'+u.dateL+'</b><span>'+fmt(i._date)+'</span><b>'+u.outletL+'</b><span>'+esc(i.outlet)+', '+u.page+' '+esc(i.page)+'</span><b>'+u.tgtL+'</b><span>'+esc(tgt(i.target))+'</span><b>'+u.topL+'</b><span>'+esc(i.topic)+'</span><b>'+u.pdfL+'</b><span>'+esc(i._pdf)+'</span></div>';
+ h+='<h3>'+u.rat+'</h3><p>'+esc(u.ratTxt(i))+'</p>';
+ if(S.lang==="en")h+='<h3>'+u.summ+'</h3><p>'+esc(i.summary)+'</p>';
+ if(i.rebuttal)h+='<h3>'+u.rebut+'</h3><div class="reb">'+esc(i.rebuttal)+'</div>';
+ if(i.sources&&i.sources.length)h+='<h3>'+u.src+'</h3><ol class="srcs">'+i.sources.map(function(s){return '<li><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>'}).join("")+'</ol>';
+ $("drawer").innerHTML=h;$("drawer").classList.add("on");$("ov").classList.add("on");$("closeD").onclick=closeItem;$("closeD").focus()}
+function closeItem(){$("drawer").classList.remove("on");$("ov").classList.remove("on")}
+document.addEventListener("click",function(e){const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f]");if(!t||t.closest("#drawer"))return;
+ if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){S.tab=t.dataset.t}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false}
+ else if(t.dataset.chip!==undefined){const c=t.dataset.chip;if(!c)S.tiers=[];else{const k=S.tiers.indexOf(c);k>=0?S.tiers.splice(k,1):S.tiers.push(c)}}
+ else if(t.dataset.tier){S.tiers=[t.dataset.tier];S.tab="front"}
+ else if(t.dataset.f){S[t.dataset.f]=t.dataset.v;S.allDays=true;S.tab="front"}
+ else if(t.dataset.sort){if(S.sort===t.dataset.sort)S.dir=-S.dir;else{S.sort=t.dataset.sort;S.dir=1}}
+ else if(t.dataset.id){openItem(t.dataset.id);return}
+ render()});
+$("allBtn").onclick=function(){S.allDays=!S.allDays;render()};
+$("prev").onclick=function(){const i=days.findIndex(function(x){return x.date===S.date});if(i>0){S.date=days[i-1].date;render()}};
+$("next").onclick=function(){const i=days.findIndex(function(x){return x.date===S.date});if(i<days.length-1){S.date=days[i+1].date;render()}};
+$("q").oninput=function(e){S.q=e.target.value;render();$("q").focus()};
+["fTopic","fOutlet","fTarget"].forEach(function(id){$(id).onchange=function(e){S[{fTopic:"topic",fOutlet:"outlet",fTarget:"target"}[id]]=e.target.value;render()}});
+$("ov").onclick=closeItem;document.addEventListener("keydown",function(e){if(e.key==="Escape")closeItem()});
+render();
+};
+</script>
+<script>
+(function(){
+var CFG={url:"https://dnrksgxycgjzclzdikax.supabase.co",key:"sb_publishable_sqVedy86pf7gus64p9AfWQ_fMd8p8Ta"};
+var L={el:{h:"Είσοδος",p:"Η πρόσβαση επιτρέπεται μόνο σε εξουσιοδοτημένες διευθύνσεις ηλεκτρονικού ταχυδρομείου.",e:"Διεύθυνση email",send:"Αποστολή κωδικού",sent:"Στείλαμε κωδικό επαλήθευσης στη διεύθυνση ",c:"Κωδικός επαλήθευσης (6 ψηφία)",verify:"Επαλήθευση και είσοδος",back:"Αλλαγή διεύθυνσης",resend:"Νέος κωδικός",out:"Αποσύνδεση",load:"Φόρτωση δεδομένων…",bad:"Μη έγκυρη διεύθυνση email.",deny:"Η διεύθυνση αυτή δεν έχει πρόσβαση.",code:"Ο κωδικός δεν είναι σωστός ή έχει λήξει. Ζητήστε νέο κωδικό.",rate:"Πολλές προσπάθειες. Δοκιμάστε ξανά σε λίγα λεπτά.",mail:"Η αποστολή email δεν είναι ακόμη διαθέσιμη. Επικοινωνήστε με τον διαχειριστή.",link:"Ο σύνδεσμος έληξε ή χρησιμοποιήθηκε ήδη. Εισαγάγετε τον 6ψήφιο κωδικό από το email.",nod:"Ο λογαριασμός δεν έχει πρόσβαση στα δεδομένα.",err:"Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά."},
+en:{h:"Sign in",p:"Access is limited to authorised email addresses.",e:"Email address",send:"Send code",sent:"We sent a verification code to ",c:"Verification code (6 digits)",verify:"Verify and sign in",back:"Change address",resend:"New code",out:"Sign out",load:"Loading data…",bad:"Invalid email address.",deny:"This address does not have access.",code:"The code is wrong or has expired. Request a new code.",rate:"Too many attempts. Try again in a few minutes.",mail:"Email delivery is not available yet. Contact the administrator.",link:"The link has expired or was already used. Enter the 6-digit code from the email.",nod:"This account has no access to the data.",err:"Something went wrong. Please try again."}};
+var lang="el",email="",started=false;window.LOGIN_LANG=lang;
+function $(i){return document.getElementById(i)}
+function t(k){return L[lang][k]}
+function msg(k,ok){var m=$("lmsg");m.textContent=k?t(k):"";m.className="lmsg"+(k?(ok?" ok":" err"):"")}
+function paint(){["h","p"].forEach(function(k){$("l"+k.toUpperCase()).textContent=t(k)});$("lE").textContent=t("e");$("send").textContent=t("send");$("lC").textContent=t("c");$("verify").textContent=t("verify");$("back").textContent=t("back");$("resend").textContent=t("resend");$("signout").textContent=t("out");$("loading").textContent=t("load");if(email)$("lSent").textContent=t("sent")+email+".";
+ if(!started){$("kicker").textContent=lang==="el"?"Ημερήσια Ανασκόπηση Τύπου":"Daily Press Briefing";$("h1").textContent=lang==="el"?"Κατάταξη και Αντικρούσεις":"Classification and Rebuttals";$("sub").textContent=lang==="el"?"Πίνακας Ειδήσεων της ημέρας.":"Table of the day's news.";
+ document.querySelectorAll(".lang button").forEach(function(b){b.className=b.dataset.l===lang?"on":""})}}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.dataset.l;window.LOGIN_LANG=lang;paint()})});
+var hash=new URLSearchParams(location.hash.slice(1));var linkErr=hash.get("error_code")||hash.get("error");
+var sb=supabase.createClient(CFG.url,CFG.key,{auth:{flowType:"implicit",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+function show(v){$("login").hidden=v!=="login";$("loading").hidden=v!=="loading";$("dash").hidden=v!=="dash";$("foot").hidden=v!=="dash"}
+function step(c){$("stepE").hidden=c;$("stepC").hidden=!c;if(c)setTimeout(function(){$("code").focus()},50)}
+function errKey(e){var s=((e&&(e.code||e.error_code))||"")+" "+((e&&e.message)||"")+" "+((e&&e.status)||"");s=s.toLowerCase();
+ if(s.indexOf("rate")>=0||s.indexOf("429")>=0||s.indexOf("seconds")>=0)return"rate";if(s.indexOf("not authorized")>=0||s.indexOf("smtp")>=0||s.indexOf("sending")>=0)return"mail";
+ if(s.indexOf("signup")>=0||s.indexOf("not allowed")>=0||s.indexOf("database error")>=0||s.indexOf("422")>=0)return"deny";if(s.indexOf("expired")>=0||s.indexOf("invalid")>=0||s.indexOf("403")>=0)return"code";return"err"}
+function send(){var v=$("em").value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg("bad");return}
+ email=v;$("send").disabled=true;$("resend").disabled=true;msg("");
+ sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}).then(function(r){$("send").disabled=false;$("resend").disabled=false;
+  if(r.error){msg(errKey(r.error));return}paint();step(true)})}
+function verify(){var c=$("code").value.replace(/\D/g,"");if(c.length<6){msg("code");return}$("verify").disabled=true;msg("");
+ sb.auth.verifyOtp({email:email,token:c,type:"email"}).then(function(r){$("verify").disabled=false;if(r.error){msg(errKey(r.error));return}})}
+$("send").onclick=send;$("em").onkeydown=function(e){if(e.key==="Enter")send()};
+$("verify").onclick=verify;$("code").onkeydown=function(e){if(e.key==="Enter")verify()};
+$("back").onclick=function(){step(false);msg("")};$("resend").onclick=send;
+$("signout").onclick=function(){sb.auth.signOut().finally(function(){location.replace(location.pathname)})};
+function load(session){if(started)return;started=true;show("loading");$("who").textContent=session.user.email;$("who").hidden=false;$("signout").hidden=false;
+ sb.from("briefing_days").select("day,pdf,pages,items,updated_at").order("day").then(function(r){
+  if(r.error||!r.data||!r.data.length){started=false;show("login");msg("nod");return}
+  var gen=r.data.reduce(function(m,d){var u=(d.updated_at||"").slice(0,10);return u>m?u:m},r.data[r.data.length-1].day);
+  var data={generated:gen,days:r.data.map(function(d){return{date:d.day,pdf:d.pdf,pages:d.pages,items:d.items||[]}})};
+  if(location.hash)history.replaceState(null,"",location.pathname);
+  show("dash");window.startDashboard(data)})}
+sb.auth.onAuthStateChange(function(ev,session){if(session&&session.user)load(session);else if(ev==="SIGNED_OUT"){location.replace(location.pathname)}});
+paint();show("loading");
+sb.auth.getSession().then(function(r){if(r.data&&r.data.session)load(r.data.session);else{show("login");if(linkErr){msg("link");history.replaceState(null,"",location.pathname)}}});
+})();
+</script>
+</body>
+</html>
