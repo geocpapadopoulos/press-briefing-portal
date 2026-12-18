@@ -123,18 +123,23 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;color:var(--mut);font-
 .tpill .rk{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
 .tpill:nth-child(1) .rk{background:#003580;color:#fff}
 .tpill .cnt{font-size:11.5px;font-weight:600;color:var(--mut)}
-.hero-wrap{margin-bottom:22px}
-.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:stretch}
+.hero-wrap{margin-bottom:18px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:8px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
-.hero-side{display:grid;gap:14px}
-.hcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-top:4px solid var(--navy);transition:border-color .15s,box-shadow .15s}
+.hero-side{display:grid;gap:8px}
+.hcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 16px 10px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;position:relative;overflow:hidden;border-top:3px solid var(--navy);transition:border-color .15s,box-shadow .15s}
 .hcard:hover{border-color:var(--navy);box-shadow:0 6px 20px rgba(11,37,69,.08)}
-.hcard.lead{background:linear-gradient(180deg,#eef4ff 0%,#ffffff 38%);border-top-color:#0047ab;padding:22px 24px}
-.hcard .hk{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0047ab;font-weight:700;margin-bottom:8px}
-.hcard h3{font-family:"Noto Serif",Georgia,serif;font-size:21px;line-height:1.32;margin:6px 0 10px;color:var(--ink)}
-.hcard.sm h3{font-size:16.5px;margin:6px 0 6px}
-.hcard p{margin:0 0 12px;color:var(--ink2);font-size:14px;line-height:1.55}
-.hcard.sm p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;margin-bottom:10px}
+.hcard.lead{background:linear-gradient(180deg,#eef4ff 0%,#ffffff 60%);border-top-color:#0047ab;padding:11px 16px 10px}
+.hcard .hk{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0047ab;font-weight:700;margin-bottom:0}
+.hcard h3{font-family:"Noto Serif",Georgia,serif;font-size:18px;line-height:1.3;margin:4px 0 3px;color:var(--ink)}
+.hcard.sm h3{font-size:17px;margin:4px 0 3px}
+.hcard p{margin:0 0 6px;color:var(--ink2);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hcard.sm p{font-size:13.5px;margin-bottom:6px}
+.hcard .ncard-top{margin-bottom:2px}
+.hfoot{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;padding-top:7px;border-top:1px solid #edf0f5}
+.hfoot .cov-row{margin-bottom:0}
+.hfoot-r{display:inline-flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
+@media(max-width:640px){.hcard,.hcard.lead{padding:10px 12px 9px}.hcard h3,.hcard.sm h3{font-size:16px}.hfoot-r{margin-left:0;justify-content:flex-start}}
 .tsec{margin-bottom:24px;scroll-margin-top:16px}
 .tsec.flash .thead{box-shadow:0 0 0 2px var(--gold)}
 .thead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:12px;margin-bottom:12px;transition:box-shadow .25s}
@@ -511,7 +516,7 @@ function renderFeed(list,u){
   function heroCard(i,idx){
    const isLead=idx===0;
    const isNeg=NEG.indexOf(i.tier)>=0;
-   return '<article class="hcard'+(isLead?" lead":" sm")+'" data-id="'+esc(i.id)+'" style="border-top-color:'+(isLead?"var(--navy)":COL[i.tier])+'"><div><div class="ncard-top"><span class="hk">'+esc(u.leadBadge)+' #'+(idx+1)+' · '+esc(i.topic)+'</span>'+tierB(i.tier)+'</div><h3>'+esc(title(i))+'</h3><p>'+esc(i.summary)+'</p>'+covChips(i,u)+'</div><div class="ncard-foot">'+rateHtml(i._date,"story",i.id,u.rateStory)+'<span class="foot-r">'+shareBtn("story",i.id)+'<span class="cta-l">'+esc(isNeg?u.ctaNeg:u.ctaPos)+'</span></span></div></article>';
+   return '<article class="hcard'+(isLead?" lead":" sm")+'" data-id="'+esc(i.id)+'" style="border-top-color:'+(isLead?"var(--navy)":COL[i.tier])+'"><div><div class="ncard-top"><span class="hk">'+esc(u.leadBadge)+' #'+(idx+1)+' · '+esc(i.topic)+'</span>'+tierB(i.tier)+'</div><h3>'+esc(title(i))+'</h3><p>'+esc(i.summary)+'</p></div><div class="hfoot">'+covChips(i,u)+'<span class="hfoot-r">'+rateHtml(i._date,"story",i.id,u.rateStory)+shareBtn("story",i.id)+'<span class="cta-l">'+esc(isNeg?u.ctaNeg:u.ctaPos)+'</span></span></div></article>';
   }
   out+='<section class="hero-wrap"><div class="sec-kicker">'+esc(u.leadK)+'</div><div class="hero-grid">'+heroCard(leads[0],0)+'<div class="hero-side">'+heroCard(leads[1],1)+heroCard(leads[2],2)+'</div></div></section>';
  }
