@@ -517,6 +517,30 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.sharepop,.ddoc,.fb{font-fam
  .sidepop#balPop{width:auto;max-width:none}
 }
 
+
+/* COS-101 stars: unified 1-5 star scoring */
+.scstars{display:inline-flex;align-items:center;gap:0;vertical-align:middle;flex-wrap:wrap}
+.scstars .scbtn{width:26px;height:28px;border:0;background:transparent;padding:1px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.scstars .scbtn svg{width:21px;height:21px;display:block;fill:#fff;stroke:#b8c2d1;stroke-width:1.6;stroke-linejoin:round;transition:fill .12s,stroke .12s,transform .12s}
+.scstars .scbtn:hover svg{transform:scale(1.1)}
+.scstars .scbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.scstars.s1 .scbtn.fill svg{fill:#b91c1c;stroke:#b91c1c}
+.scstars.s2 .scbtn.fill svg{fill:#ea580c;stroke:#ea580c}
+.scstars.s3 .scbtn.fill svg{fill:#64748b;stroke:#64748b}
+.scstars.s4 .scbtn.fill svg{fill:#16a34a;stroke:#16a34a}
+.scstars.s5 .scbtn.fill svg{fill:#15803d;stroke:#15803d}
+.scstars .sn{font-size:11.5px;font-weight:700;margin-left:5px;white-space:nowrap}
+.scstars.s1 .sn{color:#b91c1c}.scstars.s2 .sn{color:#c2410c}.scstars.s3 .sn{color:#64748b}.scstars.s4 .sn{color:#16a34a}.scstars.s5 .sn{color:#15803d}
+.scstars .ov-tag{margin-left:6px}
+.starbadge{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:13px;letter-spacing:.5px;white-space:nowrap;line-height:1}
+.starbadge .sn{font-size:11px;letter-spacing:0;opacity:.85}
+.starbadge.s1{color:#b91c1c}.starbadge.s2{color:#ea580c}.starbadge.s3{color:#64748b}.starbadge.s4{color:#16a34a}.starbadge.s5{color:#15803d}
+.bub-feat .starbadge.s1{color:#f87171}.bub-feat .starbadge.s2{color:#fb923c}.bub-feat .starbadge.s3{color:#cbd5e1}.bub-feat .starbadge.s4{color:#4ade80}.bub-feat .starbadge.s5{color:#34d399}
+.chip .cst{letter-spacing:.5px;font-size:13px}
+.chip.st1 .cst{color:#b91c1c}.chip.st2 .cst{color:#ea580c}.chip.st3 .cst{color:#64748b}.chip.st4 .cst{color:#16a34a}.chip.st5 .cst{color:#15803d}
+.chip.on .cst{color:#fff!important}
+.row .starbadge{font-size:14px}
+@media(max-width:640px){.scstars .scbtn{width:32px;height:34px}.scstars .scbtn svg{width:26px;height:26px}}
 </style>
 </head>
 <body>
@@ -592,7 +616,7 @@ function render(el,D,opt){
  h.push('<div class="btop" id="btop"><a class="bbtn bhome" id="bHome" href="'+esc(opt.home)+'">⌂ '+u.home+'</a><button class="bbtn bpdf" id="bPdf" type="button">⤓ '+u.pdf+'</button><span class="bsp"></span>'+(opt.email?'<span class="bwho" id="bWho">'+esc(opt.email)+'</span>':'')+'<span class="blang"><button type="button" data-bl="el" class="'+(lang==="el"?"on":"")+'">EL</button><button type="button" data-bl="en" class="'+(lang==="en"?"on":"")+'">EN</button></span></div>');
  h.push('<article class="ddoc" id="dossierDoc">');
  h.push('<div class="dk">'+u.kicker+'</div><h1 class="dt">'+esc(lang==="en"?D.title_en:D.title_el)+'</h1>'+(lang==="en"?'<div class="dsub">'+esc(D.title_el)+'</div>':''));
- h.push('<div class="dmeta"><span class="dbadge" style="background:'+(COL[D.tier]||NAVY)+'">'+esc(TL[lang][D.tier]||D.tier)+'</span><span><b>'+u.outlet+':</b> '+esc(D.outlet)+'</span><span><b>'+u.date+':</b> '+dmy(D.day)+'</span><span><b>'+u.page+':</b> '+esc(D.page==null||D.page===""?u.webp:D.page)+'</span><span><b>'+u.topic+':</b> '+esc(D.topic)+'</span><span><b>'+u.target+':</b> '+esc(D.target)+'</span></div>');
+ h.push('<div class="dmeta"><span class="dbadge" style="background:'+(COL[D.tier]||NAVY)+'">'+(function(){var m={VP:5,MP:4,MN:2,N:2,VN:1},n=m[D.tier]||3,g='';for(var q=1;q<=5;q++)g+=q<=n?'\u2605':'\u2606';var L=lang==='en'?['','Extremely negative','Negative','Neutral (disregarded)','Positive','Very positive']:['','Πολύ αρνητικό','Αρνητικό','Ουδέτερο (εξαιρείται)','Θετικό','Πολύ θετικό'];return g+' '+n+'/5 · '+L[n]})()+'</span><span><b>'+u.outlet+':</b> '+esc(D.outlet)+'</span><span><b>'+u.date+':</b> '+dmy(D.day)+'</span><span><b>'+u.page+':</b> '+esc(D.page==null||D.page===""?u.webp:D.page)+'</span><span><b>'+u.topic+':</b> '+esc(D.topic)+'</span><span><b>'+u.target+':</b> '+esc(D.target)+'</span></div>');
  if(u.note)h.push('<p class="dnote">'+u.note+'</p>');
  h.push('<section><h2>1. '+u.s1+'</h2><p class="dsum">'+esc(D.summary)+'</p></section>');
  h.push('<section><h2>2. '+u.s2+'</h2>');
@@ -648,8 +672,8 @@ const TL={el:{VP:"Πολύ Θετικό",MP:"Ήπια Θετικό",MN:"Ήπια
 const RL={el:["","1 αστέρι: Πολύ αρνητικό","2 αστέρια: Αρνητικό","3 αστέρια: Ουδέτερο","4 αστέρια: Θετικό","5 αστέρια: Πολύ θετικό"],en:["","1 star: Very negative","2 stars: Negative","3 stars: Neutral","4 stars: Positive","5 stars: Very positive"]};
 const STAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.4l2.95 6.1 6.7.93-4.87 4.7 1.18 6.67L12 17.62l-5.96 3.18 1.18-6.67L2.35 9.43l6.7-.93z"/></svg>';
 const ENT={"Πρόεδρος Χριστοδουλίδης":"President Christodoulides","Κυβερνητικός Εκπρόσωπος":"Government Spokesperson","Κυβέρνηση / Υπουργικό":"Government / Cabinet"};
-const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Ροή Ειδήσεων, Κατάταξη και Αντικρούσεις",sub:"Τα κύρια θέματα της ημέρας ανά θεματική, κατά συχνότητα κάλυψης σε Τύπο και κοινωνικά δίκτυα.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",flip:"Flipboard",live:"Ζωντανή Ροή",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλα τα Υπουργεία και το Κυβερνητικό Έργο",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",allMatch:"Εμφάνιση αποτελεσμάτων από όλες τις ημέρες",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη Αντίκρουση",evid:"Τεκμηρίωση",csup:"Επικοινωνιακή Υποστήριξη",more:"Περισσότερες πληροφορίες",comms:"Επικοινωνιακή Απάντηση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",origL:"Προέλευση",covL:"Κάλυψη",socL:"Κοινωνικά δίκτυα",web:"διαδικτυακή έκδοση",webS:"διαδ.",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},home:"Αρχική σελίδα",foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες.",viewFeed:"Ροή Ειδήσεων",viewTbl:"Συνοπτικός Πίνακας",rankNote:"Κατάταξη θεματικών κατά συχνότητα κάλυψης σε Τύπο και X",rankNotePress:"Κατάταξη θεματικών κατά συχνότητα κάλυψης στον Τύπο",trendingK:"Κυρίαρχες Θεματικές της Ημέρας",leadK:"Κύρια Θέματα της Ημέρας",leadBadge:"Κύριο Θέμα",feedK:"Ροή Ειδήσεων ανά Θεματική",art1:"δημοσίευμα",artN:"δημοσιεύματα",med1:"μέσο",medN:"μέσα",soc1:"αναφορά σε X",socN:"αναφορές σε X",ctaNeg:"Αντίκρουση & Απάντηση ›",ctaPos:"Τεκμηρίωση ›",rateStory:"Βαθμολόγηση",rateTheme:"Βαθμολόγηση θεματικής",avg:"Μ.Ο.",saved:"✓ Αποθηκεύτηκε"},
-en:{kicker:"Daily Press Briefing",h1:"Newsfeed, Classification and Rebuttals",sub:"Main news of the day by theme, ranked by press and social media coverage frequency.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",flip:"Flipboard",live:"Live Feed",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All Ministries and the Government's Work",allT:"All classes",items:"items",pages:"pages",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",allMatch:"Show results from all days",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",evid:"Supporting evidence (Greek)",csup:"Communication support (Greek)",more:"More information",comms:"Communications response (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",origL:"Origin",covL:"Coverage",socL:"Social media",web:"online edition",webS:"online",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},home:"Home",foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details.",viewFeed:"Newsfeed",viewTbl:"Summary Table",rankNote:"Themes ranked by combined press and X coverage frequency",rankNotePress:"Themes ranked by press coverage frequency",trendingK:"Top Trending Themes",leadK:"Main Stories of the Day",leadBadge:"Lead Story",feedK:"Newsfeed by Theme",art1:"article",artN:"articles",med1:"outlet",medN:"outlets",soc1:"X mention",socN:"X mentions",ctaNeg:"Rebuttal & Response ›",ctaPos:"Evidence ›",rateStory:"Rate",rateTheme:"Rate theme",avg:"Avg",saved:"✓ Saved"}};
+const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Ροή Ειδήσεων, Κατάταξη και Αντικρούσεις",sub:"Τα κύρια θέματα της ημέρας ανά θεματική, κατά συχνότητα κάλυψης σε Τύπο και κοινωνικά δίκτυα.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",flip:"Flipboard",live:"Ζωντανή Ροή",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλα τα Υπουργεία και το Κυβερνητικό Έργο",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",allMatch:"Εμφάνιση αποτελεσμάτων από όλες τις ημέρες",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη Αντίκρουση",evid:"Τεκμηρίωση",csup:"Επικοινωνιακή Υποστήριξη",more:"Περισσότερες πληροφορίες",comms:"Επικοινωνιακή Απάντηση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",origL:"Προέλευση",covL:"Κάλυψη",socL:"Κοινωνικά δίκτυα",web:"διαδικτυακή έκδοση",webS:"διαδ.",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){const n=starScore(i);return "Βαθμολογία "+starGlyph(n)+" "+n+"/5 («"+STAR_L.el[n]+"») για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},home:"Αρχική σελίδα",foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες.",viewFeed:"Ροή Ειδήσεων",viewTbl:"Συνοπτικός Πίνακας",rankNote:"Κατάταξη θεματικών κατά συχνότητα κάλυψης σε Τύπο και X",rankNotePress:"Κατάταξη θεματικών κατά συχνότητα κάλυψης στον Τύπο",trendingK:"Κυρίαρχες Θεματικές της Ημέρας",leadK:"Κύρια Θέματα της Ημέρας",leadBadge:"Κύριο Θέμα",feedK:"Ροή Ειδήσεων ανά Θεματική",art1:"δημοσίευμα",artN:"δημοσιεύματα",med1:"μέσο",medN:"μέσα",soc1:"αναφορά σε X",socN:"αναφορές σε X",ctaNeg:"Αντίκρουση & Απάντηση ›",ctaPos:"Τεκμηρίωση ›",rateStory:"Βαθμολόγηση",rateTheme:"Βαθμολόγηση θεματικής",avg:"Μ.Ο.",saved:"✓ Αποθηκεύτηκε"},
+en:{kicker:"Daily Press Briefing",h1:"Newsfeed, Classification and Rebuttals",sub:"Main news of the day by theme, ranked by press and social media coverage frequency.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",flip:"Flipboard",live:"Live Feed",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All Ministries and the Government's Work",allT:"All classes",items:"items",pages:"pages",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",allMatch:"Show results from all days",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",evid:"Supporting evidence (Greek)",csup:"Communication support (Greek)",more:"More information",comms:"Communications response (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",origL:"Origin",covL:"Coverage",socL:"Social media",web:"online edition",webS:"online",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){const n=starScore(i);return "Scored "+starGlyph(n)+" "+n+"/5 (\""+STAR_L.en[n]+"\") for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},home:"Home",foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details.",viewFeed:"Newsfeed",viewTbl:"Summary Table",rankNote:"Themes ranked by combined press and X coverage frequency",rankNotePress:"Themes ranked by press coverage frequency",trendingK:"Top Trending Themes",leadK:"Main Stories of the Day",leadBadge:"Lead Story",feedK:"Newsfeed by Theme",art1:"article",artN:"articles",med1:"outlet",medN:"outlets",soc1:"X mention",socN:"X mentions",ctaNeg:"Rebuttal & Response ›",ctaPos:"Evidence ›",rateStory:"Rate",rateTheme:"Rate theme",avg:"Avg",saved:"✓ Saved"}};
 const MON={el:["Ιανουαρίου","Φεβρουαρίου","Μαρτίου","Απριλίου","Μαΐου","Ιουνίου","Ιουλίου","Αυγούστου","Σεπτεμβρίου","Οκτωβρίου","Νοεμβρίου","Δεκεμβρίου"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 const WD={el:["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
 const days=DATA.days.slice().sort(function(a,b){return a.date<b.date?-1:1});
@@ -669,7 +693,15 @@ function loadInitialRatings(rows){
 loadInitialRatings(AUTH.ratings);
 
 /* COS-101: Overrides, Bookmarks, Dossier index, Live Feed, Trend of Day, Negative by Outlet */
-const TIER_BY_EL={"Πολύ Θετικό":"VP","Ήπια Θετικό":"MP","Ήπια Αρνητικό":"MN","Αρνητικό":"N","Πολύ Αρνητικό":"VN","Δεν μας αφορά":"IRR"};
+const STAR_OF={VP:5,MP:4,MN:2,N:2,VN:1,IRR:3,NEU:3};
+const CODE_OF_STAR={1:"VN",2:"N",3:"NEU",4:"MP",5:"VP"};
+const STAR_STORE={1:"Πολύ Αρνητικό",2:"Αρνητικό",3:"Δεν μας αφορά",4:"Ήπια Θετικό",5:"Πολύ Θετικό"};
+const STAR_L={el:["","Πολύ αρνητικό","Αρνητικό","Ουδέτερο (εξαιρείται)","Θετικό","Πολύ θετικό"],en:["","Extremely negative","Negative","Neutral (disregarded)","Positive","Very positive"]};
+const STAR_TIP={el:["","1 αστέρι: Πολύ αρνητικό","2 αστέρια: Αρνητικό","3 αστέρια: Ουδέτερο (εξαιρείται)","4 αστέρια: Θετικό","5 αστέρια: Πολύ θετικό"],en:["","1 star: Extremely negative","2 stars: Negative","3 stars: Neutral (disregarded)","4 stars: Positive","5 stars: Very positive"]};
+function starGlyph(n){let g="";for(let q=1;q<=5;q++)g+=q<=n?"\u2605":"\u2606";return g}
+function tierStars(t){return STAR_OF[t]||3}
+function starScore(i){return tierStars(effTier(i))}
+const TIER_BY_EL={"Πολύ Θετικό":"VP","Ήπια Θετικό":"MP","Ήπια Αρνητικό":"MN","Αρνητικό":"N","Πολύ Αρνητικό":"VN","Δεν μας αφορά":"IRR","Ουδέτερο":"NEU"};
 const EL_BY_TIER={VP:"Πολύ Θετικό",MP:"Ήπια Θετικό",MN:"Ήπια Αρνητικό",N:"Αρνητικό",VN:"Πολύ Αρνητικό",IRR:"Δεν μας αφορά"};
 const OSTORE={};
 (AUTH.overrides||[]).forEach(function(r){
@@ -689,43 +721,45 @@ let LIVE_FETCHED_AT=LIVE_ROWS.length?LIVE_ROWS.reduce(function(m,r){return (r.fe
 
 function oKey(day,id){return day+"::"+id}
 function effTier(i){const o=OSTORE[oKey(i._date,i.id)];return o?o.code:i.tier}
-function isIrr(i){return effTier(i)==="IRR"}
-function isNeg(i){return NEG.indexOf(effTier(i))>=0}
-function isPos(i){const t=effTier(i);return t==="VP"||t==="MP"}
+function isIrr(i){return starScore(i)===3}
+function isNeg(i){return starScore(i)<=2}
+function isPos(i){return starScore(i)>=4}
 function isOverridden(i){return !!OSTORE[oKey(i._date,i.id)]}
 function isBookmarked(i){return !!BSTORE[oKey(i._date,i.id)]}
 function hasDossier(i){return DOSSIER_SET.size?DOSSIER_SET.has(i.id):!!(i.rebuttal||i.evidence)}
-function tierLabel(code){
- if(code==="IRR")return S.lang==="el"?"Δεν μας αφορά":"Not relevant";
- return (TL[S.lang]&&TL[S.lang][code])||code;
-}
+function tierLabel(code){return STAR_TIP[S.lang][tierStars(code)]}
 function tierCol(code){return code==="IRR"?"#64748b":(COL[code]||"#64748b")}
-function effTierB(i){
- const c=effTier(i);
- const ov=isOverridden(i)?'<span class="ov-tag" title="'+esc(S.lang==="el"?"Τροποποιήθηκε από την ομάδα":"Modified by team")+'">'+esc(S.lang==="el"?"Τροποποιήθηκε από την ομάδα":"Team override")+'</span>':"";
- return '<span class="tier'+(c==="IRR"?" irr":"")+'"><span class="dot" style="background:'+tierCol(c)+'"></span>'+esc(tierLabel(c))+'</span>'+ov;
+function starBadge(i,withNum){
+ const n=starScore(i);
+ return '<span class="starbadge s'+n+'" title="'+esc(STAR_TIP[S.lang][n])+'" aria-label="'+esc(STAR_TIP[S.lang][n])+'">'+starGlyph(n)+(withNum===false?"":'<span class="sn">'+n+'/5</span>')+'</span>';
 }
-function saveOverride(day,id,code){
+function starBadgeN(n,withNum){
+ return '<span class="starbadge s'+n+'" title="'+esc(STAR_TIP[S.lang][n])+'">'+starGlyph(n)+(withNum===false?"":'<span class="sn">'+n+'/5</span>')+'</span>';
+}
+function effTierB(i){return scoreStars(i)}
+function scoreStars(i){
+ const n=starScore(i),el=S.lang==="el";
+ const ov=isOverridden(i)?'<span class="ov-tag" title="'+esc(el?"Τροποποιήθηκε από την ομάδα":"Modified by team")+'">'+esc(el?"Τροποποιήθηκε από την ομάδα":"Team override")+'</span>':"";
+ const btns=[1,2,3,4,5].map(function(v){
+  return '<button type="button" class="scbtn'+(v<=n?" fill":"")+'" data-score-day="'+esc(i._date)+'" data-score-id="'+esc(i.id)+'" data-score-val="'+v+'" role="radio" aria-checked="'+(v===n?"true":"false")+'" aria-label="'+esc(STAR_TIP[S.lang][v])+'" title="'+esc(STAR_TIP[S.lang][v])+'">'+STAR_SVG+'</button>';
+ }).join("");
+ return '<span class="scstars s'+n+'" data-scwrap="1" role="radiogroup" aria-label="'+esc((el?"Βαθμολογία: ":"Score: ")+STAR_TIP[S.lang][n])+'" title="'+esc(STAR_TIP[S.lang][n])+'">'+btns+'<span class="sn">'+n+'/5</span>'+ov+'</span>';
+}
+function overrideHtml(i){return ""}
+function saveScore(day,id,stars){
  const it=all.find(function(x){return x.id===id&&x._date===day})||all.find(function(x){return x.id===id});
- if(!it)return;
+ if(!it||!CODE_OF_STAR[stars])return;
  const k=oKey(day,id);
- if(code===it.tier){
+ if(stars===tierStars(it.tier)){
   delete OSTORE[k];
   if(AUTH.sb&&MY_EMAIL){AUTH.sb.from("briefing_overrides").delete().eq("id",k).then(function(r){if(r.error)console.warn("override delete err",r.error)})}
  }else{
-  const sent=EL_BY_TIER[code];if(!sent)return;
-  const now=new Date().toISOString();
-  OSTORE[k]={sentiment:sent,code:code,by:MY_EMAIL||"local@user",at:now};
+  const sent=STAR_STORE[stars],now=new Date().toISOString();
+  OSTORE[k]={sentiment:sent,code:CODE_OF_STAR[stars],by:MY_EMAIL||"local@user",at:now};
   if(AUTH.sb&&MY_EMAIL){AUTH.sb.from("briefing_overrides").upsert({id:k,day_date:day,story_id:id,override_sentiment:sent,updated_by:MY_EMAIL,updated_at:now},{onConflict:"id"}).then(function(r){if(r.error)console.warn("override upsert err",r.error)})}
  }
  render();
  if(S.openId===id)openItem(id,true);
-}
-function overrideHtml(i){
- const c=effTier(i),el=S.lang==="el";
- const opts=[["VP",tierLabel("VP")],["MP",tierLabel("MP")],["MN",tierLabel("MN")],["N",tierLabel("N")],["VN",tierLabel("VN")],["IRR",tierLabel("IRR")]];
- return '<span class="ovwrap" data-ovwrap="1"><select class="ovsel" data-ov-day="'+esc(i._date)+'" data-ov-id="'+esc(i.id)+'" aria-label="'+esc(el?"Αλλαγή διαβάθμισης":"Change classification")+'" title="'+esc(el?"Αλλαγή διαβάθμισης":"Change classification")+'">'+
-  opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===c?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select></span>';
 }
 const BM_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
 function bookmarkBtn(i){
@@ -775,7 +809,7 @@ function renderTrendDay(groups,u){
   return '<button type="button" class="tday-th" data-jump="theme-sec-'+idx+'">#'+(idx+1)+' '+esc(g.topic)+'</button>';
  }).join("");
  return '<section class="tday" id="trendDay"><div class="tday-top"><div class="tday-l"><span class="tday-k">'+esc(el?"Τάση της Ημέρας":"Trend of the Day")+'</span><span class="tday-pill '+cls+'">'+esc(lbl)+'</span></div>'+
-  '<div class="tday-nums"><span class="p">'+esc(el?"Θετικά":"Positive")+': '+posN+' ('+posPct+'%)</span><span class="n">'+esc(el?"Αρνητικά":"Negative")+': '+negN+' ('+negPct+'%)</span>'+(irrN?'<span class="ex">'+esc(el?"Εξαιρέθηκαν":"Excluded")+': '+irrN+'</span>':"")+'</div></div>'+
+  '<div class="tday-nums"><span class="p">'+esc(el?"Θετικά":"Positive")+': '+posN+' ('+posPct+'%)</span><span class="n">'+esc(el?"Αρνητικά":"Negative")+': '+negN+' ('+negPct+'%)</span>'+(irrN?'<span class="ex">'+esc(el?"Ουδέτερα (εξαιρούνται)":"Neutral (disregarded)")+': '+irrN+'</span>':"")+'</div></div>'+
   '<div class="tday-bar" role="img" aria-label="'+esc((el?"Θετικά ":"Positive ")+posPct+"%, "+(el?"Αρνητικά ":"Negative ")+negPct+"%")+'"><span class="bp" style="width:'+posPct+'%"></span><span class="bn" style="width:'+negPct+'%"></span></div>'+
   (topTh?'<div class="tday-themes"><span class="tlbl">'+esc(el?"Θέματα που απασχολούν:":"Top themes:")+'</span>'+topTh+'</div>':"")+
   '</section>';
@@ -924,7 +958,7 @@ function matchF(i){const words=norm(S.q).split(" ").filter(Boolean);
  if(!S.showIrr&&isIrr(i))return false;
  if(S.bmOnly&&!isBookmarked(i))return false;
  if(S.topic&&norm(i.topic)!==norm(S.topic))return false;if(S.outlet&&norm(i.outlet)!==norm(S.outlet)&&!itemOutlets(i).some(function(o){return norm(o)===norm(S.outlet)}))return false;if(S.target&&norm(i.target)!==norm(S.target))return false;
- if(S.tiers.length&&S.tiers.indexOf(effTier(i))<0)return false;
+ if(S.tiers.length&&S.tiers.indexOf(starScore(i))<0)return false;
  if(words.length){const h=hay(i);for(let k=0;k<words.length;k++)if(h.indexOf(words[k])<0)return false}return true}
 function matchBase(i){const words=norm(S.q).split(" ").filter(Boolean);
  if(!S.showIrr&&isIrr(i))return false;
@@ -1011,7 +1045,7 @@ function saveRating(day,type,key,val){
  }
 }
 function sorted(list){const k=S.sort,d=S.dir;return list.slice().sort(function(a,b){let x,y;
- if(k==="tier"){x=SEV[a.tier];y=SEV[b.tier]}else if(k==="page"){x=a.page;y=b.page}else if(k==="date"){x=a._date;y=b._date}else if(k==="title"){x=title(a);y=title(b)}else{x=a[k]||"";y=b[k]||""}
+ if(k==="tier"){x=starScore(a);y=starScore(b)}else if(k==="page"){x=a.page;y=b.page}else if(k==="date"){x=a._date;y=b._date}else if(k==="title"){x=title(a);y=title(b)}else{x=a[k]||"";y=b[k]||""}
  return (x<y?-1:x>y?1:(a._date<b._date?1:-1))*d})}
 function opts(sel,label,key){const vals=Array.from(new Set(all.map(function(i){return i[key]})));if(S[key]&&vals.indexOf(S[key])<0)vals.push(S[key]);vals.sort(function(a,b){return a.localeCompare(b,"el")});
  sel.innerHTML='<option value="">'+esc(label)+'</option>'+vals.map(function(v){return '<option value="'+esc(v)+'"'+(S[key]===v?" selected":"")+'>'+esc(key==="target"?tgt(v):v)+'</option>'}).join("")}
@@ -1047,7 +1081,7 @@ function renderFeed(list,u){
   const sList=sorted(list);
   const cols=[["tier",u.th[0],""],["title",u.th[1],""],["target",u.th[2],"hm"],["topic",u.th[3],"hm"],["outlet",u.th[4],"hm"],["page",u.th[5],"hm"]];if(S.allDays)cols.push(["date",u.th[6],"hm"]);cols.push(["share","",""]);
   return out+'<table class="tbl"><thead><tr>'+cols.map(function(c){return '<th class="'+c[2]+'" data-sort="'+c[0]+'">'+c[1]+(S.sort===c[0]?(S.dir>0?" ▲":" ▼"):"")+'</th>'}).join("")+'</tr></thead><tbody>'+
-   sList.map(function(i){return '<tr class="it" data-id="'+esc(i.id)+'"><td>'+tierB(i.tier)+'</td><td><div class="t">'+esc(title(i))+'</div><div class="s">'+esc(i.summary)+'</div></td><td class="hm">'+esc(tgt(i.target))+'</td><td class="hm">'+esc(i.topic)+'</td><td class="hm">'+esc(i.outlet)+'</td><td class="hm">'+esc(i.page==null||i.page===""?u.webS:i.page)+'</td>'+(S.allDays?'<td class="hm">'+short(i._date)+'</td>':"")+'<td class="shc">'+shareBtn("story",i.id,null,true)+'</td></tr>'}).join("")+'</tbody></table>';
+   sList.map(function(i){return '<tr class="it" data-id="'+esc(i.id)+'"><td>'+starBadge(i)+'</td><td><div class="t">'+esc(title(i))+'</div><div class="s">'+esc(i.summary)+'</div></td><td class="hm">'+esc(tgt(i.target))+'</td><td class="hm">'+esc(i.topic)+'</td><td class="hm">'+esc(i.outlet)+'</td><td class="hm">'+esc(i.page==null||i.page===""?u.webS:i.page)+'</td>'+(S.allDays?'<td class="hm">'+short(i._date)+'</td>':"")+'<td class="shc">'+shareBtn("story",i.id,null,true)+'</td></tr>'}).join("")+'</tbody></table>';
  }
  out+=renderTrendDay(groups,u);
  out+='<section class="trend-box bub-panel"><div class="bub-head"><div class="sec-kicker">'+esc(S.lang==="el"?"Θέματα που επικρατούν":"Dominant themes")+'</div><p class="bub-note">'+esc(hasAnySocial?u.rankNote:u.rankNotePress)+(S.lang==="el"?(hasAnySocial?". Το μέγεθος του κύκλου δείχνει τη συνολική κάλυψη κάθε θεματικής σε μέσα ενημέρωσης και στο X.":". Το μέγεθος του κύκλου δείχνει τη συνολική κάλυψη κάθε θεματικής στα μέσα ενημέρωσης."):(hasAnySocial?". Circle size shows each theme's combined coverage in outlets and on X.":". Circle size shows each theme's coverage in news outlets."))+'</p></div><div class="bubbles">';
@@ -1062,7 +1096,7 @@ function renderFeed(list,u){
  }).join("");
  out+='</div>';
  const feat=groups.length?groups[0].items[0]:null;
- if(feat){out+='<div class="bub-feat" data-id="'+esc(feat.id)+'"><div class="fk"><span><b>'+esc(groups[0].topic)+'</b> · '+esc(TL[S.lang][feat.tier])+'</span><span>'+esc(groups[0].outletMentions+' '+(groups[0].outletMentions===1?u.med1:u.medN))+'</span></div><h3>'+esc(title(feat))+'</h3><div class="fo">'+itemOutlets(feat).map(function(o){return '<span>'+esc(o)+'</span>'}).join("")+(itemSocial(feat)>0?'<span>X · '+itemSocial(feat)+'</span>':"")+'</div></div>'}
+ if(feat){out+='<div class="bub-feat" data-id="'+esc(feat.id)+'"><div class="fk"><span><b>'+esc(groups[0].topic)+'</b> · '+starBadge(feat)+'</span><span>'+esc(groups[0].outletMentions+' '+(groups[0].outletMentions===1?u.med1:u.medN))+'</span></div><h3>'+esc(title(feat))+'</h3><div class="fo">'+itemOutlets(feat).map(function(o){return '<span>'+esc(o)+'</span>'}).join("")+(itemSocial(feat)>0?'<span>X · '+itemSocial(feat)+'</span>':"")+'</div></div>'}
  out+='</section>';
  if(!activeF()&&list.length>=3){
   const leads=list.slice().sort(function(a,b){
@@ -1074,7 +1108,7 @@ function renderFeed(list,u){
    const isLead=idx===0;
    const neg=isNeg(i),c=effTier(i);
    const dos=hasDossier(i)?'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>':"";
-   return '<article class="hcard'+(isLead?" lead":" sm")+(isIrr(i)?" is-irr":"")+'" data-id="'+esc(i.id)+'" style="border-top-color:'+(isLead?"var(--navy)":tierCol(c))+'"><div><div class="ncard-top"><span class="hk">'+esc(u.leadBadge)+' #'+(idx+1)+' · '+esc(i.topic)+'</span><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+effTierB(i)+overrideHtml(i)+'</span></div><h3>'+esc(title(i))+'</h3><p>'+esc(i.summary)+'</p></div><div class="hfoot">'+covChips(i,u)+'<span class="hfoot-r">'+rateHtml(i._date,"story",i.id,u.rateStory)+bookmarkBtn(i)+shareBtn("story",i.id)+dos+'<span class="cta-l">'+esc(neg?u.ctaNeg:u.ctaPos)+'</span></span></div></article>';
+   return '<article class="hcard'+(isLead?" lead":" sm")+(isIrr(i)?" is-irr":"")+'" data-id="'+esc(i.id)+'" style="border-top-color:'+(isLead?"var(--navy)":tierCol(c))+'"><div><div class="ncard-top"><span class="hk">'+esc(u.leadBadge)+' #'+(idx+1)+' · '+esc(i.topic)+'</span><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+effTierB(i)+overrideHtml(i)+'</span></div><h3>'+esc(title(i))+'</h3><p>'+esc(i.summary)+'</p></div><div class="hfoot">'+covChips(i,u)+'<span class="hfoot-r">'+bookmarkBtn(i)+shareBtn("story",i.id)+dos+'<span class="cta-l">'+esc(neg?u.ctaNeg:u.ctaPos)+'</span></span></div></article>';
   }
   out+='<section class="hero-wrap"><div class="sec-kicker">'+esc(u.leadK)+'</div><div class="hero-grid">'+heroCard(leads[0],0)+'<div class="hero-side">'+heroCard(leads[1],1)+heroCard(leads[2],2)+'</div></div></section>';
  }
@@ -1090,7 +1124,7 @@ function renderFeed(list,u){
   const cards=g.items.map(function(i){
    const neg=isNeg(i),c=effTier(i);
    const dos=hasDossier(i)?'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>':"";
-   return '<article class="ncard'+(isIrr(i)?" is-irr":"")+'" data-id="'+esc(i.id)+'" style="border-left-color:'+tierCol(c)+'"><div><div class="ncard-top"><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+effTierB(i)+overrideHtml(i)+'</span><span class="mtag">'+esc(tgt(i.target))+(S.allDays?' · '+short(i._date):"")+'</span></div><h4>'+esc(title(i))+'</h4><p class="sum">'+esc(i.summary)+'</p>'+covChips(i,u)+'</div><div class="ncard-foot">'+rateHtml(i._date,"story",i.id,u.rateStory)+'<span class="foot-r">'+bookmarkBtn(i)+shareBtn("story",i.id)+dos+'<span class="cta-l">'+esc(neg?u.ctaNeg:u.ctaPos)+'</span></span></div></article>';
+   return '<article class="ncard'+(isIrr(i)?" is-irr":"")+'" data-id="'+esc(i.id)+'" style="border-left-color:'+tierCol(c)+'"><div><div class="ncard-top"><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+effTierB(i)+overrideHtml(i)+'</span><span class="mtag">'+esc(tgt(i.target))+(S.allDays?' · '+short(i._date):"")+'</span></div><h4>'+esc(title(i))+'</h4><p class="sum">'+esc(i.summary)+'</p>'+covChips(i,u)+'</div><div class="ncard-foot">'+'<span class="foot-r">'+bookmarkBtn(i)+shareBtn("story",i.id)+dos+'<span class="cta-l">'+esc(neg?u.ctaNeg:u.ctaPos)+'</span></span></div></article>';
   }).join("");
   return '<section class="tsec" id="theme-sec-'+idx+'"><div class="thead"><div class="thead-l"><div class="thead-top"><span class="rk-badge">#'+(idx+1)+'</span><h3>'+esc(g.topic)+'</h3><span class="sdots">'+dots+'</span></div><div class="tstats"><span class="stat-b">'+esc(artTxt)+'</span><span class="stat-b">'+esc(medTxt)+'</span>'+socBadge+'</div>'+thCov+'</div><div class="thead-r">'+rateHtml(dayKey,"theme",g.topic,u.rateTheme)+shareBtn("theme",g.topic,dayKey)+'</div></div><div class="nf-grid">'+cards+'</div></section>';
  }).join("");
@@ -1155,7 +1189,7 @@ function renderFlip(list,u){
  if(!side)side+='<div class="fb-sec"><h4>'+esc(u.summ)+'</h4><div class="reb">'+esc(i.summary)+'</div></div>';
  if(i.sources&&i.sources.length)side+='<div class="fb-src"><b>'+esc(u.src)+'</b><ol>'+i.sources.map(function(s){return '<li><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>'}).join("")+'</ol></div>';
  h+=side+'</div>';
- h+='<div class="fb-pfoot"><span class="fb-foot-r">'+rateHtml(i._date,"story",i.id,u.rateStory)+bookmarkBtn(i)+shareBtn("story",i.id)+'</span><span class="fb-fnum">'+(2*idx+2)+'</span></div></div>';
+ h+='<div class="fb-pfoot"><span class="fb-foot-r">'+bookmarkBtn(i)+shareBtn("story",i.id)+'</span><span class="fb-fnum">'+(2*idx+2)+'</span></div></div>';
  h+='</article></div>';
  h+='<div class="fb-folio"><button type="button" class="fb-fbtn" data-fb="-1" aria-label="'+esc(el?"Προηγούμενη σελίδα":"Previous page")+'"'+dis1+'>‹</button><div class="fb-fmid"><span class="fb-fcount" aria-live="polite">'+(idx+1)+' / '+n+'</span><span class="fb-flabel"><b>#'+cur.rank+' '+esc(i.topic)+'</b> · '+esc(title(i))+'</span></div><button type="button" class="fb-fbtn" data-fb="1" aria-label="'+esc(el?"Επόμενη σελίδα":"Next page")+'"'+dis2+'>›</button></div>';
  h+='</div></section>';
@@ -1225,8 +1259,8 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  $("cal").innerHTML=h;
  const sc=scope();const sb=sc.filter(matchBase);const mx=Math.max(1,sb.length);
  const sbAct=sb.filter(function(i){return !isIrr(i)});const mxA=Math.max(1,sbAct.length);
- $("bal").innerHTML=TIERS.map(function(t){const n=sbAct.filter(function(i){return effTier(i)===t}).length;
-  const sel=S.tiers.length===1&&S.tiers[0]===t;return '<button type="button" class="row'+(sel?" on":"")+'" data-tier="'+t+'" aria-pressed="'+(sel?"true":"false")+'" title="'+esc(TL[S.lang][t])+'"><span style="width:118px">'+tierB(t)+'</span><span class="bar"><i style="width:'+(100*n/mxA)+'%;background:'+COL[t]+'"></i></span><b style="width:22px;text-align:right">'+n+'</b></button>'}).join("")+renderNegByOutlet(true);
+ $("bal").innerHTML=[5,4,2,1,3].map(function(n){const isN=n===3;const cnt=isN?sb.filter(isIrr).length:sbAct.filter(function(i){return starScore(i)===n}).length;
+  const sel=isN?S.showIrr:(S.tiers.length===1&&S.tiers[0]===n);const col=["","#b91c1c","#ea580c","#64748b","#16a34a","#15803d"][n];return '<button type="button" class="row'+(sel?" on":"")+'" '+(isN?'data-showirr="1"':'data-star="'+n+'"')+' aria-pressed="'+(sel?"true":"false")+'" title="'+esc(STAR_TIP[S.lang][n])+'"><span style="width:118px">'+starBadgeN(n,false)+'</span><span class="bar"><i style="width:'+(100*cnt/(isN?mx:mxA))+'%;background:'+col+'"></i></span><b style="width:22px;text-align:right">'+cnt+'</b></button>'}).join("")+renderNegByOutlet(true);
  const di=days.findIndex(function(x){return x.date===S.date});const day=days[di];
  $("dTitle").textContent=S.allDays?allDaysLabel():fmt(S.date);
  $("keHead").textContent=S.lang==="el"?"Κύπρος Σήμερα":"Cyprus Today";
@@ -1237,11 +1271,11 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  $("prev").disabled=S.allDays||di<=0;$("next").disabled=S.allDays||di>=days.length-1;
  const bmN=sc.filter(isBookmarked).length;
  const irrCount=sc.filter(isIrr).length;
- $("chips").innerHTML='<button class="chip'+(S.tiers.length||S.bmOnly||S.showIrr?"":" on")+'" data-chip="">'+u.allT+'</button>'+
-  TIERS.map(function(t){const n=sbAct.filter(function(i){return effTier(i)===t}).length;
-   return '<button class="chip'+(S.tiers.indexOf(t)>=0?" on":"")+'" data-chip="'+t+'"><span class="dot" style="background:'+COL[t]+'"></span>'+TL[S.lang][t]+' · '+n+'</button>'}).join("")+
-  '<button class="chip bm-chip'+(S.bmOnly?" on":"")+'" data-bmonly="1">'+BM_SVG.replace("viewBox",'width="13" height="13" style="fill:'+(S.bmOnly?"#fff":"none")+';stroke:currentColor;stroke-width:2" viewBox')+' '+esc(S.lang==="el"?"Αποθηκευμένα":"Saved")+' ('+bmN+')</button>'+
-  ((irrCount>0||S.showIrr)?'<button class="chip irr-chip'+(S.showIrr?" on":"")+'" data-showirr="1">'+esc(S.lang==="el"?"Δεν μας αφορά":"Not relevant")+' ('+irrCount+')</button>':"");
+ $("chips").innerHTML='<button class="chip'+(S.tiers.length||S.bmOnly||S.showIrr?"":" on")+'" data-chip="">'+(S.lang==="el"?"Όλες":"All")+'</button>'+
+  [5,4,2,1].map(function(n){const c=sbAct.filter(function(i){return starScore(i)===n}).length;
+   return '<button class="chip st'+n+(S.tiers.indexOf(n)>=0?" on":"")+'" data-chip="'+n+'" title="'+esc(STAR_TIP[S.lang][n])+'" aria-label="'+esc(STAR_TIP[S.lang][n]+': '+c)+'"><span class="cst">'+starGlyph(n)+'</span> ('+c+')</button>'}).join("")+
+  '<button class="chip irr-chip st3'+(S.showIrr?" on":"")+'" data-showirr="1" title="'+esc(STAR_TIP[S.lang][3])+'"><span class="cst">'+starGlyph(3)+'</span> '+esc(S.lang==="el"?"Ουδέτερα":"Neutral")+' ('+irrCount+')</button>'+
+  '<button class="chip bm-chip'+(S.bmOnly?" on":"")+'" data-bmonly="1">'+BM_SVG.replace("viewBox",'width="13" height="13" style="fill:'+(S.bmOnly?"#fff":"none")+';stroke:currentColor;stroke-width:2" viewBox')+' '+esc(S.lang==="el"?"Αποθηκευμένα":"Saved")+' ('+bmN+')</button>';
  const list=filtered();const v=$("view");
  if(S.tab==="front"){
   if(!list.length){v.innerHTML=emptyHtml();return}
@@ -1255,20 +1289,20 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  else if(S.tab==="live"){v.innerHTML=renderLive(u)}
  else if(S.tab==="reb"){const ng=sorted(list).filter(isNeg);
   if(!ng.length){v.innerHTML=emptyHtml(true);return}
-  v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+COL[i.tier]+'">'+tierB(i.tier)+' <span class="mut">· '+esc(i.outlet)+', '+pg(i,u)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4>'+(i.rebuttal?'<div class="rh"><b>'+esc(u.rebut)+'</b>'+'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>'+'</div>':'')+'<p>'+esc(i.rebuttal||i.summary)+'</p>'+(i.comms_response?'<div class="cr"><b>'+esc(u.comms)+'</b><p>'+esc(i.comms_response)+'</p></div>':'')+(i.evidence?'<div class="rh"><b>'+esc(u.evid)+'</b></div><p>'+esc(i.evidence)+'</p>':'')+(i.comm_support?'<div class="cr"><b>'+esc(u.csup)+'</b><p>'+esc(i.comm_support)+'</p></div>':'')+'</div>'}).join("")+'</div>'}
+  v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+tierCol(effTier(i))+'">'+scoreStars(i)+' <span class="mut">· '+esc(i.outlet)+', '+pg(i,u)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4>'+(i.rebuttal?'<div class="rh"><b>'+esc(u.rebut)+'</b>'+'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>'+'</div>':'')+'<p>'+esc(i.rebuttal||i.summary)+'</p>'+(i.comms_response?'<div class="cr"><b>'+esc(u.comms)+'</b><p>'+esc(i.comms_response)+'</p></div>':'')+(i.evidence?'<div class="rh"><b>'+esc(u.evid)+'</b></div><p>'+esc(i.evidence)+'</p>':'')+(i.comm_support?'<div class="cr"><b>'+esc(u.csup)+'</b><p>'+esc(i.comm_support)+'</p></div>':'')+'</div>'}).join("")+'</div>'}
  else{const maxD=Math.max.apply(null,days.map(function(d){return d.items.length}));
-  const perDay=days.map(function(d){return '<div class="trow" data-d="'+d.date+'"><span>'+short(d.date)+'</span><span class="stack" style="width:'+(100*d.items.length/maxD)+'%">'+TIERS.map(function(t){const n=d.items.filter(function(i){return i.tier===t}).length;return n?'<i title="'+TL[S.lang][t]+': '+n+'" style="flex:'+n+';background:'+COL[t]+'"></i>':""}).join("")+'</span><b>'+d.items.length+'</b></div>'}).join("");
+  const perDay=days.map(function(d){return '<div class="trow" data-d="'+d.date+'"><span>'+short(d.date)+'</span><span class="stack" style="width:'+(100*d.items.length/maxD)+'%">'+[5,4,3,2,1].map(function(n){const c=d.items.filter(function(i){return tierStars(i.tier)===n}).length;return c?'<i title="'+esc(STAR_TIP[S.lang][n])+': '+c+'" style="flex:'+c+';background:'+["","#b91c1c","#ea580c","#64748b","#16a34a","#15803d"][n]+'"></i>':""}).join("")+'</span><b>'+d.items.length+'</b></div>'}).join("");
   function counts(arr,key){const m={};arr.forEach(function(i){m[i[key]]=(m[i[key]]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
-  const negs=all.filter(function(i){return NEG.indexOf(i.tier)>=0});const bt=counts(negs,"topic"),bo=counts(all,"outlet");
+  const negs=all.filter(function(i){return tierStars(i.tier)<=2});const bt=counts(negs,"topic"),bo=counts(all,"outlet");
   function bars(arr,key){const m=Math.max.apply(null,arr.map(function(x){return x[1]}));return arr.map(function(x){return '<div class="trow" data-f="'+key+'" data-v="'+esc(x[0])+'"><span>'+esc(x[0])+'</span><span class="stack" style="width:'+(100*x[1]/m)+'%"><i style="flex:1;background:var(--navy)"></i></span><b>'+x[1]+'</b></div>'}).join("")}
-  v.innerHTML='<div class="panel"><h3>'+u.perDay+'</h3>'+perDay+'<div class="legend">'+TIERS.map(function(t){return '<span>'+tierB(t)+'</span>'}).join("")+'</div></div><div class="grid2"><div class="panel"><h3>'+u.byTopic+'</h3>'+bars(bt,"topic")+'</div><div class="panel"><h3>'+u.byOut+'</h3>'+bars(bo,"outlet")+'</div></div>'+renderNegByOutlet(false)}
+  v.innerHTML='<div class="panel"><h3>'+u.perDay+'</h3>'+perDay+'<div class="legend">'+[5,4,3,2,1].map(function(n){return '<span>'+starBadgeN(n)+'</span>'}).join("")+'</div></div><div class="grid2"><div class="panel"><h3>'+u.byTopic+'</h3>'+bars(bt,"topic")+'</div><div class="panel"><h3>'+u.byOut+'</h3>'+bars(bo,"outlet")+'</div></div>'+renderNegByOutlet(false)}
 }
 function openItem(id,keepFocus){const i=all.find(function(x){return x.id===id});if(!i)return;const u=U[S.lang];S.openId=id;
  let h='<button class="btn close" id="closeD">'+u.close+'</button><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+effTierB(i)+overrideHtml(i)+'</div><h2>'+esc(title(i))+'</h2>';
  if(S.lang==="en"&&i.title_el)h+='<div class="mut">'+esc(i.title_el)+'</div>';
  const socRow=(typeof i.social_mentions==="number")?'<b>'+u.socL+'</b><span>'+i.social_mentions+' '+(i.social_mentions===1?u.soc1:u.socN)+(i.social_source?' ('+esc(i.social_source)+')':"")+'</span>':"";
  h+='<div class="meta"><b>'+u.dateL+'</b><span>'+fmt(i._date)+'</span><b>'+u.outletL+'</b><span>'+esc(i.outlet)+', '+pg(i,u)+'</span><b>'+u.tgtL+'</b><span>'+esc(tgt(i.target))+'</span><b>'+u.topL+'</b><span>'+esc(i.topic)+'</span><b>'+(i._web?u.origL:u.pdfL)+'</b><span>'+esc(i._web?srcName(i._pdf):i._pdf)+'</span>'+(i._web&&i.outlets&&i.outlets.length?'<b>'+u.covL+'</b><span>'+esc(i.outlets.join(", "))+'</span>':'')+socRow+'</div>';
- h+='<div class="drawer-rate">'+rateHtml(i._date,"story",i.id,u.rateStory)+'<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+bookmarkBtn(i)+shareBtn("story",i.id)+'</span></div>';
+ h+='<div class="drawer-rate">'+'<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+bookmarkBtn(i)+shareBtn("story",i.id)+'</span></div>';
  h+='<h3>'+u.rat+'</h3><p>'+esc(u.ratTxt(i))+'</p>';
  if(S.lang==="en")h+='<h3>'+u.summ+'</h3><p>'+esc(i.summary)+'</p>';
  if(i.rebuttal)h+='<div class="rh3"><h3>'+u.rebut+'</h3>'+(hasDossier(i)?'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>':'')+'</div><div class="reb">'+esc(i.rebuttal)+'</div>';
@@ -1370,12 +1404,14 @@ document.addEventListener("click",function(e){
  if(tb){e.stopPropagation();const k=tb.id==="calBtn"?"cal":"bal";S.panel=S.panel===k?"":k;$("calPop").hidden=S.panel!=="cal";$("balPop").hidden=S.panel!=="bal";$("calBtn").className="toolbtn"+(S.panel==="cal"?" on":"");$("balBtn").className="toolbtn"+(S.panel==="bal"?" on":"");$("calBtn").setAttribute("aria-expanded",S.panel==="cal"?"true":"false");$("balBtn").setAttribute("aria-expanded",S.panel==="bal"?"true":"false");return}
  if(S.panel&&!e.target.closest(".sidepop")){S.panel="";$("calPop").hidden=true;$("balPop").hidden=true;$("calBtn").className="toolbtn";$("balBtn").className="toolbtn";$("calBtn").setAttribute("aria-expanded","false");$("balBtn").setAttribute("aria-expanded","false")}
  else if(S.panel==="cal"&&e.target.closest("[data-d],#allBtn")){S.panel=""}
- if(e.target.closest("[data-ovwrap]")){e.stopPropagation();return}
+ const scb=e.target.closest("[data-score-val]");
+ if(scb){e.stopPropagation();saveScore(scb.dataset.scoreDay,scb.dataset.scoreId,Number(scb.dataset.scoreVal));return}
+ if(e.target.closest("[data-scwrap]")){e.stopPropagation();return}
  const bmb=e.target.closest("[data-bm-id]");if(bmb){e.stopPropagation();toggleBookmark(bmb.dataset.bmDay,bmb.dataset.bmId);return}
  const rb=e.target.closest("[data-rate-val]");
  if(rb){e.stopPropagation();saveRating(rb.dataset.rateDay,rb.dataset.rateType,rb.dataset.rateKey,Number(rb.dataset.rateVal));return}
  if(e.target.closest("a.more"))return;
- const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump],[data-fb],[data-fb-to],[data-bmonly],[data-showirr],[data-lsrc],[data-ltrend],[data-lref],[data-nscope],[data-nsort]");
+ const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump],[data-fb],[data-fb-to],[data-bmonly],[data-showirr],[data-lsrc],[data-ltrend],[data-lref],[data-nscope],[data-nsort],[data-star]");
  if(!t||t.closest("#drawer"))return;
  if(t.dataset.bmonly){S.bmOnly=!S.bmOnly;if(S.tab==="trends"||S.tab==="live")S.tab="front";render();return}
  if(t.dataset.showirr){S.showIrr=!S.showIrr;if(S.tab==="trends"||S.tab==="live")S.tab="front";render();return}
@@ -1383,13 +1419,14 @@ document.addEventListener("click",function(e){
  if(t.dataset.ltrend){S.liveTrend=!S.liveTrend;render();return}
  if(t.dataset.lref){refreshLiveFeed();return}
  if(t.dataset.nscope){S.negScope=t.dataset.nscope;render();return}
+ if(t.dataset.star){const sn=Number(t.dataset.star);const was=S.tiers.length===1&&S.tiers[0]===sn;S.tiers=was?[]:[sn];S.showIrr=false;S.tab="front";render();return}
  if(t.dataset.nsort){if(S.negSort===t.dataset.nsort)S.negDir=-S.negDir;else{S.negSort=t.dataset.nsort;S.negDir=t.dataset.nsort==="outlet"?1:-1}render();return}
  if(t.dataset.fb){fbGo((S.flipIdx||0)+Number(t.dataset.fb),Number(t.dataset.fb));return}
  if(t.dataset.fbTo!==undefined){const k=Number(t.dataset.fbTo);fbGo(k,k>=(S.flipIdx||0)?1:-1);return}
  if(t.dataset.jump){const el=$(t.dataset.jump);if(el){try{el.scrollIntoView({behavior:"smooth",block:"start"})}catch(err){el.scrollIntoView()}el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1100)}return}
  if(t.dataset.vmode){S.viewMode=t.dataset.vmode}
  else if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){S.tab=t.dataset.t}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false;S.flipIdx=0;S.flipId=null}
- else if(t.dataset.chip!==undefined){const c=t.dataset.chip;if(!c){S.tiers=[];S.bmOnly=false;S.showIrr=false}else{const k=S.tiers.indexOf(c);k>=0?S.tiers.splice(k,1):S.tiers.push(c)}if(S.tab==="trends"||S.tab==="live")S.tab="front"}
+ else if(t.dataset.chip!==undefined){const c=t.dataset.chip;if(!c){S.tiers=[];S.bmOnly=false;S.showIrr=false}else{const cn=Number(c);const k=S.tiers.indexOf(cn);k>=0?S.tiers.splice(k,1):S.tiers.push(cn)}if(S.tab==="trends"||S.tab==="live")S.tab="front"}
  else if(t.dataset.tier){const tr=t.dataset.tier;const was=S.tiers.length===1&&S.tiers[0]===tr;S.tiers=was?[]:[tr];S.tab="front";render();if(window.matchMedia("(max-width:900px)").matches||window.innerWidth<=900){setTimeout(function(){const v=$("view");try{v.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){const top=v.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo(0,Math.max(0,top))}},60)}return}
  else if(t.dataset.allmatch){S.allDays=true}
  else if(t.dataset.f){S[t.dataset.f]=t.dataset.v;S.allDays=true;S.tab="front"}
