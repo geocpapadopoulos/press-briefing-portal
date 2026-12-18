@@ -541,6 +541,20 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.sharepop,.ddoc,.fb{font-fam
 .chip.on .cst{color:#fff!important}
 .row .starbadge{font-size:14px}
 @media(max-width:640px){.scstars .scbtn{width:32px;height:34px}.scstars .scbtn svg{width:26px;height:26px}}
+
+/* Flipboard focus mode: hide banner, date strip and filters while Flipboard is open */
+body.flipmode .dayhead.ke,body.flipmode .filters{display:none!important}
+.fb-mbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:5px 6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(0,53,128,.06)}
+.fb-mbar .fb-mmid{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;flex:1;white-space:nowrap}
+.fb-mbar .fb-mdate{color:#dc2626;font-weight:800;font-size:19px;letter-spacing:.3px}
+.fb-mbar .fb-msep{color:#b8c2d1;font-weight:700}
+.fb-mbar .fb-mcount{font-weight:700;color:var(--navy-deep);font-size:14.5px}
+.fb-mbtn{min-width:48px;height:44px;border:1px solid #c6d7f5;background:#f4f8ff;color:var(--navy);font-size:30px;line-height:1;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;touch-action:manipulation;flex:0 0 auto}
+.fb-mbtn:hover:not([disabled]){background:var(--navy);color:#fff}
+.fb-mbtn[disabled]{opacity:.3;cursor:default}
+.fb-mbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.fb{scroll-margin-top:8px}
+@media(max-width:640px){body.flipmode .mast-in{padding-top:8px;padding-bottom:8px}body.flipmode .mast .sub,body.flipmode .mast .upd,body.flipmode .mast .kicker{display:none}body.flipmode .mast h1{font-size:18px;margin:0}body.flipmode .tabs{margin-bottom:8px}body.flipmode .toolbtns{display:none}.fb-mbar .fb-mdate{font-size:18px}.fb-mbtn{min-width:56px;height:46px}}
 </style>
 </head>
 <body>
@@ -1156,7 +1170,9 @@ function renderFlip(list,u){
  const pageOf=(el?"Σελίδα ":"Page ")+(idx+1)+(el?" από ":" of ")+n;
  const dis1=idx<=0?" disabled":"",dis2=idx>=n-1?" disabled":"";
  const neg=isNeg(i);
+ const fbDateTxt=S.allDays?($("keDate")?$("keDate").textContent:(S.lang==="el"?"Όλες":"All")):(S.date.slice(8)+"."+S.date.slice(5,7));
  let h='<section class="fb" aria-roledescription="'+(el?"flip book εφημερίδας":"newspaper flip book")+'">';
+ h+='<div class="fb-mbar"><button type="button" class="fb-mbtn" data-fb="-1" aria-label="'+esc(el?"Προηγούμενη σελίδα":"Previous page")+'" title="'+esc(el?"Προηγούμενη":"Previous")+'"'+dis1+'>‹</button><div class="fb-mmid"><span class="fb-mdate">'+esc(fbDateTxt)+'</span><span class="fb-msep" aria-hidden="true">·</span><span class="fb-mcount" aria-live="polite">'+esc(pageOf)+'</span></div><button type="button" class="fb-mbtn" data-fb="1" aria-label="'+esc(el?"Επόμενη σελίδα":"Next page")+'" title="'+esc(el?"Επόμενη":"Next")+'"'+dis2+'>›</button></div>';
  h+='<div class="fb-top"><div class="fb-jump"><label for="fbJump">'+esc(el?"Μετάβαση σε θέμα":"Jump to story")+'</label><select id="fbJump">'+pages.map(function(p,k){
   const t=title(p.i);return '<option value="'+k+'"'+(k===idx?" selected":"")+'>'+(k+1)+'. #'+p.rank+' '+esc(p.i.topic)+' · '+esc(t.length>70?t.slice(0,68)+"…":t)+'</option>'}).join("")+'</select></div></div>';
  h+='<div class="fb-strip" role="group" aria-label="'+esc(el?"Σελίδες":"Pages")+'">'+pages.map(function(p,k){return '<button type="button" class="fb-seg'+(k===idx?" on":(k<idx?" done":""))+'" data-fb-to="'+k+'" title="'+esc((k+1)+'. '+title(p.i))+'" aria-label="'+esc((el?"Σελίδα ":"Page ")+(k+1))+'"'+(k===idx?' aria-current="page"':"")+'></button>'}).join("")+'</div>';
@@ -1241,7 +1257,7 @@ function fbPlayTurn(){
  FB_BUSY=true;
  setTimeout(function(){leaves.forEach(function(l){if(l.parentNode)l.parentNode.removeChild(l)});FB_BUSY=false},500);
 }
-function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
+function render(){const u=U[S.lang];document.documentElement.lang=S.lang;document.body.classList.toggle("flipmode",S.tab==="flip");
  $("kicker").textContent=u.kicker;$("h1").textContent=u.h1;$("sub").textContent=u.sub;$("upd").textContent=u.upd+fmt(DATA.generated);
  $("calBtnT").textContent=S.lang==="el"?"Ημερολόγιο":"Calendar";$("balBtnT").textContent=S.lang==="el"?"Ισοζύγιο":"Balance";$("calBtnD").textContent=S.allDays?"":("· "+short(S.date));$("calBtn").className="toolbtn"+(S.panel==="cal"?" on":"");$("balBtn").className="toolbtn"+(S.panel==="bal"?" on":"");$("calBtn").setAttribute("aria-expanded",S.panel==="cal"?"true":"false");$("balBtn").setAttribute("aria-expanded",S.panel==="bal"?"true":"false");$("calPop").hidden=S.panel!=="cal";$("balPop").hidden=S.panel!=="bal";
  $("calT").textContent=u.cal;$("allBtn").textContent=u.all;$("allBtn").className="btn full"+(S.allDays?" on":"");$("balT").textContent=u.bal;
@@ -1284,7 +1300,8 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
   if(!list.length){v.innerHTML=emptyHtml();return}
   v.innerHTML=renderFlip(list,u);
   fbPlayTurn();
-  if(S.flipScroll){S.flipScroll=false;const fb=v.querySelector(".fb");if(fb){const top=fb.getBoundingClientRect().top+window.pageYOffset-70;if(window.pageYOffset>top+30||fb.getBoundingClientRect().top<0)window.scrollTo(0,Math.max(0,top))}}
+  if(S.flipEnter){S.flipEnter=false;S.flipScroll=false;const fb=v.querySelector(".fb");if(fb){try{fb.scrollIntoView({behavior:"smooth",block:"start"})}catch(err){fb.scrollIntoView()}}}
+  else if(S.flipScroll){S.flipScroll=false;const fb=v.querySelector(".fb");if(fb&&fb.getBoundingClientRect().top<0){const top=fb.getBoundingClientRect().top+window.pageYOffset-8;window.scrollTo(0,Math.max(0,top))}}
  }
  else if(S.tab==="live"){v.innerHTML=renderLive(u)}
  else if(S.tab==="reb"){const ng=sorted(list).filter(isNeg);
@@ -1425,7 +1442,7 @@ document.addEventListener("click",function(e){
  if(t.dataset.fbTo!==undefined){const k=Number(t.dataset.fbTo);fbGo(k,k>=(S.flipIdx||0)?1:-1);return}
  if(t.dataset.jump){const el=$(t.dataset.jump);if(el){try{el.scrollIntoView({behavior:"smooth",block:"start"})}catch(err){el.scrollIntoView()}el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1100)}return}
  if(t.dataset.vmode){S.viewMode=t.dataset.vmode}
- else if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){S.tab=t.dataset.t}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false;S.flipIdx=0;S.flipId=null}
+ else if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){const prevTab=S.tab;S.tab=t.dataset.t;if(S.tab==="flip")S.flipEnter=true;else if(prevTab==="flip"){try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}}}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false;S.flipIdx=0;S.flipId=null}
  else if(t.dataset.chip!==undefined){const c=t.dataset.chip;if(!c){S.tiers=[];S.bmOnly=false;S.showIrr=false}else{const cn=Number(c);const k=S.tiers.indexOf(cn);k>=0?S.tiers.splice(k,1):S.tiers.push(cn)}if(S.tab==="trends"||S.tab==="live")S.tab="front"}
  else if(t.dataset.tier){const tr=t.dataset.tier;const was=S.tiers.length===1&&S.tiers[0]===tr;S.tiers=was?[]:[tr];S.tab="front";render();if(window.matchMedia("(max-width:900px)").matches||window.innerWidth<=900){setTimeout(function(){const v=$("view");try{v.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){const top=v.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo(0,Math.max(0,top))}},60)}return}
  else if(t.dataset.allmatch){S.allDays=true}
