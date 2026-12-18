@@ -168,7 +168,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;color:var(--mut);font-
 /* 1-5 Rating Bar */
 .ratebox{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .rate-lbl{font-size:11.5px;font-weight:600;color:var(--mut)}
-.rate-btns{display:inline-flex;gap:3px}
+.rate-btns{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:1px}
 .rbtn{width:28px;height:28px;border-radius:7px;border:1px solid #d5dbe6;background:#fafbfd;color:var(--ink2);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:all .12s;touch-action:manipulation}
 .rbtn:hover{border-color:var(--navy);color:var(--navy);background:#eef2f8}
 .rbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
@@ -213,6 +213,203 @@ figure.chart{margin:0;border:1px solid var(--line);border-radius:10px;padding:8p
 .ddoc.pdfmode{margin:0;border:0;border-radius:0;padding:26px 34px;max-width:none;width:794px}.ddoc.pdfmode .charts{grid-template-columns:1fr 1fr}
 @media(max-width:640px){.ddoc{margin:0;border-radius:0;border-left:0;border-right:0;padding:18px 16px}.ddoc h1.dt{font-size:21px}.btop{padding:8px 10px;gap:6px}.bbtn{padding:6px 10px;font-size:13px}.bsp{display:none}.bwho{order:5;flex-basis:100%;text-align:center}.ddoc p{text-align:left}.dtbl{font-size:12.5px}}
 @media print{@page{size:A4;margin:12mm}body{background:#fff}.btop{display:none!important}.ddoc{border:0;margin:0;padding:0;max-width:none}figure.chart,.qai,.dtbl tr,.comms,.dsum{break-inside:avoid}.ddoc h2,.ddoc h3{break-after:avoid}.charts{grid-template-columns:1fr 1fr}.dsrc a{color:#000}a.more{display:none}}
+
+/* Flipboard flip-book reader (magazine spread) */
+.fb{margin-top:2px}
+.fb-top{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
+.fb-jump{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;flex:1 1 320px}
+.fb-jump label{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.fb-jump select{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;max-width:520px;min-width:0;min-height:36px;flex:1}
+.fb-strip{display:flex;gap:3px;margin:0 0 12px;height:6px}
+.fb-seg{flex:1 1 0;min-width:0;border:0;padding:0;border-radius:3px;background:#d6e2f5;cursor:pointer;position:relative;touch-action:manipulation}
+.fb-seg::before{content:"";position:absolute;inset:-8px 0}
+.fb-seg.done{background:#9db9e8}
+.fb-seg.on{background:var(--navy)}
+.fb-seg:hover{background:var(--navy-hi)}
+.fb-book{position:relative;padding:10px 12px 14px;border-radius:14px;background:linear-gradient(180deg,#e6edf8 0%,#dbe4f2 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.fb-stage{position:relative;perspective:2400px;perspective-origin:50% 40%}
+.fb-page{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fffefb;border-radius:6px;overflow:hidden;box-shadow:0 14px 34px rgba(0,40,100,.20),0 2px 6px rgba(0,40,100,.10);min-height:560px}
+.fb-page::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:46px;margin-left:-23px;pointer-events:none;background:linear-gradient(90deg,rgba(0,30,80,0) 0%,rgba(0,30,80,.07) 38%,rgba(0,30,80,.20) 50%,rgba(0,30,80,.07) 62%,rgba(0,30,80,0) 100%);z-index:2}
+.fb-page::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(0,40,100,.16);z-index:3;pointer-events:none}
+.fb-half{position:relative;display:flex;flex-direction:column;min-width:0;padding:0 34px 14px}
+.fb-left{background:linear-gradient(90deg,#fffefb 86%,#f6f3ea 100%)}
+.fb-right{background:linear-gradient(270deg,#fffefb 86%,#f6f3ea 100%)}
+.fb-run{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:13px 0 7px;border-bottom:3px double var(--navy);font-size:11.5px;letter-spacing:.05em;color:var(--navy-deep)}
+.fb-run .fb-name{font-family:"Noto Serif",Georgia,serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.fb-run .fb-date{font-weight:600}
+.fb-run .fb-pg,.fb-run .fb-cur{font-weight:700;white-space:nowrap}
+.fb-kick{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-top:18px}
+.fb-kick .fb-theme{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:5px;padding:3px 9px}
+.fb-h{font-family:"Noto Serif",Georgia,serif;font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.18;margin:12px 0 12px;color:#0b1d3a;font-weight:700;overflow-wrap:anywhere;letter-spacing:-.01em}
+.fb-rule{border:0;border-top:1px solid var(--navy);border-bottom:1px solid #c9d5ea;height:4px;margin:0 0 10px}
+.fb-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.fb-chips .tchip{font-size:11.5px;font-weight:600;color:#5a4410;background:#fbf3dc;border:1px solid #ead9a6;border-radius:6px;padding:2px 8px}
+.fb-cols{display:block}
+.fb-main{display:block}
+.fb-lead{font-family:"Noto Serif",Georgia,serif;font-size:17px;line-height:1.78;color:#1b2a44;margin:0 0 16px;text-align:justify;hyphens:auto}
+.fb-lead::first-letter{float:left;font-family:"Noto Serif",Georgia,serif;font-size:3.3em;line-height:.82;font-weight:700;color:var(--navy);padding:6px 8px 0 0}
+.fb-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fb-read{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none;min-height:34px}
+.fb-read:hover{background:var(--navy-soft)}
+.fb-note{font-size:12.5px;color:var(--mut);font-style:italic;margin:4px 0 0}
+.fb-rhead{margin:18px 0 12px;padding-bottom:8px;border-bottom:1px solid #c9d5ea}
+.fb-rhead h3{margin:0;font-family:"Noto Serif",Georgia,serif;font-size:20px;line-height:1.25;color:var(--navy-deep)}
+.fb-rhead .fb-rsub{display:block;margin-top:3px;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb-side{display:block}
+.fb-sec{margin:0 0 14px}
+.fb-sec h4{margin:0 0 6px;font-family:"Noto Serif",Georgia,serif;font-size:14.5px;color:var(--navy-deep);letter-spacing:.02em;border-bottom:1px solid #e3dccb;padding-bottom:4px}
+.fb-sec .reb,.fb-sec .comms{font-size:13.8px;line-height:1.62;text-align:justify;hyphens:auto}
+.fb-side .fb-src{font-size:12.5px;margin-top:6px}
+.fb-side .fb-src ol{margin:4px 0 0;padding-left:18px}
+.fb-side .fb-src a{color:var(--navy)}
+.fb-pfoot{margin-top:auto;padding-top:12px;border-top:1px solid #e3dccb;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.fb-left .fb-pfoot{justify-content:flex-start}
+.fb-fnum{font-family:"Noto Serif",Georgia,serif;font-size:12px;font-weight:700;color:var(--navy-deep);letter-spacing:.04em}
+.fb-hint{font-size:11.5px;color:var(--mut)}
+.fb-foot-r{display:inline-flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-left:auto}
+.fb-edge{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:62px;border:1px solid #c6d7f5;background:rgba(255,255,255,.94);color:var(--navy);font-size:30px;line-height:1;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,53,128,.16);z-index:6;padding:0}
+.fb-edge.prev{left:-19px}.fb-edge.next{right:-19px}
+.fb-edge:hover:not([disabled]){background:var(--navy);color:#fff}
+.fb-edge[disabled]{opacity:.3;cursor:default}
+.fb-edge:focus-visible,.fb-fbtn:focus-visible,.fb-seg:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* folio bar, like a magazine page footer */
+.fb-folio{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px;margin-top:12px;padding:6px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(0,53,128,.06)}
+.fb-fbtn{width:44px;height:40px;border:0;background:transparent;color:var(--navy);font-size:30px;line-height:1;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+.fb-fbtn:hover:not([disabled]){background:var(--navy-soft)}
+.fb-fbtn[disabled]{opacity:.3;cursor:default}
+.fb-fmid{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;flex-wrap:wrap}
+.fb-fcount{font-family:"Noto Serif",Georgia,serif;font-weight:700;color:var(--navy-deep);font-size:15px;white-space:nowrap}
+.fb-flabel{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.fb-flabel b{color:var(--navy)}
+/* turn animation */
+.fb-leaf{position:absolute;top:0;bottom:0;z-index:9;pointer-events:none;overflow:hidden;background:#fffefb}
+.fb-leaf .fb-leaf-inner{position:absolute;top:0;bottom:0}
+.fb-leaf .fb-leaf-inner>.fb-page{height:100%;box-shadow:none;border-radius:0}
+.fb-leaf.fold{width:50%;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 0 30px rgba(0,20,60,.28)}
+.fb-leaf.fold.next{left:50%;transform-origin:0 50%;animation:fbFoldNext .46s cubic-bezier(.45,.05,.25,1) forwards}
+.fb-leaf.fold.prev{left:0;transform-origin:100% 50%;animation:fbFoldPrev .46s cubic-bezier(.45,.05,.25,1) forwards}
+.fb-leaf.fold.next .fb-leaf-inner{right:0;width:200%}
+.fb-leaf.fold.prev .fb-leaf-inner{left:0;width:200%}
+.fb-leaf .fb-shade{position:absolute;inset:0;background:#00163c;opacity:0;pointer-events:none}
+.fb-leaf.fold.next .fb-shade,.fb-leaf.fold.prev .fb-shade{animation:fbShade .46s ease forwards}
+.fb-leaf.back{background:linear-gradient(90deg,#f3efe4,#fffefb 30%,#fffefb)}
+.fb-leaf.back.prev{background:linear-gradient(270deg,#f3efe4,#fffefb 30%,#fffefb)}
+@keyframes fbFoldNext{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
+@keyframes fbFoldPrev{0%{transform:rotateY(0)}100%{transform:rotateY(180deg)}}
+@keyframes fbShade{0%{opacity:0}50%{opacity:.22}100%{opacity:.05}}
+.fb-under-shade{position:absolute;top:0;bottom:0;width:50%;z-index:8;pointer-events:none;background:#00163c;opacity:0}
+.fb-under-shade.next{left:0;animation:fbUnder .46s ease forwards}
+.fb-under-shade.prev{left:50%;animation:fbUnder .46s ease forwards}
+@keyframes fbUnder{0%{opacity:0}50%{opacity:.16}100%{opacity:0}}
+.fb-leaf.slide{left:0;right:0;animation:fbSlideNext .32s cubic-bezier(.3,.6,.3,1) forwards;box-shadow:-6px 0 22px rgba(0,20,60,.25)}
+.fb-leaf.slide.prev{animation-name:fbSlidePrev;box-shadow:6px 0 22px rgba(0,20,60,.25)}
+.fb-leaf.slide .fb-leaf-inner{left:0;right:0}
+@keyframes fbSlideNext{from{transform:translateX(0)}to{transform:translateX(-102%)}}
+@keyframes fbSlidePrev{from{transform:translateX(0)}to{transform:translateX(102%)}}
+@media(prefers-reduced-motion:reduce){.fb-leaf,.fb-under-shade{display:none}}
+@media(max-width:900px){.fb-edge{display:none}.fb-half{padding:0 22px 12px}}
+@media(max-width:760px){
+ .fb-book{padding:6px 6px 8px;border-radius:10px}
+ .fb-page{grid-template-columns:1fr;min-height:0}
+ .fb-page::after,.fb-page::before{display:none}
+ .fb-half{padding:0 14px 12px}
+ .fb-left{background:#fffefb}
+ .fb-right{background:#fffefb;border-top:1px solid #d9d2c3}
+ .fb-h{font-size:1.5rem}
+ .fb-lead{font-size:16px;line-height:1.7;text-align:left}
+ .fb-sec .reb,.fb-sec .comms{text-align:left}
+ .fb-rhead{margin-top:14px}
+ .fb-hint{display:none}
+ .fb-foot-r{margin-left:0}
+ .fb-flabel{display:none}
+ .fb-jump{flex-basis:100%}
+ .fb-jump select{max-width:none}
+ .fb-run{font-size:11px}
+}
+/* Star ratings */
+.sbtn{width:26px;height:26px;border:0;background:transparent;border-radius:6px;padding:1px}
+.sbtn svg{width:22px;height:22px;display:block;fill:#fff;stroke:#cbd5e1;stroke-width:1.6;stroke-linejoin:round;transition:fill .12s,stroke .12s,transform .12s}
+.sbtn:hover{background:transparent;border-color:transparent}
+.sbtn.fill svg{fill:#f59e0b;stroke:#d97706}
+.rate-btns:hover .sbtn svg{fill:#fff;stroke:#cbd5e1}
+.rate-btns .sbtn:hover svg,.rate-btns .sbtn:hover ~ .sbtn svg{fill:#fcd34d;stroke:#d97706}
+.sbtn:hover svg{transform:scale(1.08)}
+.sbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.ravg-s{color:#d97706}
+@media(max-width:640px){.sbtn{width:32px;height:32px}.sbtn svg{width:26px;height:26px}}
+
+/* Homepage restyle modelled on the "Κύπρος | Ενημέρωση" newsfeed */
+body{background:#f3f6fa}
+.mast{background:#fff;color:#0b1d3a;border-bottom:1px solid #dfe5ee;box-shadow:none}
+.mast-in{padding:12px 24px;align-items:center}
+.mast .kicker{color:#0047ab;letter-spacing:.12em}
+.mast h1{font-family:"Noto Sans",system-ui,sans-serif;font-size:21px;font-weight:800;color:#0b1d3a;margin:2px 0 0;letter-spacing:-.01em}
+.mast .sub{color:#5c6e8a;font-size:13px;margin:2px 0 0}
+.mast .upd{color:#7b8aa3;font-size:12px}
+.mast .home{background:#fff;color:#0047ab;border:1px solid #c6d7f5}
+.mast .lang{border-color:#c6d7f5}
+.mast .lang button{color:#003580}
+.mast .lang button.on{background:#eaf1fc}
+.mast .sess .who{color:#334766}
+.mast .sess .out{border-color:#c6d7f5;color:#003580}
+.tabs{gap:4px}
+.tab{border:0;background:transparent;color:#334766;border-radius:8px;padding:8px 14px;font-weight:600}
+.tab:hover{background:#f0f4fa}
+.tab.on{background:#e3edfb;color:#0047ab;border-color:transparent;font-weight:700}
+.toolbtn{background:#fff;border-color:#d6e0ee;color:#0b1d3a;border-radius:10px}
+.toolbtn.on{background:#0047ab;color:#fff;border-color:#0047ab}
+.dayhead.ke{display:block;margin:4px 0 16px;border-radius:10px;overflow:hidden;background:#b9d3f1}
+.ke-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 30px 18px}
+.ke-top h2{font-family:"Noto Sans",system-ui,sans-serif;font-weight:900;font-size:clamp(30px,5vw,60px);letter-spacing:-.025em;color:#071a3d;line-height:1;margin:0;text-transform:uppercase}
+.ke-big{font-family:"Noto Sans",system-ui,sans-serif;font-weight:900;font-size:clamp(40px,6.4vw,84px);line-height:.9;color:#0047ab;letter-spacing:-.03em;white-space:nowrap}
+.ke-strip{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;background:#f7efe3;padding:9px 30px;font-size:14px;font-weight:700;color:#0b1d3a}
+.ke-strip .mut{color:#0b1d3a;font-size:14px;font-weight:600}
+.ke-nav{margin-left:auto;display:flex;gap:6px}
+.ke-nav .btn{background:#fff;border:1px solid #e3d6c2;border-radius:8px;padding:4px 10px;font-size:12.5px}
+.filters input,.filters select{border-radius:8px;border-color:#dfe5ee;background:#fff}
+.chip{border-radius:999px;background:#fff;border-color:#e1e7f0}
+.chip.on{background:#071a3d;border-color:#071a3d;color:#fff}
+.nf-bar{align-items:flex-end}
+.bub-panel{background:#071a3d;border-radius:10px;padding:18px 20px 0;color:#fff;margin:0 0 22px;overflow:hidden}
+.bub-panel .sec-kicker{color:#fff;font-size:20px;font-family:"Noto Sans",sans-serif;font-weight:800;letter-spacing:0;text-transform:none}
+.bub-note{margin:3px 0 0;color:#b9c6dc;font-size:13px}
+.bubbles{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;padding:18px 6px 22px;min-height:240px}
+.bub{border-radius:50%;border:1px solid rgba(255,255,255,.22);background:#a9c4e8;color:#071a3d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;cursor:pointer;font:inherit;line-height:1.15;transition:transform .15s,box-shadow .15s;touch-action:manipulation;flex:0 0 auto}
+.bub:hover{transform:scale(1.04);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.bub.top{background:#ff8f70;box-shadow:0 0 0 4px rgba(255,143,112,.25)}
+.bub.mid{background:#7f9cc9;color:#fff}
+.bub .bt{font-weight:800;font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bub .bm{font-size:11.5px;font-weight:600;opacity:.9;margin-top:3px}
+.bub .br{font-size:10.5px;font-weight:800;opacity:.75}
+.bub-feat{margin:0 -20px;padding:14px 20px 16px;background:#0d2449;border-top:1px solid rgba(255,255,255,.08);cursor:pointer}
+.bub-feat .fk{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#b9c6dc}
+.bub-feat .fk b{color:#fff}
+.bub-feat h3{margin:4px 0 8px;font-family:"Noto Sans",sans-serif;font-size:19px;line-height:1.3;color:#fff;font-weight:700}
+.bub-feat .fo{display:flex;gap:6px 12px;flex-wrap:wrap}
+.bub-feat .fo span{color:#d6e2f5;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.sec-kicker{font-family:"Noto Sans",sans-serif}
+.tsec{background:#fff;border:1px solid #e1e7f0;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.thead{background:#fff;border-bottom:1px solid #e8edf4;border-radius:0}
+.nf-grid{display:block!important;gap:0!important}
+.ncard{display:block;border:0!important;border-bottom:1px solid #edf0f5!important;border-radius:0!important;box-shadow:none!important;background:#fff;padding:12px 18px 10px!important}
+.ncard:last-child{border-bottom:0!important}
+.ncard:hover{background:#f7faff}
+.ncard h4{font-family:"Noto Sans",sans-serif;font-weight:700;font-size:16px;margin:3px 0 4px}
+.ncard .sum{display:none}
+.ncard .ncard-top{font-size:12.5px}
+.ncard .cov-row{margin-top:4px}
+.ncard-foot{border-top:0;padding-top:6px;margin-top:2px}
+@media(max-width:640px){
+ .mast-in{padding:10px 14px}
+ .ke-top{padding:16px 16px 14px}
+ .ke-strip{padding:8px 16px;font-size:13px}
+ .bub-panel{padding:14px 12px 0}
+ .bub-feat{margin:0 -12px;padding:12px 14px 14px}
+ .bubbles{gap:8px;min-height:200px}
+ .ncard{padding:11px 12px 9px!important}
+}
+html,body{overscroll-behavior-x:none}
+.fb-stage,.fb-page,.fb-book{touch-action:pan-y pinch-zoom}
 </style>
 </head>
 <body>
@@ -237,8 +434,8 @@ figure.chart{margin:0;border:1px solid var(--line);border-radius:10px;padding:8p
 <div class="sidepop" id="balPop" hidden role="dialog"><h3 id="balT"></h3><div class="bal" id="bal"></div></div>
 </div>
 </div>
-<div class="dayhead"><div><h2 id="dTitle"></h2><div class="mut" id="dMeta"></div></div>
-<div style="display:flex;gap:6px"><button class="btn" id="prev"></button><button class="btn" id="next"></button></div></div>
+<div class="dayhead ke"><div class="ke-top"><h2 id="keHead"></h2><div class="ke-big" id="keDate"></div></div>
+<div class="ke-strip"><span id="keDow"></span><span class="mut" id="dMeta"></span><span id="dTitle" hidden></span><div class="ke-nav"><button class="btn" id="prev"></button><button class="btn" id="next"></button></div></div></div>
 <div class="filters"><input id="q" type="search"><select id="fTopic"></select><select id="fOutlet"></select><select id="fTarget"></select></div>
 <div class="filters" id="chips"></div>
 <div id="view"></div>
@@ -341,15 +538,16 @@ window.startDashboard=function(DATA){
 const TIERS=["VP","MP","MN","N","VN"],NEG=["MN","N","VN"],SEV={VN:0,N:1,MN:2,MP:3,VP:4};
 const COL={VP:"var(--vp)",MP:"var(--mp)",MN:"var(--mn)",N:"var(--n)",VN:"var(--vn)"};
 const TL={el:{VP:"Πολύ Θετικό",MP:"Ήπια Θετικό",MN:"Ήπια Αρνητικό",N:"Αρνητικό",VN:"Πολύ Αρνητικό"},en:{VP:"Very Positive",MP:"Mildly Positive",MN:"Mildly Negative",N:"Negative",VN:"Very Negative"}};
-const RL={el:["","1: Πολύ κακό","2: Κακό","3: Ουδέτερο","4: Καλό","5: Πολύ καλό"],en:["","1: Very bad","2: Bad","3: Neutral","4: Good","5: Very good"]};
+const RL={el:["","1 αστέρι: Πολύ κακό","2 αστέρια: Κακό","3 αστέρια: Ουδέτερο","4 αστέρια: Καλό","5 αστέρια: Πολύ καλό"],en:["","1 star: Very bad","2 stars: Bad","3 stars: Neutral","4 stars: Good","5 stars: Very good"]};
+const STAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.4l2.95 6.1 6.7.93-4.87 4.7 1.18 6.67L12 17.62l-5.96 3.18 1.18-6.67L2.35 9.43l6.7-.93z"/></svg>';
 const ENT={"Πρόεδρος Χριστοδουλίδης":"President Christodoulides","Κυβερνητικός Εκπρόσωπος":"Government Spokesperson","Κυβέρνηση / Υπουργικό":"Government / Cabinet"};
-const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Ροή Ειδήσεων, Κατάταξη και Αντικρούσεις",sub:"Τα κύρια θέματα της ημέρας ανά θεματική, κατά συχνότητα κάλυψης σε Τύπο και κοινωνικά δίκτυα.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλα τα Υπουργεία και το Κυβερνητικό Έργο",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",allMatch:"Εμφάνιση αποτελεσμάτων από όλες τις ημέρες",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη Αντίκρουση",evid:"Τεκμηρίωση",csup:"Επικοινωνιακή Υποστήριξη",more:"Περισσότερες πληροφορίες",comms:"Επικοινωνιακή Απάντηση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",origL:"Προέλευση",covL:"Κάλυψη",socL:"Κοινωνικά δίκτυα",web:"διαδικτυακή έκδοση",webS:"διαδ.",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},home:"Αρχική σελίδα",foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες.",viewFeed:"Ροή Ειδήσεων",viewTbl:"Συνοπτικός Πίνακας",rankNote:"Κατάταξη θεματικών κατά συχνότητα κάλυψης σε Τύπο και X",rankNotePress:"Κατάταξη θεματικών κατά συχνότητα κάλυψης στον Τύπο",trendingK:"Κυρίαρχες Θεματικές της Ημέρας",leadK:"Κύρια Θέματα της Ημέρας",leadBadge:"Κύριο Θέμα",feedK:"Ροή Ειδήσεων ανά Θεματική",art1:"δημοσίευμα",artN:"δημοσιεύματα",med1:"μέσο",medN:"μέσα",soc1:"αναφορά σε X",socN:"αναφορές σε X",ctaNeg:"Αντίκρουση & Απάντηση ›",ctaPos:"Τεκμηρίωση ›",rateStory:"Αξιολόγηση",rateTheme:"Αξιολόγηση θεματικής",avg:"Μ.Ο.",saved:"✓ Αποθηκεύτηκε"},
-en:{kicker:"Daily Press Briefing",h1:"Newsfeed, Classification and Rebuttals",sub:"Main news of the day by theme, ranked by press and social media coverage frequency.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All Ministries and the Government's Work",allT:"All classes",items:"items",pages:"pages",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",allMatch:"Show results from all days",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",evid:"Supporting evidence (Greek)",csup:"Communication support (Greek)",more:"More information",comms:"Communications response (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",origL:"Origin",covL:"Coverage",socL:"Social media",web:"online edition",webS:"online",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},home:"Home",foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details.",viewFeed:"Newsfeed",viewTbl:"Summary Table",rankNote:"Themes ranked by combined press and X coverage frequency",rankNotePress:"Themes ranked by press coverage frequency",trendingK:"Top Trending Themes",leadK:"Main Stories of the Day",leadBadge:"Lead Story",feedK:"Newsfeed by Theme",art1:"article",artN:"articles",med1:"outlet",medN:"outlets",soc1:"X mention",socN:"X mentions",ctaNeg:"Rebuttal & Response ›",ctaPos:"Evidence ›",rateStory:"Rate",rateTheme:"Rate theme",avg:"Avg",saved:"✓ Saved"}};
+const U={el:{kicker:"Ημερήσια Ανασκόπηση Τύπου",h1:"Ροή Ειδήσεων, Κατάταξη και Αντικρούσεις",sub:"Τα κύρια θέματα της ημέρας ανά θεματική, κατά συχνότητα κάλυψης σε Τύπο και κοινωνικά δίκτυα.",upd:"Τελευταία ενημέρωση: ",cal:"Δεκέμβριος 2026",all:"Όλες οι ημέρες",bal:"Ισοζύγιο κατάταξης",front:"Πρωτοσέλιδο",reb:"Αντικρούσεις",trends:"Τάσεις",flip:"Flipboard",prev:"‹ Προηγούμενη",next:"Επόμενη ›",q:"Αναζήτηση σε τίτλους, περιλήψεις, αντικρούσεις",topic:"Όλες οι θεματικές",outlet:"Όλα τα μέσα",target:"Όλα τα Υπουργεία και το Κυβερνητικό Έργο",allT:"Όλες οι κατηγορίες",items:"θέματα",pages:"σελίδες",th:["Κατάταξη","Θέμα","Στόχος","Θεματική","Μέσο","Σελ.","Ημερομηνία"],none:"Δεν βρέθηκαν θέματα με αυτά τα φίλτρα.",allMatch:"Εμφάνιση αποτελεσμάτων από όλες τις ημέρες",close:"Κλείσιμο ✕",rat:"Αιτιολόγηση κατάταξης",summ:"Περίληψη",rebut:"Τεκμηριωμένη Αντίκρουση",evid:"Τεκμηρίωση",csup:"Επικοινωνιακή Υποστήριξη",more:"Περισσότερες πληροφορίες",comms:"Επικοινωνιακή Απάντηση",src:"Πηγές",outletL:"Μέσο / σελίδα",tierL:"Κατάταξη",tgtL:"Στόχος",topL:"Θεματική",dateL:"Ημερομηνία",pdfL:"Αρχείο",origL:"Προέλευση",covL:"Κάλυψη",socL:"Κοινωνικά δίκτυα",web:"διαδικτυακή έκδοση",webS:"διαδ.",page:"σελ.",perDay:"Θέματα ανά ημέρα και κατάταξη",byTopic:"Αρνητικά θέματα ανά θεματική",byOut:"Θέματα ανά μέσο",dow:["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"],neg:"αρν.",ratTxt:function(i){return "Κατατάχθηκε ως «"+TL.el[i.tier]+"» για τον στόχο «"+i.target+"» στη θεματική «"+i.topic+"», με βάση το περιεχόμενο και την πλαισίωση του δημοσιεύματος: "+i.summary},home:"Αρχική σελίδα",foot:"Οι αντικρούσεις βασίζονται αποκλειστικά σε δημόσιες, επαληθεύσιμες πηγές. Πατήστε σε οποιοδήποτε θέμα για πλήρεις λεπτομέρειες.",viewFeed:"Ροή Ειδήσεων",viewTbl:"Συνοπτικός Πίνακας",rankNote:"Κατάταξη θεματικών κατά συχνότητα κάλυψης σε Τύπο και X",rankNotePress:"Κατάταξη θεματικών κατά συχνότητα κάλυψης στον Τύπο",trendingK:"Κυρίαρχες Θεματικές της Ημέρας",leadK:"Κύρια Θέματα της Ημέρας",leadBadge:"Κύριο Θέμα",feedK:"Ροή Ειδήσεων ανά Θεματική",art1:"δημοσίευμα",artN:"δημοσιεύματα",med1:"μέσο",medN:"μέσα",soc1:"αναφορά σε X",socN:"αναφορές σε X",ctaNeg:"Αντίκρουση & Απάντηση ›",ctaPos:"Τεκμηρίωση ›",rateStory:"Αξιολόγηση",rateTheme:"Αξιολόγηση θεματικής",avg:"Μ.Ο.",saved:"✓ Αποθηκεύτηκε"},
+en:{kicker:"Daily Press Briefing",h1:"Newsfeed, Classification and Rebuttals",sub:"Main news of the day by theme, ranked by press and social media coverage frequency.",upd:"Last updated: ",cal:"December 2026",all:"All days",bal:"Classification balance",front:"Front page",reb:"Rebuttals",trends:"Trends",flip:"Flipboard",prev:"‹ Previous",next:"Next ›",q:"Search titles, summaries, rebuttals",topic:"All topics",outlet:"All outlets",target:"All Ministries and the Government's Work",allT:"All classes",items:"items",pages:"pages",th:["Class","Item","Target","Topic","Outlet","Pg.","Date"],none:"No items match these filters.",allMatch:"Show results from all days",close:"Close ✕",rat:"Classification rationale",summ:"Summary (Greek)",rebut:"Fact-based rebuttal (Greek)",evid:"Supporting evidence (Greek)",csup:"Communication support (Greek)",more:"More information",comms:"Communications response (Greek)",src:"Sources",outletL:"Outlet / page",tierL:"Class",tgtL:"Target",topL:"Topic",dateL:"Date",pdfL:"File",origL:"Origin",covL:"Coverage",socL:"Social media",web:"online edition",webS:"online",page:"p.",perDay:"Items per day by class",byTopic:"Negative items by topic",byOut:"Items by outlet",dow:["Mo","Tu","We","Th","Fr","Sa","Su"],neg:"neg.",ratTxt:function(i){return "Classified as \""+TL.en[i.tier]+"\" for "+(ENT[i.target]||i.target)+" on "+i.topic+", based on the content and framing of the article."},home:"Home",foot:"Rebuttals rely only on public, verifiable sources. Click any item for full details.",viewFeed:"Newsfeed",viewTbl:"Summary Table",rankNote:"Themes ranked by combined press and X coverage frequency",rankNotePress:"Themes ranked by press coverage frequency",trendingK:"Top Trending Themes",leadK:"Main Stories of the Day",leadBadge:"Lead Story",feedK:"Newsfeed by Theme",art1:"article",artN:"articles",med1:"outlet",medN:"outlets",soc1:"X mention",socN:"X mentions",ctaNeg:"Rebuttal & Response ›",ctaPos:"Evidence ›",rateStory:"Rate",rateTheme:"Rate theme",avg:"Avg",saved:"✓ Saved"}};
 const MON={el:["Ιανουαρίου","Φεβρουαρίου","Μαρτίου","Απριλίου","Μαΐου","Ιουνίου","Ιουλίου","Αυγούστου","Σεπτεμβρίου","Οκτωβρίου","Νοεμβρίου","Δεκεμβρίου"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 const WD={el:["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
 const days=DATA.days.slice().sort(function(a,b){return a.date<b.date?-1:1});
 const all=[];days.forEach(function(d){d.items.forEach(function(i){i._date=d.date;i._pdf=d.pdf;i._web=!d.pages;all.push(i)})});
-const S={lang:(window.LOGIN_LANG||"el"),tab:"front",viewMode:"feed",date:days[days.length-1].date,allDays:false,q:"",topic:"",outlet:"",target:"",tiers:[],sort:"tier",dir:1,openId:null,panel:""};
+const S={lang:(window.LOGIN_LANG||"el"),tab:"front",viewMode:"feed",flipIdx:0,flipId:null,flipDir:0,flipScroll:false,date:days[days.length-1].date,allDays:false,q:"",topic:"",outlet:"",target:"",tiers:[],sort:"tier",dir:1,openId:null,panel:""};
 const AUTH=window.__BRIEFING_AUTH__||{sb:null,email:"",ratings:[]};
 const MY_EMAIL=(AUTH.email||"").toLowerCase();
 const RSTORE={};
@@ -436,12 +634,12 @@ function ratingStats(day,type,key){
 function fmtAvg(n){return S.lang==="el"?n.toFixed(1).replace(".",","):n.toFixed(1)}
 function rateHtml(day,type,key,label){
  const u=U[S.lang],st=ratingStats(day,type,key);
- const btns=[1,2,3,4,5].map(function(v){
-  const on=st.mine===v;
-  return '<button type="button" class="rbtn r'+v+(on?" on":"")+'" data-rate-day="'+esc(day)+'" data-rate-type="'+esc(type)+'" data-rate-key="'+esc(key)+'" data-rate-val="'+v+'" aria-pressed="'+(on?"true":"false")+'" title="'+esc(RL[S.lang][v])+'">'+v+'</button>';
+ const btns=[5,4,3,2,1].map(function(v){
+  const on=st.mine===v,fill=st.mine>=v;
+  return '<button type="button" class="rbtn sbtn'+(fill?" fill":"")+(on?" on":"")+'" data-rate-day="'+esc(day)+'" data-rate-type="'+esc(type)+'" data-rate-key="'+esc(key)+'" data-rate-val="'+v+'" aria-pressed="'+(on?"true":"false")+'" aria-label="'+esc(RL[S.lang][v])+'" title="'+esc(RL[S.lang][v])+'">'+STAR_SVG+'</button>';
  }).join("");
- const avgH=st.count?'<span class="ravg" title="'+esc(u.avg+': '+fmtAvg(st.avg)+' ('+st.count+')')+'">'+esc(u.avg)+' '+fmtAvg(st.avg)+' ('+st.count+')</span>':"";
- return '<div class="ratebox" data-ratebox="1"><span class="rate-lbl">'+esc(label)+'</span><span class="rate-btns">'+btns+'</span>'+avgH+'<span class="rsaved" data-rsaved="'+esc(rKey(day,type,key))+'">'+esc(u.saved)+'</span></div>';
+ const avgH=st.count?'<span class="ravg" title="'+esc(u.avg+': '+fmtAvg(st.avg)+' ('+st.count+')')+'"><span class="ravg-s" aria-hidden="true">★</span> '+fmtAvg(st.avg)+' ('+st.count+')</span>':"";
+ return '<div class="ratebox" data-ratebox="1"><span class="rate-lbl">'+esc(label)+'</span><span class="rate-btns" role="group" aria-label="'+esc(label)+'">'+btns+'</span>'+avgH+'<span class="rsaved" data-rsaved="'+esc(rKey(day,type,key))+'">'+esc(u.saved)+'</span></div>';
 }
 function saveRating(day,type,key,val){
  const k=rKey(day,type,key);
@@ -503,10 +701,20 @@ function renderFeed(list,u){
   return out+'<table class="tbl"><thead><tr>'+cols.map(function(c){return '<th class="'+c[2]+'" data-sort="'+c[0]+'">'+c[1]+(S.sort===c[0]?(S.dir>0?" ▲":" ▼"):"")+'</th>'}).join("")+'</tr></thead><tbody>'+
    sList.map(function(i){return '<tr class="it" data-id="'+esc(i.id)+'"><td>'+tierB(i.tier)+'</td><td><div class="t">'+esc(title(i))+'</div><div class="s">'+esc(i.summary)+'</div></td><td class="hm">'+esc(tgt(i.target))+'</td><td class="hm">'+esc(i.topic)+'</td><td class="hm">'+esc(i.outlet)+'</td><td class="hm">'+esc(i.page==null||i.page===""?u.webS:i.page)+'</td>'+(S.allDays?'<td class="hm">'+short(i._date)+'</td>':"")+'<td class="shc">'+shareBtn("story",i.id,null,true)+'</td></tr>'}).join("")+'</tbody></table>';
  }
- out+='<section class="trend-box"><div class="sec-kicker">'+esc(u.trendingK)+'</div><div class="trend-strip">'+groups.map(function(g,idx){
-  const metric=(g.hasSocial&&g.socialMentions>0)?(g.outletMentions+' '+(g.outletMentions===1?u.med1:u.medN)+' · '+g.socialMentions+' X'):(g.articles+' '+(g.articles===1?u.art1:u.artN)+' · '+g.outletMentions+' '+(g.outletMentions===1?u.med1:u.medN));
-  return '<button type="button" class="tpill" data-jump="theme-sec-'+idx+'"><span class="rk">#'+(idx+1)+'</span><span>'+esc(g.topic)+'</span><span class="cnt">'+esc(metric)+'</span></button>';
- }).join("")+'</div></section>';
+ out+='<section class="trend-box bub-panel"><div class="bub-head"><div class="sec-kicker">'+esc(S.lang==="el"?"Θέματα που επικρατούν":"Dominant themes")+'</div><p class="bub-note">'+esc(hasAnySocial?u.rankNote:u.rankNotePress)+(S.lang==="el"?(hasAnySocial?". Το μέγεθος του κύκλου δείχνει τη συνολική κάλυψη κάθε θεματικής σε μέσα ενημέρωσης και στο X.":". Το μέγεθος του κύκλου δείχνει τη συνολική κάλυψη κάθε θεματικής στα μέσα ενημέρωσης."):(hasAnySocial?". Circle size shows each theme's combined coverage in outlets and on X.":". Circle size shows each theme's coverage in news outlets."))+'</p></div><div class="bubbles">';
+ const maxSc=Math.max.apply(null,groups.map(function(g){return g.score||1}).concat([1]));
+ const mob=typeof window!=="undefined"&&window.innerWidth<=640;
+ out+=groups.map(function(g,idx){
+  const ratio=Math.sqrt((g.score||1)/maxSc);
+  const sz=Math.round((mob?58:72)+((mob?64:104)*ratio));
+  const medTxt=g.outletMentions+' '+(g.outletMentions===1?u.med1:u.medN);
+  const m2=(g.hasSocial&&g.socialMentions>0)?(medTxt+' · '+g.socialMentions+' X'):(g.articles+' '+(g.articles===1?u.art1:u.artN)+' · '+medTxt);
+  return '<button type="button" class="bub'+(idx===0?" top":(ratio<0.45?" mid":""))+'" data-jump="theme-sec-'+idx+'" style="width:'+sz+'px;height:'+sz+'px" title="'+esc(g.topic+' · '+m2)+'"><span class="br">#'+(idx+1)+'</span><span class="bt">'+esc(g.topic)+'</span><span class="bm">'+esc(m2)+'</span></button>';
+ }).join("");
+ out+='</div>';
+ const feat=groups.length?groups[0].items[0]:null;
+ if(feat){out+='<div class="bub-feat" data-id="'+esc(feat.id)+'"><div class="fk"><span><b>'+esc(groups[0].topic)+'</b> · '+esc(TL[S.lang][feat.tier])+'</span><span>'+esc(groups[0].outletMentions+' '+(groups[0].outletMentions===1?u.med1:u.medN))+'</span></div><h3>'+esc(title(feat))+'</h3><div class="fo">'+itemOutlets(feat).map(function(o){return '<span>'+esc(o)+'</span>'}).join("")+(itemSocial(feat)>0?'<span>X · '+itemSocial(feat)+'</span>':"")+'</div></div>'}
+ out+='</section>';
  if(!activeF()&&list.length>=3){
   const leads=list.slice().sort(function(a,b){
    const d=itemScore(b)-itemScore(a);if(d)return d;
@@ -534,6 +742,117 @@ function renderFeed(list,u){
  }).join("");
  return out;
 }
+function flipPages(list){
+ const groups=buildThemeGroups(list),out=[];
+ groups.forEach(function(g,gi){g.items.forEach(function(i){out.push({i:i,rank:gi+1})})});
+ return out;
+}
+function fbGo(idx,dir){
+ const pages=flipPages(filtered());
+ if(!pages.length)return;
+ idx=Math.max(0,Math.min(pages.length-1,idx));
+ if(idx===S.flipIdx&&pages[idx].i.id===S.flipId)return;
+ if(FB_BUSY){document.querySelectorAll("#view .fb-leaf,#view .fb-under-shade").forEach(function(l){if(l.parentNode)l.parentNode.removeChild(l)});FB_BUSY=false}
+ fbSnapshot(dir);
+ S.flipIdx=idx;S.flipId=pages[idx].i.id;S.flipDir=dir||0;S.flipScroll=true;
+ render();
+}
+function renderFlip(list,u){
+ const el=S.lang==="el";
+ const pages=flipPages(list),n=pages.length;
+ let idx=-1;
+ if(S.flipId)idx=pages.findIndex(function(p){return p.i.id===S.flipId});
+ if(idx<0)idx=Math.max(0,Math.min(n-1,S.flipIdx||0));
+ S.flipIdx=idx;S.flipId=pages[idx].i.id;
+ const cur=pages[idx],i=cur.i;
+ const pageOf=(el?"Σελίδα ":"Page ")+(idx+1)+(el?" από ":" of ")+n;
+ const dis1=idx<=0?" disabled":"",dis2=idx>=n-1?" disabled":"";
+ const isNeg=NEG.indexOf(i.tier)>=0;
+ let h='<section class="fb" aria-roledescription="'+(el?"flip book εφημερίδας":"newspaper flip book")+'">';
+ h+='<div class="fb-top"><div class="fb-jump"><label for="fbJump">'+esc(el?"Μετάβαση σε θέμα":"Jump to story")+'</label><select id="fbJump">'+pages.map(function(p,k){
+  const t=title(p.i);return '<option value="'+k+'"'+(k===idx?" selected":"")+'>'+(k+1)+'. #'+p.rank+' '+esc(p.i.topic)+' · '+esc(t.length>70?t.slice(0,68)+"…":t)+'</option>'}).join("")+'</select></div></div>';
+ h+='<div class="fb-strip" role="group" aria-label="'+esc(el?"Σελίδες":"Pages")+'">'+pages.map(function(p,k){return '<button type="button" class="fb-seg'+(k===idx?" on":(k<idx?" done":""))+'" data-fb-to="'+k+'" title="'+esc((k+1)+'. '+title(p.i))+'" aria-label="'+esc((el?"Σελίδα ":"Page ")+(k+1))+'"'+(k===idx?' aria-current="page"':"")+'></button>'}).join("")+'</div>';
+ h+='<div class="fb-book"><div class="fb-stage">';
+ h+='<button type="button" class="fb-edge prev" data-fb="-1" aria-label="'+esc(el?"Προηγούμενη σελίδα":"Previous page")+'"'+dis1+'>‹</button>';
+ h+='<button type="button" class="fb-edge next" data-fb="1" aria-label="'+esc(el?"Επόμενη σελίδα":"Next page")+'"'+dis2+'>›</button>';
+ h+='<article class="fb-page" data-fb-id="'+esc(i.id)+'">';
+ // left page: the story
+ h+='<div class="fb-half fb-left"><div class="fb-run"><span class="fb-name">'+esc(el?"Ημερήσια Ανασκόπηση Τύπου":"Daily Press Briefing")+'</span><span class="fb-date">'+esc(fmt(i._date))+'</span></div>';
+ h+='<div class="fb-kick"><span class="fb-theme">#'+cur.rank+' · '+esc(i.topic)+(S.allDays?' · '+esc(short(i._date)):"")+'</span>'+tierB(i.tier)+'</div>';
+ h+='<h2 class="fb-h">'+esc(title(i))+'</h2><hr class="fb-rule">';
+ const outs=itemOutlets(i).map(function(o){return '<span class="ochip">'+esc(o)+'</span>'}).join("");
+ const soc=itemSocial(i)>0?'<span class="xchip">X · '+itemSocial(i)+'</span>':"";
+ h+='<div class="fb-chips">'+outs+soc+'<span class="tchip">'+esc(tgt(i.target))+'</span><span class="ochip">'+esc(pg(i,u).replace(/<[^>]*>/g,""))+'</span></div>';
+ h+='<div class="fb-cols"><div class="fb-main"><p class="fb-lead">'+esc(i.summary)+'</p><div class="fb-links">';
+ const au=articleUrl(i);
+ if(au)h+='<a class="fb-read" href="'+esc(au)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Ανάγνωση αρχικού άρθρου":"Read the original article")+' ↗</a>';
+ if(i.rebuttal)h+='<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>';
+ h+='</div>';
+ if(!au&&i._web===false)h+='<p class="fb-note">'+esc(el?"Έντυπο δημοσίευμα χωρίς δημόσιο σύνδεσμο άρθρου.":"Print item without a public article link.")+'</p>';
+ h+='</div></div>';
+ h+='<div class="fb-pfoot"><span class="fb-fnum">'+esc(el?"Ημερήσια Ανασκόπηση Τύπου":"Daily Press Briefing")+' · '+(2*idx+1)+'</span><span class="fb-hint">'+esc(el?"← → ή σύρετε για αλλαγή σελίδας":"← → or swipe to turn the page")+'</span></div></div>';
+ // right page: rebuttal / evidence
+ h+='<div class="fb-half fb-right"><div class="fb-run"><span class="fb-name">'+esc(isNeg?(el?"Αντίκρουση και Απάντηση":"Rebuttal and Response"):(el?"Τεκμηρίωση και Υποστήριξη":"Evidence and Support"))+'</span><span class="fb-cur">'+esc(pageOf)+'</span></div><div class="fb-side">';
+ let side="";
+ if(i.rebuttal)side+='<div class="fb-sec"><h4>'+esc(u.rebut)+'</h4><div class="reb">'+esc(i.rebuttal)+'</div></div>';
+ if(i.comms_response)side+='<div class="fb-sec"><h4>'+esc(u.comms)+'</h4><div class="comms">'+esc(i.comms_response)+'</div></div>';
+ if(i.evidence)side+='<div class="fb-sec"><h4>'+esc(u.evid)+'</h4><div class="reb">'+esc(i.evidence)+'</div></div>';
+ if(i.comm_support)side+='<div class="fb-sec"><h4>'+esc(u.csup)+'</h4><div class="comms">'+esc(i.comm_support)+'</div></div>';
+ if(!side)side+='<div class="fb-sec"><h4>'+esc(u.summ)+'</h4><div class="reb">'+esc(i.summary)+'</div></div>';
+ if(i.sources&&i.sources.length)side+='<div class="fb-src"><b>'+esc(u.src)+'</b><ol>'+i.sources.map(function(s){return '<li><a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>'}).join("")+'</ol></div>';
+ h+=side+'</div>';
+ h+='<div class="fb-pfoot"><span class="fb-foot-r">'+rateHtml(i._date,"story",i.id,u.rateStory)+shareBtn("story",i.id)+'</span><span class="fb-fnum">'+(2*idx+2)+'</span></div></div>';
+ h+='</article></div>';
+ h+='<div class="fb-folio"><button type="button" class="fb-fbtn" data-fb="-1" aria-label="'+esc(el?"Προηγούμενη σελίδα":"Previous page")+'"'+dis1+'>‹</button><div class="fb-fmid"><span class="fb-fcount" aria-live="polite">'+(idx+1)+' / '+n+'</span><span class="fb-flabel"><b>#'+cur.rank+' '+esc(i.topic)+'</b> · '+esc(title(i))+'</span></div><button type="button" class="fb-fbtn" data-fb="1" aria-label="'+esc(el?"Επόμενη σελίδα":"Next page")+'"'+dis2+'>›</button></div>';
+ h+='</div></section>';
+ S.flipDir=0;
+ return h;
+}
+let FB_SNAP=null,FB_BUSY=false;
+function fbReduced(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function fbSnapshot(dir){
+ FB_SNAP=null;
+ if(fbReduced())return;
+ const pg=document.querySelector("#view .fb-page");
+ if(!pg||!dir)return;
+ const c=pg.cloneNode(true);
+ c.querySelectorAll("[id]").forEach(function(x){x.removeAttribute("id")});
+ FB_SNAP={node:c,dir:dir};
+}
+function fbPlayTurn(){
+ const snap=FB_SNAP;FB_SNAP=null;
+ if(!snap)return;
+ const stage=document.querySelector("#view .fb-stage"),np=document.querySelector("#view .fb-page");
+ if(!stage||!np)return;
+ const sr=stage.getBoundingClientRect(),pr=np.getBoundingClientRect();
+ const spread=getComputedStyle(np).gridTemplateColumns.split(" ").length>1;
+ const dir=snap.dir>0?"next":"prev";
+ const mk=function(cls){const l=document.createElement("div");l.className="fb-leaf "+cls;l.setAttribute("aria-hidden","true");l.style.top=(pr.top-sr.top)+"px";l.style.height=pr.height+"px";return l};
+ const fill=function(l){const inn=document.createElement("div");inn.className="fb-leaf-inner";inn.appendChild(snap.node.cloneNode(true));l.appendChild(inn);const sh=document.createElement("div");sh.className="fb-shade";l.appendChild(sh)};
+ const leaves=[];
+ if(spread){
+  const half=pr.width/2,off=pr.left-sr.left;
+  // outgoing half turns around the spine
+  const a=mk("fold "+dir);fill(a);
+  a.style.width=half+"px";a.style.left=(dir==="next"?off+half:off)+"px";
+  // incoming half swings over from the other side
+  const b=mk("fold back "+(dir==="next"?"prev":"next"));
+  b.style.width=half+"px";b.style.left=(dir==="next"?off:off+half)+"px";
+  b.style.transform=dir==="next"?"rotateY(-180deg)":"rotateY(180deg)";
+  const inn=document.createElement("div");inn.className="fb-leaf-inner";inn.appendChild(np.cloneNode(true));b.appendChild(inn);
+  const sh=document.createElement("div");sh.className="fb-shade";b.appendChild(sh);
+  b.style.transition="transform .46s cubic-bezier(.45,.05,.25,1)";
+  const u=document.createElement("div");u.className="fb-under-shade "+dir;u.style.top=(pr.top-sr.top)+"px";u.style.height=pr.height+"px";u.style.width=half+"px";
+  stage.appendChild(u);stage.appendChild(a);stage.appendChild(b);leaves.push(a,b,u);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transform="rotateY(0deg)"})});
+ }else{
+  const a=mk("slide "+dir);fill(a);
+  a.style.left=(pr.left-sr.left)+"px";a.style.width=pr.width+"px";
+  stage.appendChild(a);leaves.push(a);
+ }
+ FB_BUSY=true;
+ setTimeout(function(){leaves.forEach(function(l){if(l.parentNode)l.parentNode.removeChild(l)});FB_BUSY=false},500);
+}
 function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  $("kicker").textContent=u.kicker;$("h1").textContent=u.h1;$("sub").textContent=u.sub;$("upd").textContent=u.upd+fmt(DATA.generated);
  $("calBtnT").textContent=S.lang==="el"?"Ημερολόγιο":"Calendar";$("balBtnT").textContent=S.lang==="el"?"Ισοζύγιο":"Balance";$("calBtnD").textContent=S.allDays?"":("· "+short(S.date));$("calBtn").className="toolbtn"+(S.panel==="cal"?" on":"");$("balBtn").className="toolbtn"+(S.panel==="bal"?" on":"");$("calBtn").setAttribute("aria-expanded",S.panel==="cal"?"true":"false");$("balBtn").setAttribute("aria-expanded",S.panel==="bal"?"true":"false");$("calPop").hidden=S.panel!=="cal";$("balPop").hidden=S.panel!=="bal";
@@ -542,7 +861,7 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  opts($("fTopic"),u.topic,"topic");opts($("fOutlet"),u.outlet,"outlet");opts($("fTarget"),u.target,"target");
  document.querySelectorAll(".lang button").forEach(function(b){b.className=b.dataset.l===S.lang?"on":""});
  const negN=all.filter(function(i){return NEG.indexOf(i.tier)>=0}).length;
- $("tabs").innerHTML=[["front",u.front],["reb",u.reb+" ("+negN+")"],["trends",u.trends]].map(function(t){return '<button class="tab'+(S.tab===t[0]?" on":"")+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'}).join("");
+ $("tabs").innerHTML=[["front",u.front],["flip",u.flip],["reb",u.reb+" ("+negN+")"],["trends",u.trends]].map(function(t){return '<button class="tab'+(S.tab===t[0]?" on":"")+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'}).join("");
  let h=u.dow.map(function(d){return '<div class="dow">'+d+'</div>'}).join("");const first=(new Date("2026-12-01T12:00:00").getDay()+6)%7;
  for(let k=0;k<first;k++)h+="<div></div>";
  for(let dd=1;dd<=31;dd++){const ds="2026-12-"+(dd<10?"0":"")+dd;const day=days.find(function(x){return x.date===ds});
@@ -555,6 +874,9 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
   const sel=S.tiers.length===1&&S.tiers[0]===t;return '<button type="button" class="row'+(sel?" on":"")+'" data-tier="'+t+'" aria-pressed="'+(sel?"true":"false")+'" title="'+esc(TL[S.lang][t])+'"><span style="width:118px">'+tierB(t)+'</span><span class="bar"><i style="width:'+(100*n/mx)+'%;background:'+COL[t]+'"></i></span><b style="width:22px;text-align:right">'+n+'</b></button>'}).join("");
  const di=days.findIndex(function(x){return x.date===S.date});const day=days[di];
  $("dTitle").textContent=S.allDays?allDaysLabel():fmt(S.date);
+ $("keHead").textContent=S.lang==="el"?"Κύπρος Σήμερα":"Cyprus Today";
+ if(S.allDays){const f=days[0].date.slice(8).replace(/^0/,""),l=days[days.length-1].date.slice(8).replace(/^0/,"");$("keDate").textContent=f+" έως "+l+"."+days[0].date.slice(5,7);$("keDow").textContent=allDaysLabel()}
+ else{const dx=new Date(S.date+"T12:00:00");$("keDate").textContent=S.date.slice(8)+"."+S.date.slice(5,7);$("keDow").textContent=WD[S.lang][dx.getDay()]+" "+dx.getDate()+" "+MON[S.lang][dx.getMonth()]+" "+dx.getFullYear()}
  const fN=sc.filter(matchF).length;const cnt=activeF()?(fN+" "+(S.lang==="el"?"από":"of")+" "+sc.length+" "+u.items):(sc.length+" "+u.items);
  $("dMeta").textContent=cnt+(S.allDays?(" · "+days.length+" "+(S.lang==="el"?"ημέρες":"days")):(" · "+(day.pages?day.pdf+" · "+day.pages+" "+u.pages:srcName(day.pdf))));
  $("prev").disabled=S.allDays||di<=0;$("next").disabled=S.allDays||di>=days.length-1;
@@ -564,6 +886,12 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;
  if(S.tab==="front"){
   if(!list.length){v.innerHTML=emptyHtml();return}
   v.innerHTML=renderFeed(list,u)}
+ else if(S.tab==="flip"){
+  if(!list.length){v.innerHTML=emptyHtml();return}
+  v.innerHTML=renderFlip(list,u);
+  fbPlayTurn();
+  if(S.flipScroll){S.flipScroll=false;const fb=v.querySelector(".fb");if(fb){const top=fb.getBoundingClientRect().top+window.pageYOffset-70;if(window.pageYOffset>top+30||fb.getBoundingClientRect().top<0)window.scrollTo(0,Math.max(0,top))}}
+ }
  else if(S.tab==="reb"){const ng=sorted(list).filter(function(i){return NEG.indexOf(i.tier)>=0});
   if(!ng.length){v.innerHTML=emptyHtml(true);return}
   v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+COL[i.tier]+'">'+tierB(i.tier)+' <span class="mut">· '+esc(i.outlet)+', '+pg(i,u)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4>'+(i.rebuttal?'<div class="rh"><b>'+esc(u.rebut)+'</b>'+'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>'+'</div>':'')+'<p>'+esc(i.rebuttal||i.summary)+'</p>'+(i.comms_response?'<div class="cr"><b>'+esc(u.comms)+'</b><p>'+esc(i.comms_response)+'</p></div>':'')+(i.evidence?'<div class="rh"><b>'+esc(u.evid)+'</b></div><p>'+esc(i.evidence)+'</p>':'')+(i.comm_support?'<div class="cr"><b>'+esc(u.csup)+'</b><p>'+esc(i.comm_support)+'</p></div>':'')+'</div>'}).join("")+'</div>'}
@@ -654,11 +982,13 @@ document.addEventListener("click",function(e){
  const rb=e.target.closest("[data-rate-val]");
  if(rb){e.stopPropagation();saveRating(rb.dataset.rateDay,rb.dataset.rateType,rb.dataset.rateKey,Number(rb.dataset.rateVal));return}
  if(e.target.closest("a.more"))return;
- const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump]");
+ const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump],[data-fb],[data-fb-to]");
  if(!t||t.closest("#drawer"))return;
+ if(t.dataset.fb){fbGo((S.flipIdx||0)+Number(t.dataset.fb),Number(t.dataset.fb));return}
+ if(t.dataset.fbTo!==undefined){const k=Number(t.dataset.fbTo);fbGo(k,k>=(S.flipIdx||0)?1:-1);return}
  if(t.dataset.jump){const el=$(t.dataset.jump);if(el){try{el.scrollIntoView({behavior:"smooth",block:"start"})}catch(err){el.scrollIntoView()}el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1100)}return}
  if(t.dataset.vmode){S.viewMode=t.dataset.vmode}
- else if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){S.tab=t.dataset.t}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false}
+ else if(t.dataset.l){S.lang=t.dataset.l}else if(t.dataset.t){S.tab=t.dataset.t}else if(t.dataset.d){S.date=t.dataset.d;S.allDays=false;S.flipIdx=0;S.flipId=null}
  else if(t.dataset.chip!==undefined){const c=t.dataset.chip;if(!c)S.tiers=[];else{const k=S.tiers.indexOf(c);k>=0?S.tiers.splice(k,1):S.tiers.push(c)}if(S.tab==="trends")S.tab="front"}
  else if(t.dataset.tier){const tr=t.dataset.tier;const was=S.tiers.length===1&&S.tiers[0]===tr;S.tiers=was?[]:[tr];S.tab="front";render();if(window.matchMedia("(max-width:900px)").matches||window.innerWidth<=900){setTimeout(function(){const v=$("view");try{v.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){const top=v.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo(0,Math.max(0,top))}},60)}return}
  else if(t.dataset.allmatch){S.allDays=true}
@@ -667,7 +997,32 @@ document.addEventListener("click",function(e){
  else if(t.dataset.id){openItem(t.dataset.id);return}
  render()});
 $("homeBtn").onclick=function(){closeItem();S.q="";S.topic="";S.outlet="";S.target="";S.tiers=[];S.tab="front";S.viewMode="feed";S.allDays=false;S.date=days[days.length-1].date;S.sort="tier";S.dir=1;$("q").value="";render();try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}};
-$("allBtn").onclick=function(){S.allDays=!S.allDays;render()};
+$("allBtn").onclick=function(){S.allDays=!S.allDays;S.flipIdx=0;S.flipId=null;render()};
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="fbJump"){const k=Number(e.target.value);fbGo(k,k>=(S.flipIdx||0)?1:-1)}});
+document.addEventListener("keydown",function(e){
+ if(S.tab!=="flip"||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const a=document.activeElement,tag=a?a.tagName:"";
+ if(/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||(a&&a.isContentEditable))return;
+ if(S.openId)return;
+ const sp=$("sharePop");if(sp&&!sp.hidden)return;
+ e.preventDefault();
+ const d=e.key==="ArrowRight"?1:-1;fbGo((S.flipIdx||0)+d,d);
+});
+let FB_TOUCH=null;
+document.addEventListener("touchstart",function(e){
+ FB_TOUCH=null;
+ if(S.tab!=="flip"||e.touches.length!==1)return;
+ if(!e.target.closest(".fb-stage")||e.target.closest("a,button,select,input,.ratebox,[data-share]"))return;
+ FB_TOUCH={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};
+},{passive:true});
+document.addEventListener("touchend",function(e){
+ const s=FB_TOUCH;FB_TOUCH=null;
+ if(!s||S.tab!=="flip")return;
+ const c=e.changedTouches[0],dx=c.clientX-s.x,dy=c.clientY-s.y;
+ if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3||Date.now()-s.t>900)return;
+ const d=dx<0?1:-1;fbGo((S.flipIdx||0)+d,d);
+},{passive:true});
 $("prev").onclick=function(){const i=days.findIndex(function(x){return x.date===S.date});if(i>0){S.date=days[i-1].date;render()}};
 $("next").onclick=function(){const i=days.findIndex(function(x){return x.date===S.date});if(i<days.length-1){S.date=days[i+1].date;render()}};
 function onQ(e){S.q=e.target.value;if(S.tab==="trends")S.tab="front";render();$("q").focus()}$("q").oninput=onQ;$("q").addEventListener("search",onQ);
