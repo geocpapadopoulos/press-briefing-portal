@@ -555,6 +555,13 @@ body.flipmode .dayhead.ke,body.flipmode .filters{display:none!important}
 .fb-mbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 .fb{scroll-margin-top:8px}
 @media(max-width:640px){body.flipmode .mast-in{padding-top:8px;padding-bottom:8px}body.flipmode .mast .sub,body.flipmode .mast .upd,body.flipmode .mast .kicker{display:none}body.flipmode .mast h1{font-size:18px;margin:0}body.flipmode .tabs{margin-bottom:8px}body.flipmode .toolbtns{display:none}.fb-mbar .fb-mdate{font-size:18px}.fb-mbtn{min-width:56px;height:46px}}
+
+/* Flipboard editorial photo */
+.fb-photo{margin:4px 0 16px}
+.fb-photo[hidden]{display:none!important}
+.fb-photo img{display:block;width:100%;aspect-ratio:16/9;max-height:280px;object-fit:cover;object-position:center;border-radius:10px;background:#e8eef6;border:1px solid #e3e8f0}
+.fb-photo figcaption{font-size:11.5px;color:var(--mut);margin-top:5px;text-align:right;font-style:italic}
+@media(max-width:640px){.fb-photo{margin:2px 0 14px}.fb-photo img{max-height:210px;border-radius:8px}}
 </style>
 </head>
 <body>
@@ -1159,6 +1166,14 @@ function fbGo(idx,dir){
  S.flipIdx=idx;S.flipId=pages[idx].i.id;S.flipDir=dir||0;S.flipScroll=true;
  render();
 }
+function fbPhotoHtml(i){
+ const u=String(i.image_url||"");
+ if(!/^https:\/\//i.test(u))return "";
+ const hh=hostOf(u);if(hh==="tr"||/\.tr$/.test(hh))return "";
+ const el=S.lang==="el";
+ const cred=i.image_credit||i.outlet||"";
+ return '<figure class="fb-photo"><img src="'+esc(u)+'" alt="'+esc(title(i))+'" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var f=this.closest("figure");if(f)f.hidden=true" onload="if(this.naturalWidth&&this.naturalWidth<120){var f=this.closest("figure");if(f)f.hidden=true}"><figcaption>'+esc((el?"Φωτογραφία: ":"Photo: ")+cred)+'</figcaption></figure>';
+}
 function renderFlip(list,u){
  const el=S.lang==="el";
  const pages=flipPages(list),n=pages.length;
@@ -1184,6 +1199,7 @@ function renderFlip(list,u){
  h+='<div class="fb-half fb-left"><div class="fb-run"><span class="fb-name">'+esc(el?"Ημερήσια Ανασκόπηση Τύπου":"Daily Press Briefing")+'</span><span class="fb-date">'+esc(fmt(i._date))+'</span></div>';
  h+='<div class="fb-kick"><span class="fb-theme">#'+cur.rank+' · '+esc(i.topic)+(S.allDays?' · '+esc(short(i._date)):"")+'</span><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+effTierB(i)+overrideHtml(i)+'</span></div>';
  h+='<h2 class="fb-h">'+esc(title(i))+'</h2><hr class="fb-rule">';
+ h+=fbPhotoHtml(i);
  const outs=itemOutlets(i).map(function(o){return '<span class="ochip">'+esc(o)+'</span>'}).join("");
  const soc=itemSocial(i)>0?'<span class="xchip">X · '+itemSocial(i)+'</span>':"";
  h+='<div class="fb-chips">'+outs+soc+'<span class="tchip">'+esc(tgt(i.target))+'</span><span class="ochip">'+esc(pg(i,u).replace(/<[^>]*>/g,""))+'</span></div>';
