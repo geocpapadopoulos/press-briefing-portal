@@ -562,6 +562,58 @@ body.flipmode .dayhead.ke,body.flipmode .filters{display:none!important}
 .fb-photo img{display:block;width:100%;aspect-ratio:16/9;max-height:280px;object-fit:cover;object-position:center;border-radius:10px;background:#e8eef6;border:1px solid #e3e8f0}
 .fb-photo figcaption{font-size:11.5px;color:var(--mut);margin-top:5px;text-align:right;font-style:italic}
 @media(max-width:640px){.fb-photo{margin:2px 0 14px}.fb-photo img{max-height:210px;border-radius:8px}}
+
+/* KE-style live feed */
+.ke-live{--kl-line:#d8e2eb;--kl-mut:#4b5e70;--kl-ink:#0a1c34;--kl-red:#9e2a1a;color:var(--kl-ink)}
+.kl-stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f4eade;border:1px solid #eadfce;border-radius:6px;padding:9px 16px;margin-bottom:14px;font-size:14px;color:var(--kl-mut)}
+.kl-stats b{color:var(--kl-ink)}.kl-stats>i{width:1px;height:16px;background:#c9bfae}
+.kl-upd{margin-left:auto;display:flex;align-items:center;gap:6px}.kl-upd .live-dot{background:#287561}
+.kl-hot{background:#041735;color:#fff;border-radius:6px;overflow:hidden;margin-bottom:26px}
+.kl-hot-h{padding:14px 16px 4px}.kl-hot-h h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}.kl-hot-h p{margin:4px 0 0;font-size:13px;color:#c5d3e2}
+.kl-bubbles{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:14px 16px 18px}
+.kl-bub{border-radius:50%;border:1px solid #6d8aa8;background:#203a5a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;cursor:pointer;font:inherit;overflow:hidden;transition:transform .15s}
+.kl-bub:hover{transform:scale(1.05)}.kl-bub.top{background:#f4977e;color:#0a1c34;border:3px double #fff}.kl-bub.on{outline:3px solid #accae2}
+.kl-bub .t{font-size:11px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}.kl-bub .n{font-size:10px;margin-top:3px;opacity:.9}
+.kl-hot-f{border-top:1px solid #2b4565;background:#0d2647;padding:12px 16px}
+.kl-hot-m{display:flex;justify-content:space-between;font-size:13px;color:#c5d3e2}.kl-hot-m b{color:#f6d38a}
+.kl-hot-f h4{margin:6px 0;font-size:16px;font-weight:700;line-height:1.35}.kl-hot-f a{color:#fff;text-decoration:none}.kl-hot-f a:hover{text-decoration:underline}
+.kl-hot-o{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#dbe6f1}.kl-hot-o span{text-decoration:underline}
+.kl-x{background:#fff;color:#041735;border:0;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.kl-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.43fr);gap:25px;align-items:start}
+.kl-title h2{margin:0;font-size:clamp(1.6rem,3vw,2.05rem);font-weight:730;letter-spacing:-.045em}.kl-title p{margin:6px 0 16px;color:var(--kl-mut)}
+.kl-fbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,27%);gap:10px;margin-bottom:12px}
+.kl-search{display:flex;align-items:center;gap:.6rem;border:1px solid var(--kl-line);border-radius:9px;background:#fff;min-height:44px;padding:0 .78rem;color:var(--kl-mut)}
+.kl-search:focus-within{outline:2px solid #0047AB;outline-offset:1px}
+.kl-search input{border:0;outline:0;background:none;width:100%;min-width:0;font:inherit;color:var(--kl-ink);padding:.55rem 0}
+.kl-fbar select{border:1px solid var(--kl-line);border-radius:9px;background:#fff;min-height:44px;padding:0 .7rem;font:inherit;color:var(--kl-ink);min-width:0}
+.kl-topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.kl-topics button{border:1px solid var(--kl-line);background:#fff;color:#4b5e70;border-radius:999px;padding:.36rem .75rem;font:inherit;font-size:.89rem;cursor:pointer}
+.kl-topics button:hover{border-color:#86aac7}.kl-topics button.on{background:#0047AB;border-color:#0047AB;color:#fff}.kl-topics small{opacity:.75;font-size:.78em}
+.kl-panel{background:#fff;border:1px solid var(--kl-line);border-radius:6px}
+.kl-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;padding:17px 20px;border-bottom:1px solid #e4edf4}
+.kl-row:last-of-type{border-bottom:0}
+.kl-time{color:var(--kl-mut);font-size:.89rem;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}.kl-time small{font-size:.75rem;color:#dc2626;font-weight:600}
+.kl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.43rem;font-size:.84rem;color:var(--kl-mut)}.kl-pub{color:var(--kl-red);font-weight:650}
+.kl-row h3{margin:4px 0 0;font-size:1.06rem;font-weight:650;line-height:1.38}.kl-row h3 a{color:var(--kl-ink);text-decoration:none;overflow-wrap:anywhere}.kl-row h3 a:hover{text-decoration:underline}
+.kl-row p{margin:5px 0 0;font-size:.9rem;color:var(--kl-mut);line-height:1.45}.kl-row .live-eng{margin-top:6px}
+.kl-more{padding:16px 20px;border-top:1px solid #e4edf4}.kl-more button,.kl-btn{display:inline-block;border:1px solid var(--kl-line);background:#fff;border-radius:6px;padding:.45rem .8rem;font:inherit;font-size:.88rem;font-weight:600;color:var(--kl-ink);cursor:pointer;text-decoration:none}
+.kl-more button:hover,.kl-btn:hover{border-color:#86aac7}
+.kl-empty{padding:16px 20px}
+.kl-side{display:flex;flex-direction:column;gap:16px}
+.kl-card{background:#fff;border:1px solid var(--kl-line);border-radius:6px;padding:18px}
+.kl-ment{padding:0;overflow:hidden}.kl-ment-h{background:#f4eade;padding:14px 12px;border-bottom:1px solid #eadfce}.kl-ment-h h3{margin:0;font-size:17px}.kl-ment-h p{margin:2px 0 0;font-size:13px;color:var(--kl-mut)}
+.kl-ment article{padding:12px;border-bottom:1px solid #e4edf4}.kl-ment article:last-child{border-bottom:0}
+.kl-ment-t{display:flex;justify-content:space-between;gap:8px}.kl-ment-t p{margin:0;font-size:12px;color:var(--kl-mut)}.kl-ment-t h4{margin:1px 0 0;font-size:15px}
+.kl-ment-t>span{min-width:22px;height:22px;display:grid;place-items:center;background:#e4edf4;border-radius:4px;font-weight:700;font-size:13px}
+.kl-ment-ex{margin-top:6px;font-size:14px;line-height:1.4}.kl-ment-ex a{color:var(--kl-ink);text-decoration:none}.kl-ment-ex p{margin:3px 0 0;font-size:12px;color:var(--kl-mut)}
+.kl-ment-a{display:flex;gap:10px;margin-top:8px;font-size:13px}.kl-ment-a button,.kl-ment-a a{background:none;border:0;padding:0;font:inherit;color:#0047AB;text-decoration:underline;cursor:pointer}
+.kl-side-t{display:flex;align-items:center;gap:.65rem;margin-bottom:10px}.kl-side-t h3{margin:0;font-size:1.05rem}.kl-ic{width:36px;height:36px;border-radius:9px;background:#dfedf7;display:grid;place-items:center;flex:none}
+.kl-mut{margin:0 0 12px;font-size:.92rem;color:var(--kl-mut)}
+.kl-foot{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--kl-line);font-size:12px;color:var(--kl-mut);text-align:right}
+@media(max-width:900px){.kl-layout{grid-template-columns:1fr;gap:17px}}
+@media(max-width:560px){.kl-row{grid-template-columns:43px minmax(0,1fr);gap:9px;padding:13px 10px}.kl-row h3{font-size:1rem}.kl-time{font-size:.81rem}.kl-fbar{grid-template-columns:minmax(0,1fr) minmax(110px,37%)}.kl-topics button{padding:.37rem .56rem}.kl-stats{gap:8px 12px;font-size:13px}.kl-upd{margin-left:0}.kl-bub{transform:scale(.85)}.kl-bubbles{gap:2px}}
+body.livemode .filters,body.livemode #chips{display:none!important}
+.kl-row p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -699,7 +751,7 @@ const MON={el:["Ιανουαρίου","Φεβρουαρίου","Μαρτίου",
 const WD={el:["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
 const days=DATA.days.slice().sort(function(a,b){return a.date<b.date?-1:1});
 const all=[];days.forEach(function(d){d.items.forEach(function(i){i._date=d.date;i._pdf=d.pdf;i._web=!d.pages;all.push(i)})});
-const S={lang:(window.LOGIN_LANG||"el"),tab:"front",viewMode:"feed",flipIdx:0,flipId:null,flipDir:0,flipScroll:false,bmOnly:false,showIrr:false,liveSrc:"all",liveTrend:false,liveQ:"",negScope:"day",negSort:"neg",negDir:-1,date:days[days.length-1].date,allDays:false,q:"",topic:"",outlet:"",target:"",tiers:[],sort:"tier",dir:1,openId:null,panel:""};
+const S={lang:(window.LOGIN_LANG||"el"),tab:"front",viewMode:"feed",flipIdx:0,flipId:null,flipDir:0,flipScroll:false,bmOnly:false,showIrr:false,liveSrc:"all",liveTrend:false,liveQ:"",liveOut:"",liveClu:"",liveLim:25,negScope:"day",negSort:"neg",negDir:-1,date:days[days.length-1].date,allDays:false,q:"",topic:"",outlet:"",target:"",tiers:[],sort:"tier",dir:1,openId:null,panel:""};
 const AUTH=window.__BRIEFING_AUTH__||{sb:null,email:"",ratings:[]};
 const MY_EMAIL=(AUTH.email||"").toLowerCase();
 const RSTORE={};
@@ -866,48 +918,78 @@ function refreshLiveFeed(){
   render();
  },function(){render()});
 }
+function liveHM(iso){try{return new Intl.DateTimeFormat("el-GR",{timeZone:"Asia/Nicosia",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))}catch(e){return ""}}
+function liveDayKey(iso){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Nicosia"}).format(new Date(iso))}catch(e){return ""}}
+function liveToks(t){return norm(t).replace(/[^a-z0-9\u03b1-\u03c9 ]/g," ").split(" ").filter(function(w){return w.length>3})}
+function liveClusters(rows){
+ const cl=[];
+ rows.forEach(function(r){const tk=liveToks(r.title||"");if(!tk.length)return;const set={};tk.forEach(function(w){set[w.slice(0,6)]=1});
+  let best=null,bs=0;cl.forEach(function(c){let n=0;Object.keys(set).forEach(function(w){if(c.set[w])n++});const s=n/Math.min(Object.keys(set).length,Object.keys(c.set).length);if(n>=2&&s>bs){bs=s;best=c}});
+  if(best&&bs>=0.34){best.rows.push(r);if(best.outlets.indexOf(r.outlet)<0)best.outlets.push(r.outlet)}else cl.push({set:set,rows:[r],outlets:[r.outlet],id:"c"+cl.length});
+ });
+ cl.forEach(function(c){c.lead=c.rows.slice().sort(function(a,b){return String(a.published_at||"").localeCompare(String(b.published_at||""))})[0]});
+ return cl.sort(function(a,b){return b.outlets.length-a.outlets.length||b.rows.length-a.rows.length}).slice(0,12);
+}
 function renderLive(u){
  const el=S.lang==="el";
- const safe=LIVE_ROWS.filter(isSafeLiveRow);
+ const safe=LIVE_ROWS.filter(isSafeLiveRow).slice().sort(function(a,b){return String(b.published_at||b.fetched_at||"").localeCompare(String(a.published_at||a.fetched_at||""))});
  const counts={all:safe.length,cyprus:0,facebook:0,international:0,trending:0};
- safe.forEach(function(r){counts[liveKind(r)]++;if(r.is_trending)counts.trending++});
+ const outs={};
+ safe.forEach(function(r){counts[liveKind(r)]++;if(r.is_trending)counts.trending++;if(r.outlet)outs[r.outlet]=(outs[r.outlet]||0)+1});
+ const clusters=liveClusters(safe);
+ const clu=S.liveClu?clusters.filter(function(c){return c.id===S.liveClu})[0]:null;
  const q=norm(S.liveQ||"");
  const shown=safe.filter(function(r){
+  if(clu&&clu.rows.indexOf(r)<0)return false;
   if(S.liveSrc!=="all"&&liveKind(r)!==S.liveSrc)return false;
   if(S.liveTrend&&!r.is_trending)return false;
+  if(S.liveOut&&r.outlet!==S.liveOut)return false;
   if(q&&norm((r.title||"")+" "+(r.summary||"")+" "+(r.outlet||"")+" "+(r.theme||"")).indexOf(q)<0)return false;
   return true;
  });
- const pills=[
-  ["all",el?"Όλα":"All",counts.all],
-  ["cyprus",el?"Κυπριακά ΜΜΕ":"Cyprus Press",counts.cyprus],
-  ["facebook",el?"ΜΚΔ (Facebook)":"Social (Facebook)",counts.facebook],
-  ["international",el?"Διεθνής Τύπος":"International Press",counts.international]
- ];
- const kindLbl={cyprus:el?"Κυπριακά ΜΜΕ":"Cyprus Press",facebook:el?"ΜΚΔ (Facebook)":"Facebook",international:el?"Διεθνής Τύπος":"International"};
- let h='<section class="live-wrap"><div class="live-bar"><div class="live-row"><div class="live-pills">'+
-  pills.map(function(p){return '<button type="button" class="lpill'+(S.liveSrc===p[0]?" on":"")+'" data-lsrc="'+p[0]+'">'+esc(p[1])+' · '+p[2]+'</button>'}).join("")+
-  '<button type="button" class="lpill tr'+(S.liveTrend?" on":"")+'" data-ltrend="1">'+esc(el?"Δημοφιλή":"Trending")+' · '+counts.trending+'</button>'+
-  '</div><div class="live-tools"><input id="liveQ" type="search" value="'+esc(S.liveQ||"")+'" placeholder="'+esc(el?"Αναζήτηση στη ζωντανή ροή":"Search live feed")+'"><button type="button" class="btn" id="liveRefBtn" data-lref="1">'+esc(el?"Ανανέωση":"Refresh")+'</button></div></div>'+
-  '<div class="live-meta"><span><i class="live-dot"></i>'+esc(el?"Τελευταία ανανέωση: ":"Last refresh: ")+(LIVE_FETCHED_AT?esc(fmtCyTime(LIVE_FETCHED_AT)):esc(el?"Σε συγχρονισμό":"Syncing"))+'</span><span>'+shown.length+' '+esc(el?"δημοσιεύσεις":"posts")+'</span></div></div>';
- if(!shown.length){
-  h+='<div class="live-empty"><b>'+esc(safe.length?(el?"Δεν βρέθηκαν δημοσιεύσεις με αυτά τα φίλτρα.":"No live items match these filters."):(el?"Η ζωντανή ροή συγχρονίζεται.":"Live feed is syncing."))+'</b><p style="margin:6px 0 0;font-size:13px">'+esc(el?"Νέα δημοσιεύματα από κυπριακά ΜΜΕ, Facebook και διεθνή μέσα ενημέρωσης εμφανίζονται εδώ αυτόματα.":"New posts from Cyprus press, Facebook, and international news outlets appear here automatically.")+'</p></div></section>';
-  return h;
+ const today=liveDayKey(new Date().toISOString());
+ const nOut=Object.keys(outs).length;
+ const pills=[["all",el?"Όλα":"All",counts.all],["cyprus",el?"Κυπριακά ΜΜΕ":"Cyprus Press",counts.cyprus],["facebook",el?"ΜΚΔ (Facebook)":"Social (Facebook)",counts.facebook],["international",el?"Διεθνής Τύπος":"International Press",counts.international]];
+ const kindLbl={cyprus:el?"Κυπριακά ΜΜΕ":"Cyprus Press",facebook:el?"ΜΚΔ":"Facebook",international:el?"Διεθνής Τύπος":"International"};
+ let h='<section class="live-wrap ke-live">';
+ h+='<div class="kl-stats"><span><b>'+counts.all+'</b> '+esc(el?"δημοσιεύματα":"posts")+'</span><i></i><span><b>'+nOut+'</b> '+esc(el?"μέσα":"outlets")+'</span><span class="kl-upd"><i class="live-dot"></i>'+esc(el?"Ενημέρωση ":"Updated ")+(LIVE_FETCHED_AT?esc(liveHM(LIVE_FETCHED_AT)):esc(el?"σε συγχρονισμό":"syncing"))+'</span></div>';
+ if(clusters.length){
+  const mx=clusters[0].outlets.length||1;
+  h+='<div class="kl-hot"><div class="kl-hot-h"><h3>'+esc(el?"Θέματα που επικρατούν":"Prevailing stories")+'</h3><p>'+esc(el?"Το μέγεθος του κύκλου δείχνει πόσα διαφορετικά μέσα καλύπτουν το θέμα.":"Circle size shows how many different outlets cover the story.")+'</p></div><div class="kl-bubbles">'+
+   clusters.map(function(c,ix){const n=c.outlets.length;const sz=Math.round(64+64*(n/mx));return '<button type="button" class="kl-bub'+(ix===0?" top":"")+(S.liveClu===c.id?" on":"")+'" data-lclu="'+c.id+'" style="width:'+sz+'px;height:'+sz+'px" title="'+esc(c.lead.title)+'"><span class="t">'+esc(c.lead.title)+'</span><span class="n">'+n+' '+esc(n===1?(el?"μέσο":"outlet"):(el?"μέσα":"outlets"))+'</span></button>'}).join("")+'</div>';
+  const sel=clu||clusters[0];
+  h+='<div class="kl-hot-f"><div class="kl-hot-m"><span>'+esc(sel.lead.theme||"")+'</span><b>'+sel.outlets.length+' '+esc(el?"μέσα":"outlets")+'</b></div><h4>'+(safeUrl(sel.lead.url)!=="#"?'<a href="'+esc(safeUrl(sel.lead.url))+'" target="_blank" rel="noopener noreferrer">'+esc(sel.lead.title)+'</a>':esc(sel.lead.title))+'</h4><div class="kl-hot-o">'+sel.outlets.map(function(o){return '<span>'+esc(o)+'</span>'}).join("")+(clu?'<button type="button" class="kl-x" data-lclu="">'+esc(el?"Εμφάνιση όλων":"Show all")+'</button>':"")+'</div></div></div>';
  }
- h+='<div class="live-list">'+shown.map(function(r){
-  const k=liveKind(r),url=safeUrl(r.url);
-  const e=r.engagement||{};
-  const chips=[];
-  if(e.reactions||e.likes)chips.push('<span class="fbchip">'+(e.reactions||e.likes)+' '+esc(el?"αντιδράσεις":"reactions")+'</span>');
-  if(e.comments)chips.push('<span class="fbchip">'+e.comments+' '+esc(el?"σχόλια":"comments")+'</span>');
-  if(e.shares)chips.push('<span class="fbchip">'+e.shares+' '+esc(el?"κοινοποιήσεις":"shares")+'</span>');
-  if(e.velocity)chips.push('<span class="soc-hot">'+esc(String(e.velocity))+'</span>');
-  if(r.is_trending)chips.push('<span class="soc-hot">'+esc(el?"Δημοφιλές στα ΜΚΔ":"Trending")+'</span>');
-  return '<article class="live-item"><div class="live-top"><span class="lsrc '+k+'">'+esc(kindLbl[k])+'</span><span class="ochip">'+esc(r.outlet)+'</span>'+(r.theme?'<span class="mtag">'+esc(r.theme)+'</span>':"")+'<span class="mut">'+esc(fmtCyTime(r.published_at||r.fetched_at))+'</span></div>'+
-   '<h4>'+(url&&url!=="#"?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+' ↗</a>':esc(r.title))+'</h4>'+
-   (r.summary?'<p>'+esc(r.summary)+'</p>':"")+
-   (chips.length?'<div class="live-eng">'+chips.join("")+'</div>':"")+'</article>';
- }).join("")+'</div></section>';
+ h+='<div class="kl-layout"><div class="kl-main"><div class="kl-title"><h2>'+esc(el?"Ροή ειδήσεων":"News feed")+'</h2><p>'+esc(el?"Τελευταίες δημοσιεύσεις από κυπριακά ΜΜΕ, ΜΚΔ και διεθνή μέσα.":"Latest posts from Cypriot media, social media and international outlets.")+'</p></div>'+
+  '<div class="kl-fbar"><label class="kl-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="liveQ" type="search" value="'+esc(S.liveQ||"")+'" placeholder="'+esc(el?"Αναζήτηση στη ροή":"Search the feed")+'"></label>'+
+  '<select id="liveOut" aria-label="'+esc(el?"Φίλτρο πηγής":"Source filter")+'"><option value="">'+esc(el?"Όλες οι πηγές":"All sources")+'</option>'+Object.keys(outs).sort(function(a,b){return a.localeCompare(b,"el")}).map(function(o){return '<option value="'+esc(o)+'"'+(S.liveOut===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select></div>'+
+  '<div class="kl-topics">'+pills.map(function(p){return '<button type="button" class="'+(S.liveSrc===p[0]?"on":"")+'" data-lsrc="'+p[0]+'">'+esc(p[1])+' <small>'+p[2]+'</small></button>'}).join("")+
+  '<button type="button" class="tr'+(S.liveTrend?" on":"")+'" data-ltrend="1">'+esc(el?"Δημοφιλές στα ΜΚΔ":"Trending")+' <small>'+counts.trending+'</small></button></div>';
+ if(!shown.length){
+  h+='<div class="kl-panel kl-empty"><b>'+esc(safe.length?(el?"Δεν βρέθηκαν δημοσιεύσεις με αυτά τα φίλτρα.":"No live items match these filters."):(el?"Η ζωντανή ροή συγχρονίζεται.":"Live feed is syncing."))+'</b></div>';
+ } else {
+  const lim=S.liveLim||25;
+  h+='<div class="kl-panel">'+shown.slice(0,lim).map(function(r){
+   const k=liveKind(r),url=safeUrl(r.url),iso=r.published_at||r.fetched_at;
+   const dk=liveDayKey(iso);
+   const e=r.engagement||{};const chips=[];
+   if(e.reactions||e.likes)chips.push('<span class="fbchip">'+(e.reactions||e.likes)+' '+esc(el?"αντιδράσεις":"reactions")+'</span>');
+   if(e.comments)chips.push('<span class="fbchip">'+e.comments+' '+esc(el?"σχόλια":"comments")+'</span>');
+   if(e.shares)chips.push('<span class="fbchip">'+e.shares+' '+esc(el?"κοινοποιήσεις":"shares")+'</span>');
+   if(r.is_trending)chips.push('<span class="soc-hot">'+esc(el?"Δημοφιλές στα ΜΚΔ":"Trending")+'</span>');
+   return '<article class="kl-row"><div class="kl-time"><time datetime="'+esc(iso||"")+'">'+esc(liveHM(iso))+'</time>'+(dk&&dk!==today?'<small>'+esc(dk.slice(8,10)+"."+dk.slice(5,7))+'</small>':"")+'</div><div class="kl-body"><div class="kl-meta"><span class="kl-pub">'+esc(r.outlet)+'</span>'+(r.theme?'<span aria-hidden="true">·</span><span>'+esc(r.theme)+'</span>':"")+(k!=="cyprus"?'<span class="lsrc '+k+'">'+esc(kindLbl[k])+'</span>':"")+'</div>'+
+    '<h3>'+(url!=="#"?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a>':esc(r.title))+'</h3>'+
+    (r.summary?'<p>'+esc(r.summary)+'</p>':"")+(chips.length?'<div class="live-eng">'+chips.join("")+'</div>':"")+'</div></article>';
+  }).join("")+(shown.length>lim?'<div class="kl-more"><button type="button" data-lmore="1">'+esc(el?"Περισσότερες ειδήσεις":"More news")+' ('+(shown.length-lim)+')</button></div>':"")+'</div>';
+ }
+ const ment=[["Κυβερνητικός Εκπρόσωπος","Κωνσταντίνος Λετυμπιώτης",["λετυμπιωτ"],"@letymbiotis OR \"Κωνσταντίνος Λετυμπιώτης\" OR \"Κυβερνητικός Εκπρόσωπος\""],["Πρόεδρος της Δημοκρατίας","Νίκος Χριστοδουλίδης",["χριστοδουλιδ"],"@Christodulides OR \"Νίκος Χριστοδουλίδης\""]];
+ h+='</div><aside class="kl-side"><div class="kl-card kl-ment"><div class="kl-ment-h"><h3>'+esc(el?"Αναφορές":"Mentions")+'</h3><p>'+esc(el?"Σε τίτλους και περιγραφές":"In titles and descriptions")+'</p></div>'+
+  ment.map(function(m){const hits=safe.filter(function(r){const t=norm((r.title||"")+" "+(r.summary||""));return m[2].some(function(k){return t.indexOf(k)>=0})});const ex=hits[0];
+   return '<article><div class="kl-ment-t"><div><p>'+esc(m[0])+'</p><h4>'+esc(m[1])+'</h4></div><span>'+hits.length+'</span></div>'+(ex?'<div class="kl-ment-ex">'+(safeUrl(ex.url)!=="#"?'<a href="'+esc(safeUrl(ex.url))+'" target="_blank" rel="noopener noreferrer">'+esc(ex.title)+'</a>':esc(ex.title))+'<p>'+esc(ex.outlet)+' · '+esc(liveHM(ex.published_at||ex.fetched_at))+'</p></div>':"")+
+    '<div class="kl-ment-a"><button type="button" data-lment="'+esc(m[2][0])+'">'+esc(el?"Δημοσιεύματα":"Posts")+'</button><a href="https://x.com/search?q='+encodeURIComponent("("+m[3]+")")+'&src=typed_query&f=live" target="_blank" rel="noopener noreferrer">'+esc(el?"Αναζήτηση στο X":"Search on X")+'</a></div></article>'}).join("")+'</div>'+
+  '<div class="kl-card"><div class="kl-side-t"><span class="kl-ic">🏛</span><h3>'+esc(el?"Επίσημες ανακοινώσεις":"Official announcements")+'</h3></div><p class="kl-mut">'+esc(el?"Οι τελευταίες ανακοινώσεις του Γραφείου Τύπου και Πληροφοριών.":"Latest releases from the Press and Information Office.")+'</p><a class="kl-btn" href="https://www.pio.gov.cy/" target="_blank" rel="noopener noreferrer">'+esc(el?"Ιστοσελίδα ΓΤΠ":"PIO website")+'</a></div>'+
+  '<div class="kl-card"><div class="kl-side-t"><span class="kl-ic">📡</span><h3>'+esc(el?"Ανανέωση ροής":"Refresh feed")+'</h3></div><p class="kl-mut">'+esc(el?"Η ροή ενημερώνεται αυτόματα. Πατήστε για άμεση ανανέωση.":"The feed updates automatically. Tap to refresh now.")+'</p><button type="button" class="kl-btn" id="liveRefBtn" data-lref="1">'+esc(el?"Ανανέωση":"Refresh")+'</button></div>'+
+  '</aside></div><p class="kl-foot">'+esc(el?"Οι ώρες δημοσίευσης εμφανίζονται σε ώρα Κύπρου.":"Publication times are shown in Cyprus time.")+'</p></section>';
  return h;
 }
 function outletBreakdown(scopeAll){
@@ -1273,7 +1355,7 @@ function fbPlayTurn(){
  FB_BUSY=true;
  setTimeout(function(){leaves.forEach(function(l){if(l.parentNode)l.parentNode.removeChild(l)});FB_BUSY=false},500);
 }
-function render(){const u=U[S.lang];document.documentElement.lang=S.lang;document.body.classList.toggle("flipmode",S.tab==="flip");
+function render(){const u=U[S.lang];document.documentElement.lang=S.lang;document.body.classList.toggle("flipmode",S.tab==="flip");document.body.classList.toggle("livemode",S.tab==="live");
  $("kicker").textContent=u.kicker;$("h1").textContent=u.h1;$("sub").textContent=u.sub;$("upd").textContent=u.upd+fmt(DATA.generated);
  $("calBtnT").textContent=S.lang==="el"?"Ημερολόγιο":"Calendar";$("balBtnT").textContent=S.lang==="el"?"Ισοζύγιο":"Balance";$("calBtnD").textContent=S.allDays?"":("· "+short(S.date));$("calBtn").className="toolbtn"+(S.panel==="cal"?" on":"");$("balBtn").className="toolbtn"+(S.panel==="bal"?" on":"");$("calBtn").setAttribute("aria-expanded",S.panel==="cal"?"true":"false");$("balBtn").setAttribute("aria-expanded",S.panel==="bal"?"true":"false");$("calPop").hidden=S.panel!=="cal";$("balPop").hidden=S.panel!=="bal";
  $("calT").textContent=u.cal;$("allBtn").textContent=u.all;$("allBtn").className="btn full"+(S.allDays?" on":"");$("balT").textContent=u.bal;
@@ -1444,11 +1526,14 @@ document.addEventListener("click",function(e){
  const rb=e.target.closest("[data-rate-val]");
  if(rb){e.stopPropagation();saveRating(rb.dataset.rateDay,rb.dataset.rateType,rb.dataset.rateKey,Number(rb.dataset.rateVal));return}
  if(e.target.closest("a.more"))return;
- const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump],[data-fb],[data-fb-to],[data-bmonly],[data-showirr],[data-lsrc],[data-ltrend],[data-lref],[data-nscope],[data-nsort],[data-star]");
+ const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump],[data-fb],[data-fb-to],[data-bmonly],[data-showirr],[data-lsrc],[data-ltrend],[data-lref],[data-lclu],[data-lmore],[data-lment],[data-nscope],[data-nsort],[data-star]");
  if(!t||t.closest("#drawer"))return;
  if(t.dataset.bmonly){S.bmOnly=!S.bmOnly;if(S.tab==="trends"||S.tab==="live")S.tab="front";render();return}
  if(t.dataset.showirr){S.showIrr=!S.showIrr;if(S.tab==="trends"||S.tab==="live")S.tab="front";render();return}
- if(t.dataset.lsrc){S.liveSrc=t.dataset.lsrc;render();return}
+ if(t.dataset.lclu!==undefined){S.liveClu=(S.liveClu===t.dataset.lclu?"":t.dataset.lclu);S.liveLim=25;render();return}
+ if(t.dataset.lmore){S.liveLim=(S.liveLim||25)+25;render();return}
+ if(t.dataset.lment){S.liveQ=t.dataset.lment;S.liveClu="";render();return}
+ if(t.dataset.lsrc){S.liveSrc=t.dataset.lsrc;S.liveLim=25;render();return}
  if(t.dataset.ltrend){S.liveTrend=!S.liveTrend;render();return}
  if(t.dataset.lref){refreshLiveFeed();return}
  if(t.dataset.nscope){S.negScope=t.dataset.nscope;render();return}
@@ -1469,6 +1554,7 @@ document.addEventListener("click",function(e){
 $("homeBtn").onclick=function(){closeItem();S.q="";S.topic="";S.outlet="";S.target="";S.tiers=[];S.tab="front";S.viewMode="feed";S.allDays=false;S.date=days[days.length-1].date;S.sort="tier";S.dir=1;$("q").value="";render();try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}};
 $("allBtn").onclick=function(){S.allDays=!S.allDays;S.flipIdx=0;S.flipId=null;render()};
 document.addEventListener("change",function(e){if(!e.target)return;if(e.target.id==="fbJump"){const k=Number(e.target.value);fbGo(k,k>=(S.flipIdx||0)?1:-1);return}if(e.target.dataset&&e.target.dataset.ovId){e.stopPropagation();saveOverride(e.target.dataset.ovDay,e.target.dataset.ovId,e.target.value)}});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="liveOut"){S.liveOut=e.target.value;S.liveLim=25;render()}});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="liveQ"){S.liveQ=e.target.value;render();const el=$("liveQ");if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}});
 document.addEventListener("keydown",function(e){
  if(S.tab!=="flip"||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;
