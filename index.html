@@ -949,6 +949,7 @@ function itemFbHtml(i){
  if(vel)parts.push(String(vel));
  return parts.length?'<span class="fbchip">ΜΚΔ · '+esc(parts.join(" · "))+'</span>':"";
 }
+function cleanLead(t){return String(t==null?"":t).replace(/^[\s\u200d\ufe0f\p{Extended_Pictographic}\p{Emoji_Presentation}]+/u,"")}
 function isHotSocial(i){
  const e=i.engagement||{};
  return !!(i.is_trending||itemSocial(i)>=10||(i.fb_reactions||e.reactions||0)>=50);
@@ -1425,7 +1426,7 @@ function renderBriefAnalysis(row,group,lang){
  const b=$("brief");
  const url=safeUrl(row.url);
  const backLbl=el?"← Επιστροφή στη Ζωντανή Ροή":"← Back to Live Feed";
- const kindMap={cyprus:el?"Κυπριακά ΜΜΕ":"Cyprus Press",facebook:el?"ΜΚΔ (Facebook)":"Social (Facebook)",international:el?"Διεθνής Τύπος":"International Press"};
+ const kindMap={cyprus:el?"Κυπριακά ΜΜΕ":"Cyprus Press",facebook:"Facebook",international:el?"Διεθνής Τύπος":"International Press"};
  const srcLbl=kindMap[liveKind(row)]||"";
  const dtTxt=fmtCyTime(row.published_at||row.fetched_at)||"";
  const txt=norm((row.title||"")+" "+(row.summary||""));
@@ -1503,8 +1504,9 @@ function renderLive(u){
  });
  const today=liveDayKey(new Date().toISOString());
  const nOut=Object.keys(outs).length;
- const pills=[["all",el?"Όλα":"All",counts.all],["cyprus",el?"Κυπριακά ΜΜΕ":"Cyprus Press",counts.cyprus],["facebook",el?"ΜΚΔ (Facebook)":"Social (Facebook)",counts.facebook],["international",el?"Διεθνής Τύπος":"International Press",counts.international]];
- const kindLbl={cyprus:el?"Κυπριακά ΜΜΕ":"Cyprus Press",facebook:el?"ΜΚΔ":"Facebook",international:el?"Διεθνής Τύπος":"International"};
+ const pills=[["all",el?"Όλα":"All",counts.all],["cyprus",el?"Κυπριακά ΜΜΕ":"Cyprus Press",counts.cyprus],["facebook","Facebook",counts.facebook],["international",el?"Διεθνής Τύπος":"International Press",counts.international]];
+ const kindLbl={cyprus:el?"Κυπριακά ΜΜΕ":"Cyprus Press",facebook:"Facebook",international:el?"Διεθνής Τύπος":"International"};
+ function fbLbl(rows){let re=0,co=0,sh=0;(rows||[]).forEach(function(x){re+=Number(x.reactions||x.likes||0)||0;co+=Number(x.comments||0)||0;sh+=Number(x.shares||0)||0});const a=[];if(re)a.push(re+" "+(el?"αντιδράσεις":"reactions"));if(co)a.push(co+" "+(el?"σχόλια":"comments"));if(sh)a.push(sh+" "+(el?"κοινοποιήσεις":"shares"));return a.length?("Facebook · "+a.join(", ")).split(/\s+/).slice(0,10).join(" "):"Facebook"}
  let h='<section class="live-wrap ke-live">';
  h+='<div class="kl-stats"><span><b>'+allGroups.length+'</b> '+esc(el?"ομαδοποιημένα θέματα":"grouped stories")+' ('+safe.length+' '+esc(el?"δημοσιεύματα":"posts")+')</span><i></i><span><b>'+nOut+'</b> '+esc(el?"μέσα":"outlets")+'</span><span class="kl-upd"><i class="live-dot"></i>'+esc(el?"Ενημέρωση ":"Updated ")+(LIVE_FETCHED_AT?esc(liveHM(LIVE_FETCHED_AT)):esc(el?"σε συγχρονισμό":"syncing"))+'</span></div>';
  if(clusters.length){
@@ -1544,9 +1546,9 @@ function renderLive(u){
    const cntHtml=g.count>1?'<span class="kl-gcnt">'+g.count+' '+esc(el?"μέσα":"outlets")+'</span>':"";
    const covHtml=g.coverage.length?('<div class="kl-gsources" aria-label="'+esc(el?"Άλλα ΜΜΕ που καλύπτουν το θέμα":"Other outlets covering this story")+'"><span class="kl-gsources-lbl">'+esc(el?"Επίσης:":"Also:")+'</span>'+g.coverage.map(function(c){return '<a href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener noreferrer" title="'+esc(c.outlet+": "+c.title)+'">'+esc(c.outlet)+'</a>'}).join("")+'</div>'):"";
    const trendHtml=sp.isTrending?('<div class="live-eng"><span class="soc-hot">'+esc(el?"Δημοφιλές στα ΜΚΔ":"Trending")+'</span><span class="kl-sproof">'+esc(sp.proof)+'</span></div>'):"";
-   return '<article class="kl-row"><div class="kl-time"><time datetime="'+esc(iso||"")+'">'+esc(liveHM(iso))+'</time>'+(dk&&dk!==today?'<small>'+esc(dk.slice(8,10)+"."+dk.slice(5,7))+'</small>':"")+'</div><div class="kl-body"><div class="kl-meta"><span class="kl-pub">'+esc(r.outlet)+'</span>'+(g.topic?'<span aria-hidden="true">·</span><span>'+esc(g.topic)+'</span>':"")+(k!=="cyprus"?'<span class="lsrc '+k+'">'+esc(kindLbl[k])+'</span>':"")+starHtml+cntHtml+'</div>'+
-    '<h3><button type="button" class="kl-tbtn" data-lopen="'+esc(r.id)+'">'+esc(r.title)+'</button></h3>'+
-    (r.summary?(url!=="#"?'<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(cleanSnippet(r.summary))+'</a>':'<p>'+esc(cleanSnippet(r.summary))+'</p>'):(url!=="#"?'<a class="kl-snip kl-snip-fb" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Άνοιγμα αρχικού δημοσιεύματος ↗":"Open original article ↗")+'</a>':""))+covHtml+trendHtml+'</div></article>';
+   return '<article class="kl-row"><div class="kl-time"><time datetime="'+esc(iso||"")+'">'+esc(liveHM(iso))+'</time>'+(dk&&dk!==today?'<small>'+esc(dk.slice(8,10)+"."+dk.slice(5,7))+'</small>':"")+'</div><div class="kl-body"><div class="kl-meta"><span class="kl-pub">'+esc(r.outlet)+'</span>'+(g.topic?'<span aria-hidden="true">·</span><span>'+esc(g.topic)+'</span>':"")+(k!=="cyprus"?'<span class="lsrc '+k+'">'+esc(k==="facebook"?fbLbl(g.allRows):kindLbl[k])+'</span>':"")+starHtml+cntHtml+'</div>'+
+    '<h3><button type="button" class="kl-tbtn" data-lopen="'+esc(r.id)+'">'+esc(cleanLead(r.title))+'</button></h3>'+
+    (r.summary?(url!=="#"?'<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(cleanLead(cleanSnippet(r.summary)))+'</a>':'<p>'+esc(cleanLead(cleanSnippet(r.summary)))+'</p>'):(url!=="#"?'<a class="kl-snip kl-snip-fb" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Άνοιγμα αρχικού δημοσιεύματος ↗":"Open original article ↗")+'</a>':""))+covHtml+trendHtml+'</div></article>';
   }).join("")+(shown.length>lim?'<div class="kl-more"><button type="button" data-lmore="1">'+esc(el?"Περισσότερες ειδήσεις":"More news")+' ('+(shown.length-lim)+')</button></div>':"")+'</div>';
  }
  const ment=[["Κυβερνητικός Εκπρόσωπος","Κωνσταντίνος Λετυμπιώτης","@letymbiotis","@letymbiotis OR \"Κωνσταντίνος Λετυμπιώτης\" OR \"Κυβερνητικός Εκπρόσωπος\""],["Πρόεδρος της Δημοκρατίας","Νίκος Χριστοδουλίδης","@christodoulides","@Christodulides OR \"Νίκος Χριστοδουλίδης\" OR \"Πρόεδρος της Δημοκρατίας\""]];
@@ -1799,8 +1801,9 @@ function renderFeed(list,u){
   const medTxt=g.outletMentions+' '+(g.outletMentions===1?u.med1:u.medN);
   const socBadge=(g.hasSocial&&g.socialMentions>0)?'<span class="stat-b soc">'+g.socialMentions+' '+(g.socialMentions===1?u.soc1:u.socN)+'</span>':"";
   const uOuts=[];g.items.forEach(function(it){itemOutlets(it).forEach(function(o){if(o&&uOuts.indexOf(o)<0)uOuts.push(o)})});
-  const thHot=g.socialMentions>=10||g.items.some(isHotSocial);
-  const thCov='<div class="thead-cov">'+uOuts.map(function(o){return '<span class="ochip">'+esc(o)+'</span>'}).join("")+(g.hasSocial&&g.socialMentions>0?'<span class="xchip">X · '+g.socialMentions+'</span>':"")+(thHot?'<span class="soc-hot">'+esc(S.lang==="el"?"Δημοφιλές στα ΜΚΔ":"Trending on social")+'</span>':"")+'</div>';
+  const thProof=(function(){if(!(g.socialMentions>=10||g.items.some(isHotSocial)))return "";const el=S.lang==="el";let fr=0,fc=0,xn=0;g.items.forEach(function(i){fr+=Number(i.fb_reactions||0)||0;fc+=Number(i.fb_comments||0)||0;xn+=itemSocial(i)||0});const p=[];if(fr||fc){const a=[];if(fr)a.push(fr+" "+(el?"αντιδράσεις":"reactions"));if(fc)a.push(fc+" "+(el?"σχόλια":"comments"));p.push("FB: "+a.join(", "))}if(xn>0)p.push("X: "+xn+" "+(el?"αναρτήσεις":"posts"));return p.length?p.join(", ").split(/\s+/).slice(0,10).join(" "):""})();
+  const thHot=!!thProof;
+  const thCov='<div class="thead-cov">'+uOuts.map(function(o){return '<span class="ochip">'+esc(o)+'</span>'}).join("")+(g.hasSocial&&g.socialMentions>0?'<span class="xchip">X · '+g.socialMentions+'</span>':"")+(thHot?'<span class="soc-hot">'+esc(S.lang==="el"?"Δημοφιλές στα ΜΚΔ":"Trending on social")+'</span><span class="kl-sproof">'+esc(thProof)+'</span>':"")+'</div>';
   const cards=g.items.map(function(i){
    const neg=isNeg(i),c=effTier(i);
    const dos=hasDossier(i)?'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>':"";
