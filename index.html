@@ -570,8 +570,8 @@ body.flipmode .dayhead.ke,body.flipmode .filters{display:none!important}
 .kl-upd{margin-left:auto;display:flex;align-items:center;gap:6px}.kl-upd .live-dot{background:#287561}
 .kl-hot{background:#061b3a;color:#fff;border-radius:8px;overflow:hidden;margin-bottom:20px}
 .kl-hot-h{padding:12px 16px 2px}.kl-hot-h h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em}.kl-hot-h p{margin:3px 0 0;font-size:12.5px;color:#c5d3e2}
-.kl-bubbles-wrap{padding:6px 10px 10px;display:flex;justify-content:center}
-.kl-bubbles{position:relative;width:100%;max-width:440px;margin:0 auto}
+.kl-bubbles-wrap{padding:8px 12px 10px;display:flex;justify-content:center;overflow:hidden}
+.kl-bubbles{position:relative;margin:0 auto;flex:none}
 .kl-bub{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,255,255,.26);background:#b7cce4;color:#0b1f3a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;font:inherit;overflow:hidden;transition:transform .15s,background .15s,box-shadow .15s;box-sizing:border-box}
 .kl-bub:hover{transform:translate(-50%,-50%) scale(1.045);background:#c9dbf0;z-index:3}
 .kl-bub.on{background:#f59b78;color:#0b1f3a;border:2.5px solid #061b3a;box-shadow:0 0 0 2.5px #f59b78;z-index:4}
@@ -977,34 +977,43 @@ function refreshLiveFeed(){
 function liveHM(iso){try{return new Intl.DateTimeFormat("el-GR",{timeZone:"Asia/Nicosia",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))}catch(e){return ""}}
 function liveDayKey(iso){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Nicosia"}).format(new Date(iso))}catch(e){return ""}}
 function liveToks(t){return norm(t).replace(/[^a-z0-9\u03b1-\u03c9 ]/g," ").split(" ").filter(function(w){return w.length>3})}
-function packBubbles(clusters){
+function packBubbles(clusters,availW){
+ const W=Math.max(300,Math.min(1160,Math.floor(availW||((typeof window!=="undefined"&&window.innerWidth)?(window.innerWidth-(window.innerWidth>=900?84:44)):960))));
+ const isDesk=W>=700;
  const mx=(clusters[0]&&clusters[0].outlets.length)||1;
- const gap=6;
- // Radii scaled tightly so 10-12 circles pack into ~330-355px tall on mobile
+ const gap=isDesk?6:5;
+ const pad=6;
+ const halfMax=(W/2)-pad;
  const items=clusters.map(function(c,ix){
   const ratio=c.outlets.length/mx;
-  const r=ix===0?56:Math.round(33+18*ratio);
+  const r=isDesk?(ix===0?50:Math.round(32+15*ratio)):(ix===0?46:Math.round(28+14*ratio));
   return{c:c,ix:ix,r:r,x:0,y:0};
  });
  const placed=[];
  items.forEach(function(it,idx){
   if(idx===0){it.x=0;it.y=0;placed.push(it);return}
-  let bestX=0,bestY=0,bestD=1e9;
-  // Spiral search around center for tightest non-overlapping spot
-  for(let step=0;step<260;step++){
-   const ang=step*0.42+(idx*1.3);
-   const rad=34+step*0.92;
-   const cx=Math.cos(ang)*rad;
-   const cy=Math.sin(ang)*rad*0.86; // slightly wider than tall for compact mobile height
+  let bestX=0,bestY=0,bestScore=1e12,found=false;
+  const maxStep=isDesk?420:360;
+  for(let step=0;step<maxStep;step++){
+   const ang=step*0.37+(idx*1.17);
+   const rad=28+step*(isDesk?1.35:0.88);
+   const cx=Math.cos(ang)*rad*(isDesk?1.55:1.0);
+   const cy=Math.sin(ang)*rad*(isDesk?0.48:0.88);
+   if(Math.abs(cx)+it.r>halfMax)continue;
    let ok=true;
    for(let j=0;j<placed.length;j++){
     const o=placed[j],dx=cx-o.x,dy=cy-o.y,minD=it.r+o.r+gap;
     if(dx*dx+dy*dy<minD*minD){ok=false;break}
    }
    if(ok){
-    const d=cx*cx*0.82+cy*cy*1.18;
-    if(d<bestD){bestD=d;bestX=cx;bestY=cy}
+    const sc=isDesk?(cx*cx*0.10+cy*cy*1.45):(cx*cx*0.85+cy*cy*1.15);
+    if(sc<bestScore){bestScore=sc;bestX=cx;bestY=cy;found=true}
    }
+  }
+  if(!found){
+   // Fallback below existing cluster if very narrow
+   let maxB=0;placed.forEach(function(o){if(o.y+o.r>maxB)maxB=o.y+o.r});
+   bestX=0;bestY=maxB+it.r+gap;
   }
   it.x=bestX;it.y=bestY;placed.push(it);
  });
@@ -1015,20 +1024,18 @@ function packBubbles(clusters){
   if(p.y-p.r<minY)minY=p.y-p.r;
   if(p.y+p.r>maxY)maxY=p.y+p.r;
  });
- const pad=6;
- const w=Math.max(1,(maxX-minX)+pad*2);
- const h=Math.max(1,(maxY-minY)+pad*2);
+ const boxW=Math.ceil((maxX-minX)+pad*2);
+ const boxH=Math.ceil((maxY-minY)+pad*2);
  const nodes=placed.map(function(p){
+  const d=p.r*2;
   return{
-   c:p.c,ix:p.ix,r:p.r,
-   lx:((p.x-minX+pad)/w*100).toFixed(2),
-   ty:((p.y-minY+pad)/h*100).toFixed(2),
-   wp:((p.r*2)/w*100).toFixed(2),
-   hp:((p.r*2)/h*100).toFixed(2),
-   fs:p.r>=52?11:(p.r>=43?10:9.2)
+   c:p.c,ix:p.ix,r:p.r,d:d,
+   x:Math.round(p.x-minX+pad),
+   y:Math.round(p.y-minY+pad),
+   fs:d>=94?11:(d>=76?9.8:8.8)
   };
  });
- return{w:w,h:h,ratio:(h/w*100).toFixed(2),nodes:nodes};
+ return{w:boxW,h:boxH,nodes:nodes};
 }
 function liveClusters(rows){
  const cl=[];
@@ -1294,9 +1301,11 @@ function renderLive(u){
  h+='<div class="kl-stats"><span><b>'+counts.all+'</b> '+esc(el?"δημοσιεύματα":"posts")+'</span><i></i><span><b>'+nOut+'</b> '+esc(el?"μέσα":"outlets")+'</span><span class="kl-upd"><i class="live-dot"></i>'+esc(el?"Ενημέρωση ":"Updated ")+(LIVE_FETCHED_AT?esc(liveHM(LIVE_FETCHED_AT)):esc(el?"σε συγχρονισμό":"syncing"))+'</span></div>';
  if(clusters.length){
   const sel=clu||clusters[0];
-  const pk=packBubbles(clusters);
-  h+='<div class="kl-hot"><div class="kl-hot-h"><h3>'+esc(el?"Θέματα που επικρατούν":"Prevailing stories")+'</h3><p>'+esc(el?"Το μέγεθος του κύκλου δείχνει πόσα διαφορετικά μέσα καλύπτουν το θέμα.":"Circle size shows how many different outlets cover the story.")+'</p></div><div class="kl-bubbles-wrap"><div class="kl-bubbles" style="padding-bottom:'+pk.ratio+'%">'+
-   pk.nodes.map(function(nd){const c=nd.c,n=c.outlets.length,isOn=(sel&&sel.id===c.id);return '<button type="button" class="kl-bub'+(isOn?" on":"")+'" data-lclu="'+c.id+'" style="left:'+nd.lx+'%;top:'+nd.ty+'%;width:'+nd.wp+'%;height:'+nd.hp+'%" title="'+esc(c.lead.title)+'"><span class="kl-bub-in"><span class="t" style="font-size:'+nd.fs+'px">'+esc(c.lead.title)+'</span><span class="n">'+n+' '+esc(n===1?(el?"μέσο":"outlet"):(el?"μέσα":"outlets"))+'</span></span></button>'}).join("")+'</div></div>';
+  const vw=(typeof window!=="undefined"&&window.innerWidth)?window.innerWidth:1000;
+  const availW=Math.max(300,Math.min(1160,vw-(vw>=900?84:44)));
+  const pk=packBubbles(clusters,availW);
+  h+='<div class="kl-hot"><div class="kl-hot-h"><h3>'+esc(el?"Θέματα που επικρατούν":"Prevailing stories")+'</h3><p>'+esc(el?"Το μέγεθος του κύκλου δείχνει πόσα διαφορετικά μέσα καλύπτουν το θέμα.":"Circle size shows how many different outlets cover the story.")+'</p></div><div class="kl-bubbles-wrap"><div class="kl-bubbles" style="width:'+pk.w+'px;height:'+pk.h+'px">'+
+   pk.nodes.map(function(nd){const c=nd.c,n=c.outlets.length,isOn=(sel&&sel.id===c.id);return '<button type="button" class="kl-bub'+(isOn?" on":"")+'" data-lclu="'+c.id+'" style="left:'+nd.x+'px;top:'+nd.y+'px;width:'+nd.d+'px;height:'+nd.d+'px" title="'+esc(c.lead.title)+'"><span class="kl-bub-in"><span class="t" style="font-size:'+nd.fs+'px">'+esc(c.lead.title)+'</span><span class="n">'+n+' '+esc(n===1?(el?"μέσο":"outlet"):(el?"μέσα":"outlets"))+'</span></span></button>'}).join("")+'</div></div>';
   h+='<div class="kl-hot-f"><div class="kl-hot-m"><span>'+esc(sel.lead.theme||"")+'</span><b>'+sel.outlets.length+' '+esc(el?"μέσα":"outlets")+'</b></div><h4><button type="button" class="kl-tbtn" data-lopen="'+esc(sel.lead.id)+'">'+esc(sel.lead.title)+'</button></h4><div class="kl-hot-o">'+sel.outlets.map(function(o){return '<span>'+esc(o)+'</span>'}).join("")+(clu?'<button type="button" class="kl-x" data-lclu="">'+esc(el?"Εμφάνιση όλων":"Show all")+'</button>':"")+'</div></div></div>';
  }
  h+='<div class="kl-layout"><div class="kl-main"><div class="kl-title"><h2>'+esc(el?"Ροή ειδήσεων":"News feed")+'</h2><p>'+esc(el?"Τελευταίες δημοσιεύσεις από κυπριακά ΜΜΕ, ΜΚΔ και διεθνή μέσα.":"Latest posts from Cypriot media, social media and international outlets.")+'</p></div>'+
@@ -1932,7 +1941,7 @@ $("next").onclick=function(){const i=days.findIndex(function(x){return x.date===
 function onQ(e){S.q=e.target.value;if(S.tab==="trends")S.tab="front";render();$("q").focus()}$("q").oninput=onQ;$("q").addEventListener("search",onQ);
 ["fTopic","fOutlet","fTarget"].forEach(function(id){$(id).onchange=function(e){S[{fTopic:"topic",fOutlet:"outlet",fTarget:"target"}[id]]=e.target.value;if(S.tab==="trends")S.tab="front";render()}});
 $("ov").onclick=closeItem;document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document.body.classList.contains("briefmode")){closeLiveAnalysis();return}const p=$("sharePop");if(p&&!p.hidden){closeShare();return}if(S.panel){S.panel="";$("calPop").hidden=true;$("balPop").hidden=true;$("calBtn").className="toolbtn";$("balBtn").className="toolbtn";return}closeItem()}});
-window.addEventListener("scroll",function(){closeShare()},{passive:true});window.addEventListener("resize",function(){closeShare()});
+window.addEventListener("scroll",function(){closeShare()},{passive:true});let LIVE_RSZ_T=null,LIVE_RSZ_W=window.innerWidth;window.addEventListener("resize",function(){closeShare();if(S.tab==="live"&&Math.abs(window.innerWidth-LIVE_RSZ_W)>24){clearTimeout(LIVE_RSZ_T);LIVE_RSZ_T=setTimeout(function(){LIVE_RSZ_W=window.innerWidth;if(S.tab==="live")render()},160)}});
 render();
 };
 </script>
