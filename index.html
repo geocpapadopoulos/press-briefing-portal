@@ -1442,6 +1442,7 @@ function renderBriefAnalysis(row,group,lang){
   '<div class="br-note"><h4>'+esc(el?"Σύντομη Εκτίμηση για την Κύπρο":"Brief Cyprus Impact Note")+'</h4><p>'+esc(el?noteEl:noteEn)+'</p></div>'+
   covHtml+
   '</div></div>';
+ const cb=b.querySelector("[data-brclose]");if(cb)cb.onclick=closeLiveAnalysis;
 }
 function openLiveAnalysis(rowId){
  const group=LAST_LIVE_GROUPS.find(function(g){return String(g.lead.id)===String(rowId)||g.allRows.some(function(x){return String(x.id)===String(rowId)})});
@@ -2097,8 +2098,9 @@ document.addEventListener("click",function(e){
  const rb=e.target.closest("[data-rate-val]");
  if(rb){e.stopPropagation();saveRating(rb.dataset.rateDay,rb.dataset.rateType,rb.dataset.rateKey,Number(rb.dataset.rateVal));return}
  if(e.target.closest("a.more"))return;
- const t=e.target.closest("[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump],[data-fb],[data-fb-to],[data-bmonly],[data-showirr],[data-lsrc],[data-ltrend],[data-lstar],[data-lref],[data-lclu],[data-lmore],[data-lment],[data-lopen],[data-fbdos],[data-nscope],[data-nsort],[data-star]");
+ const t=e.target.closest("[data-brclose],[data-l],[data-t],[data-d],[data-chip],[data-sort],[data-id],[data-tier],[data-f],[data-allmatch],[data-vmode],[data-jump],[data-fb],[data-fb-to],[data-bmonly],[data-showirr],[data-lsrc],[data-ltrend],[data-lstar],[data-lref],[data-lclu],[data-lmore],[data-lment],[data-lopen],[data-fbdos],[data-nscope],[data-nsort],[data-star]");
  if(!t||t.closest("#drawer"))return;
+ if(t.dataset.brclose){closeLiveAnalysis();return}
  if(t.dataset.bmonly){S.bmOnly=!S.bmOnly;if(S.tab==="trends"||S.tab==="live")S.tab="front";render();return}
  if(t.dataset.showirr){S.showIrr=!S.showIrr;if(S.tab==="trends"||S.tab==="live")S.tab="front";render();return}
  if(t.dataset.lclu!==undefined){S.liveClu=(S.liveClu===t.dataset.lclu?"":t.dataset.lclu);S.liveLim=25;render();return}
