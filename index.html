@@ -981,21 +981,22 @@ function liveKind(r){
  if(/intl|inter|foreign|world|global/.test(st))return "international";
  return "cyprus";
 }
-const LIVE_AD_URL_RE=/\/(sponsored|advertorial|brand|partner|promo|commercial|how-to|lifestyle|tech-tips|zoi|prosopa|athlitika|sports|showbiz|celebrities|recipes|horoscope|zodia|casino|betting|shopping|deals|offers)(\/|$|\?)/i;
-const LIVE_AD_TXT_RE=/(how to convert|the easiest methods|best apps|sponsored|advertorial|native ad|partner content|brand touchpoints|tarfion limited|redwolf ogilvy|metlife κυπρου|διαφημιστικ|προωθητικ|εμπορικο περιεχομενο|χορηγουμεν|link στο πρωτο σχολιο|^🔗?https?:\/\/)/i;
-const LIVE_NOISE_RE=/(μανικιουρ|πετσακια|τηγανισατε|χρησιμοποιημενο λαδι|γατα καταπιε|διατασεισ του πανω σωματοσ|βουλωνουν τα αυτια|τροφικη αλλεργια|εφαγεσ τοσο πολυ|κουκουβαγια τησ κυπρου|βολτα στην αθαλασσα|αυχενικη μυελοπαθεια|καρντασιαν|αννα βισση|εφη παπαιωαννου|τεο νιαρχοσ|σοφοκλεουσ.*ιακωβου|αμαλια κωστοπουλου|φρανκι βαλι|τεμπελησ δρακοσ|lazy dragon|shortest day with short films|peta.*ρουντολφ|εικονικο γαμο|ομονοια:|ομονοια.*αρη|αεκ: κορυφη|αελ.?αποελ|αγωνιστικησ|ντε λαουρεντισ|αλεγκρι|ελληνικο μπασκετ|ποδοσφαιρ|ντερμπι|στουτγκαρδ|σκανδαλο στην κινα|μυστηριο στισ ηπα|επεμβασησ στην κουβα|intervention in cuba|μετονομασια τησ λιμνησ|βρετανικου κοινοβουλιου|ελληνικη αγορα τροφιμων|greek food market|γυναικεια επιχειρηματικοτητα στην ελλαδα|wall street|σπανια χρονια παθηση|για τον πρινο|5 καλυτερεσ οικονομιεσ|αλλαγη εκλογικου νομου|μαξιμου|maximos mansion|δικη υποκλοπων|δικη για τισ υποκλοπεσ|ντιλιαν|intellexa|βρεφοσ στη γαζα|διαδοχη γκουτερεσ|τεσσερισ κεντρικεσ τραπεζεσ|openai|skydive.*κυβερνοασφαλειασ|σιν μπετ|eurobank: απεκτησε.*ιδιεσ μετοχεσ|μοτοσικλετιστ|motorcyclist|arson attack on limassol|πλενεισ τισ βεραντεσ|ρεματα υπερχε|ξεκινησαν να παιζουν|ενοψει των προεδρικων εκλογων του 2028$|τζοκερ|επαναγορασ ιδιων μετοχων|δικη για το predator)/i;
+const LIVE_AD_URL_RE=/\/(sponsored|advertorial|agora|brand|partner|promo|commercial|market-news|business-stories|life|health-beauty|beauty|how-to|lifestyle|tech-tips|zoi|prosopa|athlitika|sports|podosfairo|auto|gadgets|showbiz|celebrities|gossip|tv|recipes|horoscope|astrology|zodia|casino|betting|shopping|deals|offers|whats-on|palaiologhio|politismos\/biblio)(\/|$|\?)/i;
+const LIVE_AD_TXT_RE=/(how to convert|the easiest methods|best apps|sponsored|advertorial|native ad|partner content|brand touchpoints|tarfion limited|redwolf ogilvy|metlife κυπρου|διαφημιστικ|προωθητικ|εμπορικο|χορηγουμεν|premium επιλογη|ανοσοποιητικο σου|επιδερμιδα σου|ιδανικη επιλογη|ιδανικη λυση|ανακαλυψτε|νεα σειρα|black range|pharmalead|συμπληρωματα διατροφησ|προσφορα|εκπτωσεισ|διαγωνισμοσ|awarded|lidl cyprus|ecommbx|smile & win|mercedes-benz glc|coca-cola hbc|charity christmas catwalk|happiness festival|antonis remos|swami jyothirmayah|must-have για καθε νεσεσερ|εργαλεια μακιγιαζ|business talk greece|a fresh perspective on corporate banking|no one should feel alone|κανεισ δεν πρεπει να αισθανεται μονοσ|link στο πρωτο σχολιο|^🔗?https?:\/\/)/i;
+const LIVE_NOISE_RE=/(pdc|darts|world champs|premier league|champions league|nba|euroleague|formula 1|\bf1\b|tennis|boxing|ufc|snooker|golf|cricket|rugby|τζοκερ|λαχειο|γιουναιτεντ|napoli owner|allegri|giannis helps heat|cruise past kings|football match|αελ και αποελ|σταδιο αλφαμεγα|ιωαννα τουνη|χιονισμενη φλωρινα|things to do on|christmas train|χριστουγεννιατικα χωρια|χριστουγεννιατικα δεντρα|χριστουγεννα χωρισ λαμπιονια|υπερπανσεληνο|σε ρυθμουσ χριστουγεννων|καιροσ:.*θερμοκρασι|dune 3|on this day:|δανειστικη βιβλιοθηκη|σε τροχια ζυγου|εκθεση στο γκαραζ|οχημα αναποδογυριστηκε|νεκρο νεογεννητο βρεφοσ|λαθροθηριασ στο δασοσ παφου|φορετων συσκευων|bus ride|εορταστικεσ αποδρασεισ.*ξενοδοχεια|χαιρεσαι τοσο πολυ για το παιδι του αλλου|χτυπησε την καμπανα η νεοφυτα)/i;
+const LIVE_EDITORIAL_WHITELIST_RE=/(χριστοδουλιδ|christodoulid|λετυμπιωτ|letymbiot|προεδροσ τησ δημοκρατιασ|προεδρου τησ δημοκρατιασ|κυβερνητικ.*εκπροσωπ|government spokesperson|κυβερνησ|government|υπουργ|minister|ministry|βουλη|parliament|βουλευτ|υπουργικο|δισυ|ακελ|δηκο|εδεκ|ελαμ|δηπα|αβερωφ|averof|μυλωνασ|οδυσσεα|προεδρικεσ|εκλογεσ|κυπριακ|cyprus problem|ολγκιν|holguin|ερχιουρμαν|erhurman|ταταρ|ουνφικυπ|unficyp|νεκρη ζωνη|οδοφραγμ|crossing point|κατεχομεν|τουρκι|turkey|φινταν|fidan|ακουγιου|akkuyu|πυρηνικ|nuclear|αμυν|defence|defense|εθνικη φρουρα|κομπο|kombos|ισραηλ|israel|ελλαδ|greece|γερουσι|senate|gateway act|ευρωπαϊκη ενωση|κομισιον|commission|σενγκεν|schengen|un security council|οηε|αοζ|νατο|nato|οικονομ|economy|προυπολογισμ|budget|φορολογ|tax|ακριβει|πληθωρισμ|inflation|κοστοσ ζωησ|living cost|13th salary|ποβεκ|povek|κεβε|οεβ|εβε λευκωσιασ|chamber of commerce|στεγασ|housing|ακινητ|ξεπουλαμε|αστεγοι|ενοικ|κατασκευαστικ|construction material|ενεργει|energy|ηλεκτρ|blackout|αηκ|φυσικ.*αερι|μπαταρι|συνταξ|pension|μισθ|wage|ατα|εργασι|απεργι|strike|συντεχνι|πεο|σεκ|πασυδυ|ποεδ|οελμεκ|πασυεκ|pasyek|τραπεζ|χρεοσ|λαϊκη|κουρεμεν|γεσυ|οκυπυ|νοσοκομ|βιοψι|παιδει|σχολικ.*λεωφορ|εκπαιδευτ|μιχαηλιδου|μεταφορ|τομ|αστυνομι|police|δικαιοσυν|εισαγγελε|διαφθορ|corruption|μεταναστ|ασυλ|αδειεσ διαμονησ|natura 2000|περιβαλλον|αφαλατωσ|νερο|επιστημον|τεπακ|ερατοσθενησ|χατζημιτσησ|τεχνητη νοημοσυνη|ai plan|citea|κυβερνοεπιθεσ|cyber|προυντζοσ|μακαριου|δημοσ λευκωσιασ|χρηματιστηρ|ευρωαγορεσ|μετοχικ|συγχωνευσεισ|γαλλια|γερμανια|ουκρανι|ρωσι|πολωνι|κριμαια|ινδια.*πακισταν|σαουδαραβ|διπλωματ|σερβια.*διαφθορ)/i;
 function isSafeLiveRow(r){
- const u=String(r.url||"");
- if(u){
-  const h=hostOf(u);
-  if(h==="tr"||/\.tr$/.test(h))return false;
+ if(!r||!r.title)return false;
+ if(r.url){
+  const u=String(r.url);
   if(LIVE_AD_URL_RE.test(u))return false;
  }
  const t=norm(r.title||"");
  if(t.length<12)return false;
  const blob=norm((r.title||"")+" "+(r.summary||""));
  if(LIVE_AD_TXT_RE.test(blob)||LIVE_NOISE_RE.test(blob))return false;
- return true;
+ if(matchLiveToCurated(r))return true;
+ return LIVE_EDITORIAL_WHITELIST_RE.test(blob);
 }
 function liveSocialProof(rows,el){
  const list=Array.isArray(rows)?rows:[rows];
@@ -1033,7 +1034,7 @@ function refreshLiveFeed(){
  if(!AUTH.sb)return;
  const btn=document.getElementById("liveRefBtn");
  if(btn){btn.disabled=true;btn.textContent=S.lang==="el"?"Ανανέωση…":"Refreshing…"}
- AUTH.sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(150).then(function(r){
+ AUTH.sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(400).then(function(r){
   if(!r.error&&r.data){
    LIVE_ROWS=r.data;
    CURATED_IDX=null;
@@ -1152,14 +1153,22 @@ function liveTokens(s){
 }
 let CURATED_IDX=null;
 const TOPIC_BRIDGES=[
- {liveRe:/(ακριβει|κοστοσ ζωησ|κοστοσ διαβιωσησ|χριστουγεννιατικ.*(τραπεζ|αγορ|σουβλ)|ποβεκ.*(αγορ|καταναλ|ακριβ)|καταναλωση.*(ακριβ|περιοριζ)|περιοριζ.*καταναλωση|κινηση στην αγορα.*(13ο|καταναλ|ακριβ)|13οσ μισθ.*ακριβ|μεσαιο ραφι|κουρσαρησ.*αγορ)/,curatedRe:/(ακριβει|κοστοσ ζωησ|χριστουγεννιατικ.*τραπεζ)/},
+ {liveRe:/(ξεπουλαμε.*αστεγοι|τιμεσ των κατοικιων.*50[.,]9|προσιτη εμεινε για εμασ)/,curatedRe:/(ξεπουλαμε.*αστεγοι)/},
+ {liveRe:/(καμμακιωτησ.*σχολικ.*λεωφορ|θεμα τυχησ.*καει.*λεωφορ|σχολικα λεωφορεια.*πυροσβεσησ)/,curatedRe:/(καμμακιωτησ.*σχολικα λεωφορεια)/},
+ {liveRe:/(ρωσικο πυρηνικο σχεδιο.*τουρκια|ακουγιου.*(καθυστερ|rosatom|μενει πισω)|akkuyu.*(delay|rosatom))/,curatedRe:/(ρωσικο πυρηνικο σχεδιο στην τουρκια)/},
+ {liveRe:/(φινταν.*(οκτω χωρεσ|αμυντικη συνεργασια|ελλαδα.?κυπρο εκτοσ)|fidan.*(defence|eight countries))/,curatedRe:/(φινταν.*οκτω χωρεσ)/},
+ {liveRe:/(πασυεκ.?πεο|pasyek.?peo|αυξησεισ μισθων εωσ 7[.,]4|wage increases up to 7[.,]4)/,curatedRe:/(πασυεκ.?πεο|αυξησεισ μισθων εωσ 7)/},
+ {liveRe:/(διαφωνουν με (τα απεργιακα μετρα|την απεργια).*γονεισ.*δημοτικ|organised primary education parents disagree.*strike)/,curatedRe:/(διαφωνουν με την απεργια.*οργανωμενοι γονεισ)/},
+ {liveRe:/(διοφαντοσ χατζημιτσησ|κορυφαιο 2% των επιστημονων|ερατοσθενησ.*2%)/,curatedRe:/(διοφαντοσ χατζημιτσησ)/},
+ {liveRe:/(αβερωφ|averof).*(επαφεσ|κομματ|προεδρικ|2028|πολιτικουσ αρχηγουσ|parties|contacts|συναντησεισ|υποστηρικτ)|ενοψει των προεδρικων εκλογων του 2028/,curatedRe:/(αβερωφ.*ψαχνει υποστηρικτεσ)/},
+ {liveRe:/(ακριβει|κοστοσ ζωησ|κοστοσ διαβιωσησ|χριστουγεννιατικ.*(τραπεζ|αγορ|σουβλ)|ποβεκ.*(αγορ|καταναλ|ακριβ)|povek.*(christmas|prices|consumption)|13th salary.*christmas|living costs.*limit consumption|καταναλωση.*(ακριβ|περιοριζ)|περιοριζ.*καταναλωση|κινηση στην αγορα.*(13ο|καταναλ|ακριβ)|13οσ μισθ.*ακριβ|μεσαιο ραφι|κουρσαρησ.*αγορ)/,curatedRe:/(ακριβει|κοστοσ ζωησ|χριστουγεννιατικ.*τραπεζ)/},
  {liveRe:/(φθηνοτερο ρευμα|συνδεσμοσ αγορασ ηλεκτρισμου|φυσικ.*αερι.*(δισ|2030|λογαριασμ)|μπαταρι.*(αποθηκευσ|2027)|αποθηκευσ.*ενεργει)/,curatedRe:/(φυσικ.*αερι|φθηνοτερο ρευμα|μπαταρι)/},
  {liveRe:/(gateway act|eastern mediterranean gateway|εμπαργκο.*(ηπα|γερουσι|στρατηγικ)|ajc.*(κυπρ|γερουσι)|halc.*(κυπρ|γερουσι))/,curatedRe:/(gateway act|εμπαργκο)/},
  {liveRe:/(κομπο.*ισραηλ|kombos.*israel|kombos.*jerusalem|λαπιντ.*λιμπερμαν|lapid.*lieberman|υπουργοσ εξωτερικων.*ισραηλ)/,curatedRe:/(κομπο.*ισραηλ|λαπιντ|λιμπερμαν)/},
  {liveRe:/(natura 2000|protected nature site|προστατευομενεσ περιοχεσ.*κομισιον)/,curatedRe:/(natura 2000|προστατευομενεσ περιοχεσ)/},
  {liveRe:/(κατασκευαστικ.*υλικ|construction material|οικοδομ.*(ακριβ|60%|4[.,]86))/,curatedRe:/(κατασκευαστικ.*υλικ|οικοδομ)/},
  {liveRe:/(cyprus harassment|παρενοχληση στην εργασια|18\.000 καταγγελι)/,curatedRe:/(παρενοχληση|ισοτητα των φυλων|γυναικ)/},
- {liveRe:/(οελμεκ|ποεδ|μιχαηλιδου.*(εκπαιδευτικ|απολυσε|μετρα)|μονιμοποιηση εκπαιδευτικ|γονεισ δημοτικησ.*(συνδικαλιστ|μετρα|υπαν))/,curatedRe:/(οελμεκ|διορισμ.*εκπαιδευτικ|μιχαηλιδου)/},
+ {liveRe:/(οελμεκ|ποεδ|μιχαηλιδου.*(εκπαιδευτικ|απολυσε|μετρα)|μονιμοποιηση εκπαιδευτικ)/,curatedRe:/(οελμεκ|διορισμ.*εκπαιδευτικ|μιχαηλιδου)/},
  {liveRe:/(οκυπυ.*βιοψι|καθυστερησεισ.*βιοψι|ιστοπαθολογικ.*λευκωσιασ|πασυκι.*οκυπυ)/,curatedRe:/(οκυπυ|βιοψι)/},
  {liveRe:/(ολγκιν.*(μη αναστρεψιμ|ερχιουρμαν)|μη αναστρεψιμ.*αποφασεισ.*λυση)/,curatedRe:/(ολγκιν|μη αναστρεψιμ)/},
  {liveRe:/(μονο ηλεκτρονικα.*2027.*αδειων διαμονησ|ανανεωσεισ αδειων διαμονησ.*υπηκοων τριτων χωρων)/,curatedRe:/(ηλεκτρονικα.*2027.*αδειων διαμονησ|αδειων διαμονησ)/},
@@ -1167,7 +1176,7 @@ const TOPIC_BRIDGES=[
  {liveRe:/(κυπροσ.?συρια.*κεντρο επιχειρησεων|κοινο κεντρο επιχειρησεων.*μεσογειο)/,curatedRe:/(κυπροσ.*συρια|κεντρο επιχειρησεων)/},
  {liveRe:/(κολεϊατ|κολειατ|αεροδρομιο.*λιβαν.*πρωτη πτηση.*κυπρο)/,curatedRe:/(κολεϊατ|κολειατ)/},
  {liveRe:/(αφαλατωση.*μαζωτ|μαζωτ.*ποσειδωνι)/,curatedRe:/(αφαλατωση.*μαζωτ|μαζωτ)/},
- {liveRe:/(citea.*(1 δισ|τεχνητη νοημοσυνη)|επενδυσεισ.*1 δισ.*τεχνητη νοημοσυνη)/,curatedRe:/(citea|τεχνητη νοημοσυνη)/}
+ {liveRe:/(citea.*(1 δισ|τεχνητη νοημοσυνη|100m.*100 days)|επενδυσεισ.*1 δισ.*τεχνητη νοημοσυνη)/,curatedRe:/(citea|τεχνητη νοημοσυνη)/}
 ];
 function getCuratedIdx(){
  if(CURATED_IDX)return CURATED_IDX;
@@ -1422,10 +1431,7 @@ function renderBriefAnalysis(row,group,lang){
  const txt=norm((row.title||"")+" "+(row.summary||""));
  let noteEl="Η είδηση δεν φαίνεται να επηρεάζει σημαντικά τις εξελίξεις στην Κύπρο.";
  let noteEn="This news item does not appear to significantly affect developments in Cyprus.";
- if(/(αβερωφ|averof|μυλωνασ|προεδρικεσ.*2028)/.test(txt)){
-  noteEl="Πρόκειται για εσωκομματική ή προεκλογική κινητικότητα ενόψει του 2028 χωρίς άμεσο αρνητικό ή θετικό αντίκτυπο στο τρέχον κυβερνητικό έργο, ως εκ τούτου κατατάσσεται ως ουδέτερη (3/5) για την παρούσα φάση.";
-  noteEn="This concerns party-political activity ahead of 2028 with no direct negative or positive impact on current government work, so it is rated neutral (3/5).";
- }else if(/(εβε λευκωσιασ|δημοσ δημοσθενουσ|επιστημον|βιβλιοθηκ|geroskipou)/.test(txt)){
+ if(/(εβε λευκωσιασ|δημοσ δημοσθενουσ|επιστημον|βιβλιοθηκ|geroskipou)/.test(txt)){
   noteEl="Πρόκειται για θεσμική, τοπική ή επιστημονική ενημέρωση στην Κύπρο με ουδέτερο αποτύπωμα για το κυβερνητικό έργο, η οποία δεν φαίνεται να επηρεάζει σημαντικά τις ευρύτερες πολιτικές εξελίξεις.";
   noteEn="This is a local, institutional or academic update in Cyprus with neutral impact on government work and no major policy implications.";
  }else if(/(βουλη|προϋπολο|προυπολο|συνεντευξεισ|αθηνα.*f-35)/.test(txt)){
@@ -1478,6 +1484,11 @@ function renderLive(u){
  });
  const clusters=liveClusters(safe);
  const clu=S.liveClu?clusters.filter(function(c){return c.id===S.liveClu})[0]:null;
+ const MENT_PRESETS={
+  "@letymbiotis":["λετυμπιωτ","letymbiot","κυβερνητικοσ εκπροσωποσ","κυβερνητικου εκπροσωπου","κυβερνητικο εκπροσωπο","government spokesperson"],
+  "@christodoulides":["χριστοδουλιδ","christodoulid","προεδροσ τησ δημοκρατιασ","προεδρου τησ δημοκρατιασ","προεδρο τησ δημοκρατιασ","\\bπτδ\\b","president of the republic","president nikos"]
+ };
+ function matchMentKey(txt,key){const arr=MENT_PRESETS[key];if(!arr)return false;return arr.some(function(k){return k.indexOf("\\b")>=0?new RegExp(k,"i").test(txt):txt.indexOf(k)>=0});}
  const q=norm(S.liveQ||"");
  const shown=allGroups.filter(function(g){
   if(clu&&!g.allRows.some(function(r){return clu.rows.indexOf(r)>=0}))return false;
@@ -1487,7 +1498,7 @@ function renderLive(u){
   if(S.liveStar==="neg"&&g.stars>2)return false;
   if(S.liveStar==="neu"&&g.stars!==3)return false;
   if(S.liveStar==="pos"&&g.stars<4)return false;
-  if(q&&!g.allRows.some(function(r){return norm((r.title||"")+" "+(r.summary||"")+" "+(r.outlet||"")+" "+(g.topic||"")).indexOf(q)>=0}))return false;
+  if(q&&!g.allRows.some(function(r){const t=norm((r.title||"")+" "+(r.summary||"")+" "+(r.outlet||"")+" "+(g.topic||""));return (q==="@letymbiotis"||q==="@christodoulides")?matchMentKey(t,q):t.indexOf(q)>=0}))return false;
   return true;
  });
  const today=liveDayKey(new Date().toISOString());
@@ -1538,11 +1549,11 @@ function renderLive(u){
     (r.summary?(url!=="#"?'<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(cleanSnippet(r.summary))+'</a>':'<p>'+esc(cleanSnippet(r.summary))+'</p>'):(url!=="#"?'<a class="kl-snip kl-snip-fb" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Άνοιγμα αρχικού δημοσιεύματος ↗":"Open original article ↗")+'</a>':""))+covHtml+trendHtml+'</div></article>';
   }).join("")+(shown.length>lim?'<div class="kl-more"><button type="button" data-lmore="1">'+esc(el?"Περισσότερες ειδήσεις":"More news")+' ('+(shown.length-lim)+')</button></div>':"")+'</div>';
  }
- const ment=[["Κυβερνητικός Εκπρόσωπος","Κωνσταντίνος Λετυμπιώτης",["λετυμπιωτ"],"@letymbiotis OR \"Κωνσταντίνος Λετυμπιώτης\" OR \"Κυβερνητικός Εκπρόσωπος\""],["Πρόεδρος της Δημοκρατίας","Νίκος Χριστοδουλίδης",["χριστοδουλιδ"],"@Christodulides OR \"Νίκος Χριστοδουλίδης\""]];
+ const ment=[["Κυβερνητικός Εκπρόσωπος","Κωνσταντίνος Λετυμπιώτης","@letymbiotis","@letymbiotis OR \"Κωνσταντίνος Λετυμπιώτης\" OR \"Κυβερνητικός Εκπρόσωπος\""],["Πρόεδρος της Δημοκρατίας","Νίκος Χριστοδουλίδης","@christodoulides","@Christodulides OR \"Νίκος Χριστοδουλίδης\" OR \"Πρόεδρος της Δημοκρατίας\""]];
  h+='</div><aside class="kl-side"><div class="kl-card kl-ment"><div class="kl-ment-h"><h3>'+esc(el?"Αναφορές":"Mentions")+'</h3><p>'+esc(el?"Σε τίτλους και περιγραφές":"In titles and descriptions")+'</p></div>'+
-  ment.map(function(m){const hits=safe.filter(function(r){const t=norm((r.title||"")+" "+(r.summary||""));return m[2].some(function(k){return t.indexOf(k)>=0})});const ex=hits[0];
+  ment.map(function(m){const hits=safe.filter(function(r){const t=norm((r.title||"")+" "+(r.summary||""));return matchMentKey(t,m[2])});const ex=hits[0];
    return '<article><div class="kl-ment-t"><div><p>'+esc(m[0])+'</p><h4>'+esc(m[1])+'</h4></div><span>'+hits.length+'</span></div>'+(ex?'<div class="kl-ment-ex"><button type="button" class="kl-tbtn" data-lopen="'+esc(ex.id)+'">'+esc(ex.title)+'</button><p>'+esc(ex.outlet)+' · '+esc(liveHM(ex.published_at||ex.fetched_at))+'</p></div>':"")+
-    '<div class="kl-ment-a"><button type="button" data-lment="'+esc(m[2][0])+'">'+esc(el?"Δημοσιεύματα":"Posts")+'</button><a href="https://x.com/search?q='+encodeURIComponent("("+m[3]+")")+'&src=typed_query&f=live" target="_blank" rel="noopener noreferrer">'+esc(el?"Αναζήτηση στο X":"Search on X")+'</a></div></article>'}).join("")+'</div>'+
+    '<div class="kl-ment-a"><button type="button" data-lment="'+esc(m[2])+'">'+esc(el?"Δημοσιεύματα":"Posts")+'</button><a href="https://x.com/search?q='+encodeURIComponent("("+m[3]+")")+'&src=typed_query&f=live" target="_blank" rel="noopener noreferrer">'+esc(el?"Αναζήτηση στο X":"Search on X")+'</a></div></article>'}).join("")+'</div>'+
   '<div class="kl-card"><div class="kl-side-t"><span class="kl-ic">🏛</span><h3>'+esc(el?"Επίσημες ανακοινώσεις":"Official announcements")+'</h3></div><p class="kl-mut">'+esc(el?"Οι τελευταίες ανακοινώσεις του Γραφείου Τύπου και Πληροφοριών.":"Latest releases from the Press and Information Office.")+'</p><a class="kl-btn" href="https://www.pio.gov.cy/" target="_blank" rel="noopener noreferrer">'+esc(el?"Ιστοσελίδα ΓΤΠ":"PIO website")+'</a></div>'+
   '<div class="kl-card"><div class="kl-side-t"><span class="kl-ic">📡</span><h3>'+esc(el?"Ανανέωση ροής":"Refresh feed")+'</h3></div><p class="kl-mut">'+esc(el?"Η ροή ενημερώνεται αυτόματα. Πατήστε για άμεση ανανέωση.":"The feed updates automatically. Tap to refresh now.")+'</p><button type="button" class="kl-btn" id="liveRefBtn" data-lref="1">'+esc(el?"Ανανέωση":"Refresh")+'</button></div>'+
   '</aside></div><p class="kl-foot">'+esc(el?"Οι ώρες δημοσίευσης εμφανίζονται σε ώρα Κύπρου.":"Publication times are shown in Cyprus time.")+'</p></section>';
