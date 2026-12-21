@@ -1239,7 +1239,7 @@ function openMkdPop(key){
   return '<div class="mkd-plat"><div class="mkd-plat-h"><span class="mkd-plat-name">'+esc(p.platform)+'</span><span class="mkd-plat-refs">'+p.refs+' '+esc(refWord)+'</span></div>'+
    (p.note?'<div class="mkd-plat-note">'+esc(p.note)+'</div>':"")+
    '<div class="mkd-grid">'+
-   '<div class="mkd-stat"><b>'+esc(el?"Likes / Αντιδράσεις":"Likes / Reactions")+'</b>'+fmtStat(rxVal,naLbl)+'</div>'+
+   '<div class="mkd-stat"><b>'+esc((p.reactions===null&&p.likes!==null)?"Likes":(el?"Αντιδράσεις":"Reactions"))+'</b>'+fmtStat(rxVal,naLbl)+'</div>'+
    '<div class="mkd-stat"><b>'+esc(el?"Σχόλια":"Comments")+'</b>'+fmtStat(p.comments,naLbl)+'</div>'+
    '<div class="mkd-stat"><b>'+esc(el?"Κοινοποιήσεις":"Shares")+'</b>'+fmtStat(p.shares,naLbl)+'</div>'+
    '<div class="mkd-stat"><b>'+esc(el?"Dislikes / Αρνητικές":"Dislikes")+'</b>'+fmtStat(p.dislikes,naPlat)+'</div>'+
