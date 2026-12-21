@@ -1083,6 +1083,15 @@ function liveTokens(s){
  return out;
 }
 let CURATED_IDX=null;
+const TOPIC_BRIDGES=[
+ {liveRe:/(ακριβει|κοστοσ ζωησ|κοστοσ διαβιωσησ|χριστουγεννιατικ.*(τραπεζ|αγορ|σουβλ)|ποβεκ.*(αγορ|καταναλ|ακριβ)|καταναλωση.*(ακριβ|περιοριζ)|περιοριζ.*καταναλωση|κινηση στην αγορα.*(13ο|καταναλ|ακριβ)|13οσ μισθ.*ακριβ)/,curatedRe:/(ακριβει|κοστοσ ζωησ|χριστουγεννιατικ.*τραπεζ)/},
+ {liveRe:/(φθηνοτερο ρευμα|φυσικ.*αερι.*(δισ|2030|λογαριασμ)|μπαταρι.*(αποθηκευσ|2027)|αποθηκευσ.*ενεργει)/,curatedRe:/(φυσικ.*αερι|φθηνοτερο ρευμα|μπαταρι)/},
+ {liveRe:/(gateway act|eastern mediterranean gateway|εμπαργκο.*(ηπα|γερουσι|στρατηγικ)|ajc.*(κυπρ|γερουσι)|halc.*(κυπρ|γερουσι))/,curatedRe:/(gateway act|εμπαργκο)/},
+ {liveRe:/(κομπο.*ισραηλ|kombos.*israel|kombos.*jerusalem|λαπιντ.*λιμπερμαν|lapid.*lieberman)/,curatedRe:/(κομπο.*ισραηλ|λαπιντ|λιμπερμαν)/},
+ {liveRe:/(natura 2000|protected nature site|προστατευομενεσ περιοχεσ.*κομισιον)/,curatedRe:/(natura 2000|προστατευομενεσ περιοχεσ)/},
+ {liveRe:/(κατασκευαστικ.*υλικ|construction material|οικοδομ.*(ακριβ|60%|4[.,]86))/,curatedRe:/(κατασκευαστικ.*υλικ|οικοδομ)/},
+ {liveRe:/(cyprus harassment|παρενοχληση στην εργασια|18\.000 καταγγελι)/,curatedRe:/(παρενοχληση|ισοτητα των φυλων|γυναικ)/}
+];
 function getCuratedIdx(){
  if(CURATED_IDX)return CURATED_IDX;
  const urlMap={},items=[];
@@ -1091,11 +1100,11 @@ function getCuratedIdx(){
   if(it.url)urls.push(it.url);
   if(it.sources&&it.sources.length)it.sources.forEach(function(s){if(s&&s.url)urls.push(s.url)});
   urls.forEach(function(u){const nu=liveNormUrl(u);if(nu&&!urlMap[nu])urlMap[nu]=it});
-  const tToks=liveTokens((it.title_el||"")+" "+(it.title_en||""));
-  const fToks=liveTokens((it.title_el||"")+" "+(it.title_en||"")+" "+(it.summary||""));
-  items.push({it:it,tToks:tToks,fSet:new Set(fToks)});
+  const srcLabels=(it.sources&&it.sources.length)?it.sources.map(function(s){return s&&s.label?s.label:""}).join(" "):"";
+  const tToks=liveTokens((it.title_el||"")+" "+(it.title_en||"")+" "+(it.topic||""));
+  const fToks=liveTokens((it.title_el||"")+" "+(it.title_en||"")+" "+(it.topic||"")+" "+(it.summary||"")+" "+srcLabels+" "+(it.rebuttal||"")+" "+(it.evidence||""));
+  items.push({it:it,tToks:tToks,fSet:new Set(fToks),topicNorm:norm((it.topic||"")+" "+(it.title_el||""))});
  });
- // Also index normalized titles of URL-matched live rows so Facebook sibling posts match immediately
  const titleMap={};
  LIVE_ROWS.forEach(function(r){
   const nu=liveNormUrl(r.url||"");
@@ -1118,52 +1127,72 @@ function matchLiveToCurated(row){
  const rowDay=liveDayKey(row.published_at||row.fetched_at||"");
  const rTitleToks=liveTokens(row.title||"");
  const rFullToks=liveTokens((row.title||"")+" "+(row.summary||""));
- if(rTitleToks.length<2)return null;
- const rTitleSet=new Set(rTitleToks),rFullSet=new Set(rFullToks);
- let best=null,bestScore=0;
- idx.items.forEach(function(entry){
-  const it=entry.it;
-  let dayBonus=0,diffDays=0;
-  if(rowDay&&it._date){
-   diffDays=Math.abs((new Date(rowDay).getTime()-new Date(it._date).getTime())/86400000);
-   if(diffDays>3)return;
-   if(diffDays===0)dayBonus=0.16;
-   else if(diffDays===1)dayBonus=0.06;
-  }
-  let titleHits=0,numHits=0,longHits=0,fullInTitleHits=0,fullNumHits=0;
-  entry.tToks.forEach(function(t){
-   if(rTitleSet.has(t)){titleHits++;if(t.indexOf("N:")===0)numHits++;else if(t.length>=6)longHits++}
-   if(rFullSet.has(t)){fullInTitleHits++;if(t.indexOf("N:")===0)fullNumHits++}
+ const rTxt=norm((row.title||"")+" "+(row.summary||""));
+ if(rTitleToks.length>=2){
+  const rTitleSet=new Set(rTitleToks),rFullSet=new Set(rFullToks);
+  let best=null,bestScore=0;
+  idx.items.forEach(function(entry){
+   const it=entry.it;
+   let dayBonus=0,diffDays=0;
+   if(rowDay&&it._date){
+    diffDays=Math.abs((new Date(rowDay).getTime()-new Date(it._date).getTime())/86400000);
+    if(diffDays>3)return;
+    if(diffDays===0)dayBonus=0.16;
+    else if(diffDays===1)dayBonus=0.06;
+   }
+   let titleHits=0,numHits=0,longHits=0,fullInTitleHits=0,fullNumHits=0;
+   entry.tToks.forEach(function(t){
+    if(rTitleSet.has(t)){titleHits++;if(t.indexOf("N:")===0)numHits++;else if(t.length>=6)longHits++}
+    if(rFullSet.has(t)){fullInTitleHits++;if(t.indexOf("N:")===0)fullNumHits++}
+   });
+   let titleInFullHits=0;
+   rTitleToks.forEach(function(t){if(entry.fSet.has(t))titleInFullHits++});
+   const denomTitle=Math.min(rTitleToks.length,entry.tToks.length)||1;
+   const titleRatio=titleHits/denomTitle;
+   const titleInFullRatio=titleInFullHits/(rTitleToks.length||1);
+   const fullInTitleRatio=fullInTitleHits/(entry.tToks.length||1);
+   const strong=(titleHits>=3&&titleRatio>=0.36)||
+    (titleHits>=2&&titleRatio>=0.45&&(titleInFullHits>=3||fullInTitleHits>=3||numHits>=1))||
+    (titleHits>=2&&longHits>=2&&diffDays<=1&&(titleInFullHits>=3||fullInTitleHits>=3))||
+    (titleHits>=2&&titleInFullHits>=4&&titleInFullRatio>=0.50)||
+    (fullNumHits>=1&&fullInTitleHits>=3&&diffDays<=1&&titleHits>=2);
+   if(!strong)return;
+   const score=titleRatio*0.50+titleInFullRatio*0.25+fullInTitleRatio*0.25+dayBonus+(numHits*0.06);
+   if(score>bestScore){bestScore=score;best=it}
   });
-  let titleInFullHits=0;
-  rTitleToks.forEach(function(t){if(entry.fSet.has(t))titleInFullHits++});
-  const denomTitle=Math.min(rTitleToks.length,entry.tToks.length)||1;
-  const titleRatio=titleHits/denomTitle;
-  const titleInFullRatio=titleInFullHits/(rTitleToks.length||1);
-  const fullInTitleRatio=fullInTitleHits/(entry.tToks.length||1);
-  const strong=(titleHits>=3&&titleRatio>=0.36)||
-   (titleHits>=2&&titleRatio>=0.45&&(titleInFullHits>=3||fullInTitleHits>=3||numHits>=1))||
-   (titleHits>=2&&longHits>=2&&diffDays<=1&&(titleInFullHits>=3||fullInTitleHits>=3))||
-   (titleHits>=2&&titleInFullHits>=4&&titleInFullRatio>=0.50)||
-   (fullNumHits>=1&&fullInTitleHits>=3&&diffDays<=1&&titleHits>=2);
-  if(!strong)return;
-  const score=titleRatio*0.50+titleInFullRatio*0.25+fullInTitleRatio*0.25+dayBonus+(numHits*0.06);
-  if(score>bestScore){bestScore=score;best=it}
- });
- return (best&&bestScore>=0.48)?best:null;
+  if(best&&bestScore>=0.48)return best;
+ }
+ // Dynamic same-day thematic bridge for curated stories (excludes celebrity/sports noise)
+ if(!/(καρντασιαν|βισση|παπαιωαννου|νιαρχοσ|ζωδια|αστρολογ|ποδοσφαιρ|αποελ|ομονοια)/.test(rTxt)){
+  for(let b=0;b<TOPIC_BRIDGES.length;b++){
+   const br=TOPIC_BRIDGES[b];
+   if(!br.liveRe.test(rTxt))continue;
+   let bestItem=null,bestDiff=99;
+   idx.items.forEach(function(entry){
+    if(!br.curatedRe.test(entry.topicNorm))return;
+    const diffDays=(rowDay&&entry.it._date)?Math.abs((new Date(rowDay).getTime()-new Date(entry.it._date).getTime())/86400000):0;
+    if(diffDays<=1&&diffDays<bestDiff){bestDiff=diffDays;bestItem=entry.it}
+   });
+   if(bestItem)return bestItem;
+  }
+ }
+ return null;
 }
 function classifyLiveRow(row){
  const txt=norm((row.title||"")+" "+(row.summary||""));
  const st=String(row.source_type||"").toLowerCase();
- if(/(ποδοσφαιρ|αποελ|ομονοια|αελ|απολλων|αεκ λαρνακ|παφοσ fc|πρωταθλημα|κυπελλο|champions league|nba|euroleague|τενισ|μπασκετ)/.test(txt))return{kind:"no_impact",cat:"sports"};
- if(/(καιροσ|μετεωρολογ|βροχεσ|θερμοκρασι|κακοκαιρι|ρεματα υπερχειλισ)/.test(txt))return{kind:"no_impact",cat:"weather"};
- if(/(metlife|redwolf|ogilvy|χορηγ|εταιρικ|βραβει|διαγωνισμ|προσφορ|εκπτωσ|black friday|λαχειο|τζοκερ|εορταστικ.*ωραρι|how to convert|iphone|android|netflix)/.test(txt))return{kind:"no_impact",cat:"corporate"};
- if(/(εγκυοσ|προταση γαμου|παντρευτ|γενεθλι|καρντασιαν|βισση|παπαιωαννου|νιαρχοσ|ζωδια|αστρολογ|συνταγ|ριαλιτι)/.test(txt))return{kind:"no_impact",cat:"lifestyle"};
- if(/(τροχαιο|πυρκαγια σε οχημα|συλληψη για|διαρρηξη|κλοπη|ναρκωτικ|φονοσ|ληστεια)/.test(txt))return{kind:"no_impact",cat:"local"};
- const mentionsCyprus=/(κυπρ|λευκωσι|λεμεσ|λαρνακ|παφ|αμμοχωστ|χριστοδουλιδ|λετυμπιωτ|κομπο|κεραυνο|αβερωφ|οδυσσεα|αηκ|γεσυ|δισυ|ακελ|δηκο|εδεκ|ελαμ|δηπα|ολγκιν|ερχιουρμαν|ταταρ|κατεχομεν)/.test(txt);
- if(!mentionsCyprus&&(/intl|inter|foreign|world|global/.test(st)||/(τραμπ|trump|κουβα|cuba|κογκρεσο|ουκρανια|ρωσια|πουτιν|κινα|βενεζουελα|ιραν|γερμανια|γαλλια|μακρον|βρετανια|σταρμερ|μεξικο|βραζιλια|ιαπωνια|ινδια|αυστραλια|καναδ|ισπανια|ιταλια|μελονι|ντοναλντ|λευκοσ οικοσ|ηπα|αμερικ|μητσοτακ|στην ελλαδα|wall street|fed|ομολογα.*2027|κεντρικεσ τραπεζεσ|πρινο)/.test(txt)))return{kind:"no_impact",cat:"international"};
- if(/(χριστοδουλιδ|λετυμπιωτ|κομποσ|κομπου|κεραυνοσ|κεραυνου|υπουργοσ|υφυπουργοσ|υπουργειο|υφυπουργειο|κυβερνησ|προεδρικο|προεδρικεσ|βουλη των αντιπροσωπων|υπουργικο συμβουλιο|κυπριακο|κατεχομεν|εθνικη φρουρα|αηκ|ραικ|ακριβεια|πληθωρισμ|φορολογ|συνταξιοδοτ|γεσυ|μεταναστευτ|αιτητεσ ασυλου|δημοσιονομ|κρατικοσ προυπολογισμ|κεντρικη τραπεζα τησ κυπρου|ελληνοκυπρ|τουρκοκυπρ|ταταρ|ερχιουρμαν|ολγκιν|αοζ|βασιλικο|ηλεκτρικη διασυνδεση|great sea interconnector|δισυ|ακελ|δηκο|εδεκ|ελαμ|δηπα|αννιτα δημητριου|στεφανοσ στεφανου|νικολασ παπαδοπουλοσ|οδυσσεασ μιχαηλιδ|αβερωφ|κεβε|οεβ|ποβεκ|ποεδ|οελμεκ|πασηδυ|εξοικονομω|φθηνοτερο ρευμα)/.test(txt))return{kind:"cyprus_watch",cat:"cyprus_policy"};
- if(/(τραμπ|trump|κουβα|cuba|κογκρεσο|ουκρανια|ρωσια|πουτιν|κινα|ιραν|ηπα|ευρωπη)/.test(txt))return{kind:"no_impact",cat:"international"};
+ const mentionsCyprus=/(κυπρ|λευκωσι|λεμεσ|λαρνακ|παφ|αμμοχωστ|χριστοδουλιδ|λετυμπιωτ|κομπο|κεραυνο|αβερωφ|averof|οδυσσεα|αηκ|γεσυ|οκυπυ|δισυ|ακελ|δηκο|εδεκ|ελαμ|δηπα|ολγκιν|ερχιουρμαν|ταταρ|κατεχομεν|ποβεκ|κεβε|οεβ|εβε λευκωσιασ|citea|ποεδ|οελμεκ|πασηδυ|υκαν|δεοκ|σεκ|πεο|εξοικονομω|αναβαθμιση κατοικιασ|ανατολικη μεσογειο|α\. μεσογειο)/.test(txt);
+ const isForeignOnly=!mentionsCyprus&&(/intl|inter|foreign|world|global/.test(st)||/(τραμπ|trump|κουβα|cuba|κογκρεσο|ουκρανια|ρωσια|πουτιν|κινα|βενεζουελα|ιραν|γερμανια|γαλλια|μακρον|βρετανια|σταρμερ|μεξικο|βραζιλια|ιαπωνια|ινδια|αυστραλια|καναδ|ισπανια|ιταλια|μελονι|ντοναλντ|λευκοσ οικοσ|ηπα|αμερικ|μητσοτακ|στην ελλαδα|ελληνικ|wall street|fed|ομολογα.*2027|κεντρικεσ τραπεζεσ|πρινο|φορμπσ|forbes)/.test(txt));
+ // 1. ALWAYS evaluate Cyprus policy / economy / governance / public services FIRST
+ const cyPolicyRe=/(χριστοδουλιδ|λετυμπιωτ|κομποσ|κομπου|κεραυνοσ|κεραυνου|υπουργοσ|υφυπουργοσ|υπουργειο|υφυπουργειο|κυβερνησ|προεδρικο|προεδρικεσ|προεδρικων εκλογων|εκλογεσ του 2028|βουλη των αντιπροσωπων|υπουργικο συμβουλιο|κυπριακο|κατεχομεν|εθνικη φρουρα|αηκ|ραικ|οκυπυ|γεσυ|ακριβεια|πληθωρισμ|κοστοσ ζωησ|κοστοσ διαβιωσησ|καταναλωση|φορολογ|συνταξιοδοτ|μεταναστευτ|αιτητεσ ασυλου|αδειεσ διαμονησ|υπηκοων τριτων χωρων|δημοσιονομ|κρατικοσ προυπολογισμ|προυπολογισμ|κεντρικη τραπεζα τησ κυπρου|ελληνοκυπρ|τουρκοκυπρ|ταταρ|ερχιουρμαν|ολγκιν|αοζ|βασιλικο|ηλεκτρικη διασυνδεση|great sea interconnector|δισυ|ακελ|δηκο|εδεκ|ελαμ|δηπα|αννιτα δημητριου|στεφανοσ στεφανου|νικολασ παπαδοπουλοσ|οδυσσεασ μιχαηλιδ|αβερωφ|averof|μυλωνασ|μαυρογιαννησ|κεβε|οεβ|ποβεκ|εβε λευκωσιασ|citea|ποεδ|οελμεκ|πασηδυ|συνδικαλιστ|εκπαιδευτικ|μονιμοποιηση|διορισμ|εξοικονομω|αναβαθμιση κατοικιασ|φθηνοτερο ρευμα|καταναλωτ|αγορα.*(κινηση|ακριβ|καταναλ)|δικαιοσυν|γενικοσ εισαγγελεασ|ελεγκτικη υπηρεσια|σκανδαλ.*κυπρ|διαφθορ.*κυπρ|λιμανι|αεροδρομι.*(λαρνακ|παφ)|νερο|υδατοφρακτ|αφαλατωσ|στεγαστικ|ενεργειακα σχεδια.*μεσογειο)/;
+ if(cyPolicyRe.test(txt)&&!isForeignOnly)return{kind:"cyprus_watch",cat:"cyprus_policy"};
+ // 2. Genuine non-impact categories
+ if(/(ποδοσφαιρ|αποελ|ομονοια|αελ|απολλων|αεκ λαρνακ|παφοσ fc|πρωταθλημα|κυπελλο|champions league|nba|euroleague|τενισ|μπασκετ|προπονητησ|διαιτητ|γκολ|ντερμπι)/.test(txt))return{kind:"no_impact",cat:"sports"};
+ if(/(καιροσ|μετεωρολογ|βροχεσ|θερμοκρασι|κακοκαιρι|ρεματα υπερχειλισ|ανεμοι|καταιγιδ)/.test(txt))return{kind:"no_impact",cat:"weather"};
+ if(/(metlife|redwolf|ogilvy|χορηγ|εταιρικ|βραβει|διαγωνισμ|προσφορ|black friday|λαχειο|τζοκερ|how to convert|iphone|android|netflix|διοικητικη συνθεση)/.test(txt))return{kind:"no_impact",cat:"corporate"};
+ if(/(εγκυοσ|προταση γαμου|παντρευτ|γενεθλι|καρντασιαν|βισση|παπαιωαννου|νιαρχοσ|σοφοκλεουσ|ιακωβου|ζωδια|αστρολογ|συνταγ|ριαλιτι|τηλεοραση|τραγουδιστ|ηθοποιοσ|lifestyle)/.test(txt))return{kind:"no_impact",cat:"lifestyle"};
+ if(/(τροχαιο|πυρκαγια σε οχημα|συλληψη για|διαρρηξη|κλοπη|ναρκωτικ|φονοσ|ληστεια|μοτοσικλετιστ|οδηγοσ|φυλακιση.*βεραντ)/.test(txt))return{kind:"no_impact",cat:"local"};
+ if(isForeignOnly||/(τραμπ|trump|κουβα|cuba|κογκρεσο|ουκρανια|ρωσια|πουτιν|κινα|ιραν|ηπα|ευρωπη|σπανια χρονια παθηση)/.test(txt))return{kind:"no_impact",cat:"international"};
  return{kind:"no_impact",cat:"general"};
 }
 let BRIEF_SAVED_Y=0,BRIEF_PREV_TITLE="";
