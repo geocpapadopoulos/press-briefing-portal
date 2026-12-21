@@ -767,7 +767,7 @@ function chart(c,idx){
 function render(el,D,opt){
  opt=opt||{};var lang=opt.lang||"el",u=L[lang];
  if(!D){el.innerHTML='<div class="btop"><a class="bbtn" href="'+esc(opt.home)+'">⌂ '+u.home+'</a></div><div class="ddoc"><p>'+u.nf+'</p></div>';return}
- var has23=D.charts.some(function(c){return c.points.some(function(p){return String(p[0])==="2023"})});
+ var _ch=Array.isArray(D.charts)?D.charts:[];var _tb=(Array.isArray(D.table)?D.table:[]).map(function(r){return Array.isArray(r)?r:[r&&r.k||"",r&&r.v||"","",""]});var has23=_ch.some(function(c){return Array.isArray(c.points)&&c.points.some(function(p){return String(p[0])==="2023"})});
  var h=[];
  var homeLbl=opt.backLabel||("⌂ "+u.home);
  var srcTop=(opt.sourceUrl&&opt.sourceUrl!=="#")?'<a class="bsrc-btn" href="'+esc(opt.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(lang==="en"?"Original article ↗":"Πρωτότυπο δημοσίευμα ↗")+'</a>':'';
@@ -779,9 +779,10 @@ function render(el,D,opt){
  h.push('<section><h2>1. '+u.s1+'</h2><p class="dsum">'+esc(D.summary)+'</p></section>');
  h.push('<section><h2>2. '+u.s2+'</h2>');
  D.analysis.forEach(function(a,i){h.push('<h3>2.'+(i+1)+' '+esc(a.h)+'</h3>');if(a.p)h.push('<p>'+esc(a.p)+'</p>');if(a.list)h.push('<ul class="dind">'+a.list.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>')});
- h.push('</section><section><h2>3. '+u.s3+'</h2><div class="charts">'+D.charts.map(chart).join("")+'</div>'+(has23?'<p class="dhl"><span class="sw"></span>'+u.hl+'</p>':''));
- h.push('<h3>'+u.tbl+'</h3><div class="tblw"><table class="dtbl"><thead><tr>'+u.th.map(function(t){return'<th>'+t+'</th>'}).join("")+'</tr></thead><tbody>'+D.table.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>');
- h.push('<p class="cap">'+(lang==="en"?"Sources: ":"Πηγές: ")+esc(Array.from(new Set(D.table.map(function(r){return r[3]}))).join(", "))+'.</p></section>');
+ h.push('</section><section><h2>3. '+u.s3+'</h2>'+(_ch.length?'<div class="charts">'+_ch.map(chart).join("")+'</div>':'')+(has23?'<p class="dhl"><span class="sw"></span>'+u.hl+'</p>':''));
+ if(_tb.length){h.push('<h3>'+u.tbl+'</h3><div class="tblw"><table class="dtbl"><thead><tr>'+u.th.map(function(t){return'<th>'+t+'</th>'}).join("")+'</tr></thead><tbody>'+_tb.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>');
+ var _srcs=Array.from(new Set(_tb.map(function(r){return r[3]}).filter(Boolean)));if(_srcs.length)h.push('<p class="cap">'+(lang==="en"?"Sources: ":"Πηγές: ")+esc(_srcs.join(", "))+'.</p>');}
+ h.push('</section>');
  h.push('<section><h2>4. '+u.s4+'</h2><h3>'+u.comms+'</h3><div class="comms">'+esc(D.comms)+'</div>');
  h.push('<h3>'+u.sb+'</h3><ol class="dsb">'+D.soundbites.map(function(s){return'<li>«'+esc(s)+'»</li>'}).join("")+'</ol>');
  h.push('<h3>'+u.qa+'</h3><div class="dqa">'+D.qa.map(function(x,i){return'<div class="qai"><p class="qq"><b>'+u.q+' '+(i+1)+':</b> '+esc(x.q)+'</p><p class="aa"><b>'+u.a+':</b> '+esc(x.a)+'</p></div>'}).join("")+'</div></section>');
@@ -986,7 +987,7 @@ function liveKind(r){
 }
 const LIVE_AD_URL_RE=/\/(sponsored|advertorial|agora|brand|partner|promo|commercial|market-news|business-stories|life|health-beauty|beauty|how-to|lifestyle|tech-tips|zoi|prosopa|athlitika|sports|podosfairo|auto|gadgets|showbiz|celebrities|gossip|tv|recipes|horoscope|astrology|zodia|casino|betting|shopping|deals|offers|whats-on|palaiologhio|politismos\/biblio)(\/|$|\?)/i;
 const LIVE_AD_TXT_RE=/(how to convert|the easiest methods|best apps|sponsored|advertorial|native ad|partner content|brand touchpoints|tarfion limited|redwolf ogilvy|metlife κυπρου|διαφημιστικ|προωθητικ|εμπορικο|χορηγουμεν|premium επιλογη|ανοσοποιητικο σου|επιδερμιδα σου|ιδανικη επιλογη|ιδανικη λυση|ανακαλυψτε|νεα σειρα|black range|pharmalead|συμπληρωματα διατροφησ|προσφορα|εκπτωσεισ|διαγωνισμοσ|awarded|lidl cyprus|ecommbx|smile & win|mercedes-benz glc|coca-cola hbc|charity christmas catwalk|happiness festival|antonis remos|swami jyothirmayah|must-have για καθε νεσεσερ|εργαλεια μακιγιαζ|business talk greece|a fresh perspective on corporate banking|no one should feel alone|κανεισ δεν πρεπει να αισθανεται μονοσ|link στο πρωτο σχολιο|^🔗?https?:\/\/)/i;
-const LIVE_NOISE_RE=/(pdc|darts|world champs|premier league|champions league|nba|euroleague|formula 1|\bf1\b|tennis|boxing|ufc|snooker|golf|cricket|rugby|τζοκερ|λαχειο|γιουναιτεντ|napoli owner|allegri|giannis helps heat|cruise past kings|football match|αελ και αποελ|σταδιο αλφαμεγα|ιωαννα τουνη|χιονισμενη φλωρινα|things to do on|christmas train|χριστουγεννιατικα χωρια|χριστουγεννιατικα δεντρα|χριστουγεννα χωρισ λαμπιονια|υπερπανσεληνο|σε ρυθμουσ χριστουγεννων|καιροσ:.*θερμοκρασι|dune 3|on this day:|δανειστικη βιβλιοθηκη|σε τροχια ζυγου|εκθεση στο γκαραζ|οχημα αναποδογυριστηκε|νεκρο νεογεννητο βρεφοσ|λαθροθηριασ στο δασοσ παφου|φορετων συσκευων|bus ride|εορταστικεσ αποδρασεισ.*ξενοδοχεια|χαιρεσαι τοσο πολυ για το παιδι του αλλου|χτυπησε την καμπανα η νεοφυτα)/i;
+const LIVE_NOISE_RE=/(pdc|darts|world champs|premier league|champions league|nba|euroleague|formula 1|\bf1\b|tennis|boxing|ufc|snooker|golf|cricket|rugby|τζοκερ|λαχειο|γιουναιτεντ|napoli owner|allegri|giannis helps heat|cruise past kings|football match|αελ και αποελ|σταδιο αλφαμεγα|ιωαννα τουνη|χιονισμενη φλωρινα|things to do on|christmas train|χριστουγεννιατικα χωρια|χριστουγεννιατικα δεντρα|χριστουγεννα χωρισ λαμπιονια|υπερπανσεληνο|σε ρυθμουσ χριστουγεννων|καιροσ:.*θερμοκρασι|dune 3|on this day:|δανειστικη βιβλιοθηκη|σε τροχια ζυγου|εκθεση στο γκαραζ|οχημα αναποδογυριστηκε|νεκρο νεογεννητο βρεφοσ|λαθροθηριασ στο δασοσ παφου|φορετων συσκευων|bus ride|εορταστικεσ αποδρασεισ.*ξενοδοχεια|χαιρεσαι τοσο πολυ για το παιδι του αλλου|χτυπησε την καμπανα η νεοφυτα|γατα με φυσικεσ|σουβλατζιδικο|σιλβεστερ σταλονε|γιγαντεσ στον φουρνο|αιθριοσ ο καιροσ|σκιτσο του νικου|το σκιτσο του)/i;
 const LIVE_EDITORIAL_WHITELIST_RE=/(χριστοδουλιδ|christodoulid|λετυμπιωτ|letymbiot|προεδροσ τησ δημοκρατιασ|προεδρου τησ δημοκρατιασ|κυβερνητικ.*εκπροσωπ|government spokesperson|κυβερνησ|government|υπουργ|minister|ministry|βουλη|parliament|βουλευτ|υπουργικο|δισυ|ακελ|δηκο|εδεκ|ελαμ|δηπα|αβερωφ|averof|μυλωνασ|οδυσσεα|προεδρικεσ|εκλογεσ|κυπριακ|cyprus problem|ολγκιν|holguin|ερχιουρμαν|erhurman|ταταρ|ουνφικυπ|unficyp|νεκρη ζωνη|οδοφραγμ|crossing point|κατεχομεν|τουρκι|turkey|φινταν|fidan|ακουγιου|akkuyu|πυρηνικ|nuclear|αμυν|defence|defense|εθνικη φρουρα|κομπο|kombos|ισραηλ|israel|ελλαδ|greece|γερουσι|senate|gateway act|ευρωπαϊκη ενωση|κομισιον|commission|σενγκεν|schengen|un security council|οηε|αοζ|νατο|nato|οικονομ|economy|προυπολογισμ|budget|φορολογ|tax|ακριβει|πληθωρισμ|inflation|κοστοσ ζωησ|living cost|13th salary|ποβεκ|povek|κεβε|οεβ|εβε λευκωσιασ|chamber of commerce|στεγασ|housing|ακινητ|ξεπουλαμε|αστεγοι|ενοικ|κατασκευαστικ|construction material|ενεργει|energy|ηλεκτρ|blackout|αηκ|φυσικ.*αερι|μπαταρι|συνταξ|pension|μισθ|wage|ατα|εργασι|απεργι|strike|συντεχνι|πεο|σεκ|πασυδυ|ποεδ|οελμεκ|πασυεκ|pasyek|τραπεζ|χρεοσ|λαϊκη|κουρεμεν|γεσυ|οκυπυ|νοσοκομ|βιοψι|παιδει|σχολικ.*λεωφορ|εκπαιδευτ|μιχαηλιδου|μεταφορ|τομ|αστυνομι|police|δικαιοσυν|εισαγγελε|διαφθορ|corruption|μεταναστ|ασυλ|αδειεσ διαμονησ|natura 2000|περιβαλλον|αφαλατωσ|νερο|επιστημον|τεπακ|ερατοσθενησ|χατζημιτσησ|τεχνητη νοημοσυνη|ai plan|citea|κυβερνοεπιθεσ|cyber|προυντζοσ|μακαριου|δημοσ λευκωσιασ|χρηματιστηρ|ευρωαγορεσ|μετοχικ|συγχωνευσεισ|γαλλια|γερμανια|ουκρανι|ρωσι|πολωνι|κριμαια|ινδια.*πακισταν|σαουδαραβ|διπλωματ|σερβια.*διαφθορ)/i;
 function isSafeLiveRow(r){
  if(!r||!r.title)return false;
@@ -999,6 +1000,7 @@ function isSafeLiveRow(r){
  const blob=norm((r.title||"")+" "+(r.summary||""));
  if(LIVE_AD_TXT_RE.test(blob)||LIVE_NOISE_RE.test(blob))return false;
  if(matchLiveToCurated(r))return true;
+ if(!(r.engagement&&r.engagement.evaluated===true))return false;
  return LIVE_EDITORIAL_WHITELIST_RE.test(blob);
 }
 function liveSocialProof(rows,el){
@@ -1033,11 +1035,28 @@ function fmtCyTime(iso){
   return new Intl.DateTimeFormat(S.lang==="el"?"el-GR":"en-GB",{timeZone:"Asia/Nicosia",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(d)+" (Ώρα Κύπρου)";
  }catch(e){return String(iso).slice(0,16)}
 }
+function cyTodayWindow(){
+ const now=new Date();
+ const cyDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Nicosia"}).format(now);
+ const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Nicosia",timeZoneName:"shortOffset"}).formatToParts(now);
+ const tz=(parts.find(function(p){return p.type==="timeZoneName"})||{value:"GMT+2"}).value;
+ const m=tz.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+ const off=m?(m[1]+String(m[2]).padStart(2,"0")+":"+(m[3]||"00")):"+02:00";
+ const startIso=new Date(cyDay+"T05:00:00"+off).toISOString();
+ const endIso=new Date(cyDay+"T21:00:00"+off).toISOString();
+ return{day:cyDay,startIso:startIso,endIso:endIso,startMs:Date.parse(startIso),endMs:Date.parse(endIso)};
+}
+function isInCyDayWindow(iso,win){
+ if(!iso)return false;
+ const ms=Date.parse(iso);
+ return !isNaN(ms)&&ms>=win.startMs&&ms<=win.endMs;
+}
 function refreshLiveFeed(){
  if(!AUTH.sb)return;
  const btn=document.getElementById("liveRefBtn");
  if(btn){btn.disabled=true;btn.textContent=S.lang==="el"?"Ανανέωση…":"Refreshing…"}
- AUTH.sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(400).then(function(r){
+ const win=cyTodayWindow();
+ AUTH.sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").gte("published_at",win.startIso).lte("published_at",win.endIso).order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(1000).then(function(r){
   if(!r.error&&r.data){
    LIVE_ROWS=r.data;
    CURATED_IDX=null;
@@ -1157,7 +1176,15 @@ function liveTokens(s){
 let CURATED_IDX=null;
 const TOPIC_BRIDGES=[
  {liveRe:/(ξεπουλαμε.*αστεγοι|τιμεσ των κατοικιων.*50[.,]9|προσιτη εμεινε για εμασ)/,curatedRe:/(ξεπουλαμε.*αστεγοι)/},
- {liveRe:/(καμμακιωτησ.*σχολικ.*λεωφορ|θεμα τυχησ.*καει.*λεωφορ|σχολικα λεωφορεια.*πυροσβεσησ)/,curatedRe:/(καμμακιωτησ.*σχολικα λεωφορεια)/},
+ {liveRe:/(καμμακιωτησ.*σχολικ.*λεωφορ|θεμα τυχησ.*καει.*λεωφορ|σχολικα λεωφορεια.*πυροσβεσησ|τεχνικα προβληματα.*τυπο λεωφορειων)/,curatedRe:/(καμμακιωτησ.*σχολικα λεωφορεια)/},
+ {liveRe:/(ααεκ|εξαρτησεων.*αλκοολ|αλκοολ.*κατω των 18|14χρον.*αλκοολ|αλκοολ.*14χρον|αλκοολ.*ανηλικ)/,curatedRe:/(συναγερμοσ ααεκ|αλκοολ.*ανηλικ)/},
+ {liveRe:/(αναμονεσ στο γεσυ|ελλειψεισ.*ειδικοτητ.*γεσυ|λιστεσ αναμονησ.*γεσυ)/,curatedRe:/(αναμονεσ στο γεσυ)/},
+ {liveRe:/(βορκασ.*αστυνομικ|επιθεση αστυνομικου σε δικηγορο)/,curatedRe:/(βορκασ.*αστυνομικ)/},
+ {liveRe:/(christmas villages.*450|χριστουγεννιατικα χωρια.*450|lefkara.*fikardou.*christmas)/,curatedRe:/(χριστουγεννιατικα χωρια.*450)/},
+ {liveRe:/(swarmly aero|naska industries.*swarmly)/,curatedRe:/(swarmly aero)/},
+ {liveRe:/(sexual harassment at work|σεξουαλικ.*παρενοχλ.*εργασι)/,curatedRe:/(σκληρη η πραγματικοτητα για τισ γυναικεσ)/},
+ {liveRe:/(east med act|eastern mediterranean gateway|κογκρεσο.*ενεργειακησ.*κυπρ|γερουσια.*gateway)/,curatedRe:/(eastern mediterranean gateway act)/},
+ {liveRe:/(ολγκιν.*ρεαλιστικη.*λυση|ολγκιν.*γιουσουφ κανλι|γιουσουφ κανλι.*ολγκιν)/,curatedRe:/(δηλωσεισ ολγκιν)/},
  {liveRe:/(ρωσικο πυρηνικο σχεδιο.*τουρκια|ακουγιου.*(καθυστερ|rosatom|μενει πισω)|akkuyu.*(delay|rosatom))/,curatedRe:/(ρωσικο πυρηνικο σχεδιο στην τουρκια)/},
  {liveRe:/(φινταν.*(οκτω χωρεσ|αμυντικη συνεργασια|ελλαδα.?κυπρο εκτοσ)|fidan.*(defence|eight countries))/,curatedRe:/(φινταν.*οκτω χωρεσ)/},
  {liveRe:/(πασυεκ.?πεο|pasyek.?peo|αυξησεισ μισθων εωσ 7[.,]4|wage increases up to 7[.,]4)/,curatedRe:/(πασυεκ.?πεο|αυξησεισ μισθων εωσ 7)/},
@@ -1297,6 +1324,35 @@ function synthDossierFromItem(it){
  if(it.evidence)a.push({h:"Τεκμηρίωση",p:it.evidence});
  if(!a.length)a.push({h:"Σύνοψη",p:it.summary||""});
  return{id:it.id,day:it._date||S.date,tier:it.tier||"N",outlet:it.outlet||"",page:it.page||"",topic:it.topic||"",target:it.target||"",title_el:it.title_el||"",title_en:it.title_en||it.title_el||"",summary:it.summary||"",analysis:a,charts:[],table:[],comms:it.comms_response||it.comm_support||"",soundbites:[],qa:[],sources:it.sources||[]};
+}
+function openCuratedDossierInPlace(item,origUrl,backLabel){
+ if(!item)return;
+ BRIEF_SAVED_Y=window.scrollY||window.pageYOffset||0;
+ BRIEF_PREV_TITLE=document.title;
+ const b=$("brief");
+ const el=S.lang==="el";
+ const bLbl=backLabel||(el?"← Επιστροφή στη Ζωντανή Ροή":"← Back to Live Feed");
+ const sUrl=safeUrl(origUrl||articleUrl(item)||"");
+ function showDos(dos){
+  Dossier.enter();b.hidden=false;
+  try{window.scrollTo(0,0)}catch(e){}
+  Dossier.render(b,dos,{lang:S.lang,backLabel:bLbl,onBack:closeLiveAnalysis,sourceUrl:sUrl,email:MY_EMAIL,onLang:function(l){S.lang=l}});
+ }
+ const cached=(window.DOSSIERS&&window.DOSSIERS[item.id])||null;
+ if(cached){showDos(cached);return}
+ if(AUTH.sb){
+  Dossier.enter();b.hidden=false;
+  b.innerHTML='<div class="loading">'+(el?"Φόρτωση φακέλου…":"Loading dossier…")+'</div>';
+  try{window.scrollTo(0,0)}catch(e){}
+  AUTH.sb.from("briefing_dossiers").select("dossier").eq("item_id",item.id).maybeSingle().then(function(res){
+   const d=(!res.error&&res.data&&res.data.dossier)?res.data.dossier:synthDossierFromItem(item);
+   if(!window.DOSSIERS)window.DOSSIERS={};
+   if(!res.error&&res.data&&res.data.dossier)window.DOSSIERS[item.id]=d;
+   showDos(d);
+  },function(){showDos(synthDossierFromItem(item))});
+  return;
+ }
+ showDos(synthDossierFromItem(item));
 }
 const LIVE_GROUP_KNOWN=[
  {key:"averof2028",label:"Επαφές Αβέρωφ Νεοφύτου για Προεδρικές 2028",re:/^(?=.*(αβερωφ|averof))(?=.*(επαφεσ|κομματ|προεδρικ|2028|πολιτικουσ αρχηγουσ|parties|contacts|συναντησεισ)).*$/},
@@ -1555,8 +1611,10 @@ function renderLive(u){
   }).join("")+(shown.length>lim?'<div class="kl-more"><button type="button" data-lmore="1">'+esc(el?"Περισσότερες ειδήσεις":"More news")+' ('+(shown.length-lim)+')</button></div>':"")+'</div>';
  }
  const ment=[["Κυβερνητικός Εκπρόσωπος","Κωνσταντίνος Λετυμπιώτης","@letymbiotis","@letymbiotis OR \"Κωνσταντίνος Λετυμπιώτης\" OR \"Κυβερνητικός Εκπρόσωπος\""],["Πρόεδρος της Δημοκρατίας","Νίκος Χριστοδουλίδης","@christodoulides","@Christodulides OR \"Νίκος Χριστοδουλίδης\" OR \"Πρόεδρος της Δημοκρατίας\""]];
- h+='</div><aside class="kl-side"><div class="kl-card kl-ment"><div class="kl-ment-h"><h3>'+esc(el?"Αναφορές":"Mentions")+'</h3><p>'+esc(el?"Σε τίτλους και περιγραφές":"In titles and descriptions")+'</p></div>'+
-  ment.map(function(m){const hits=safe.filter(function(r){const t=norm((r.title||"")+" "+(r.summary||""));return matchMentKey(t,m[2])});const ex=hits[0];
+ const cyWin=cyTodayWindow();
+ const daySafe=safe.filter(function(r){return isInCyDayWindow(r.published_at||r.fetched_at,cyWin)});
+ h+='</div><aside class="kl-side"><div class="kl-card kl-ment"><div class="kl-ment-h"><h3>'+esc(el?"Αναφορές":"Mentions")+'</h3><p>'+esc(el?"05:00 έως 21:00 · Ώρα Κύπρου":"05:00 to 21:00 · Cyprus time (cumulative)")+'</p></div>'+
+  ment.map(function(m){const seenM={};const hits=daySafe.filter(function(r){const t=norm((r.title||"")+" "+(r.summary||""));if(!matchMentKey(t,m[2]))return false;const k=liveNormUrl(r.url||"")||String(r.id);if(seenM[k])return false;seenM[k]=1;return true});const ex=hits[0];
    return '<article><div class="kl-ment-t"><div><p>'+esc(m[0])+'</p><h4>'+esc(m[1])+'</h4></div><span>'+hits.length+'</span></div>'+(ex?'<div class="kl-ment-ex"><button type="button" class="kl-tbtn" data-lopen="'+esc(ex.id)+'">'+esc(ex.title)+'</button><p>'+esc(ex.outlet)+' · '+esc(liveHM(ex.published_at||ex.fetched_at))+'</p></div>':"")+
     '<div class="kl-ment-a"><button type="button" data-lment="'+esc(m[2])+'">'+esc(el?"Δημοσιεύματα":"Posts")+'</button><a href="https://x.com/search?q='+encodeURIComponent("("+m[3]+")")+'&src=typed_query&f=live" target="_blank" rel="noopener noreferrer">'+esc(el?"Αναζήτηση στο X":"Search on X")+'</a></div></article>'}).join("")+'</div>'+
   '<div class="kl-card"><div class="kl-side-t"><span class="kl-ic">🏛</span><h3>'+esc(el?"Επίσημες ανακοινώσεις":"Official announcements")+'</h3></div><p class="kl-mut">'+esc(el?"Οι τελευταίες ανακοινώσεις του Γραφείου Τύπου και Πληροφοριών.":"Latest releases from the Press and Information Office.")+'</p><a class="kl-btn" href="https://www.pio.gov.cy/" target="_blank" rel="noopener noreferrer">'+esc(el?"Ιστοσελίδα ΓΤΠ":"PIO website")+'</a></div>'+
@@ -2122,7 +2180,7 @@ document.addEventListener("click",function(e){
  if(t.dataset.showirr){S.showIrr=!S.showIrr;if(S.tab==="trends"||S.tab==="live")S.tab="front";render();return}
  if(t.dataset.lclu!==undefined){S.liveClu=(S.liveClu===t.dataset.lclu?"":t.dataset.lclu);S.liveLim=25;render();return}
  if(t.dataset.lmore){S.liveLim=(S.liveLim||25)+25;render();return}
- if(t.dataset.lment){S.liveQ=t.dataset.lment;S.liveClu="";render();return}
+ if(t.dataset.lment){S.liveQ=t.dataset.lment;S.liveClu="";S.liveLim=100;render();return}
  if(t.dataset.lsrc){S.liveSrc=t.dataset.lsrc;S.liveLim=25;render();return}
  if(t.dataset.ltrend){S.liveTrend=!S.liveTrend;render();return}
  if(t.dataset.lstar!==undefined){S.liveStar=t.dataset.lstar;S.liveLim=25;render();return}
@@ -2222,7 +2280,7 @@ function load(session){if(started)return;started=true;show("loading");$("who").t
   sb.from("briefing_ratings").select("day_date,target_type,target_key,user_email,rating").then(function(x){return x},function(){return{data:[]}}),
   sb.from("briefing_overrides").select("id,day_date,story_id,override_sentiment,updated_by,updated_at").then(function(x){return x},function(){return{data:[]}}),
   sb.from("briefing_bookmarks").select("user_email,day_date,story_id,created_at").then(function(x){return x},function(){return{data:[]}}),
-  sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(150).then(function(x){return x},function(){return{data:[]}}),
+  (function(){var now=new Date(),cyDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Nicosia"}).format(now),ps=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Nicosia",timeZoneName:"shortOffset"}).formatToParts(now),tz=(ps.find(function(p){return p.type==="timeZoneName"})||{value:"GMT+2"}).value,m=tz.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/),off=m?(m[1]+String(m[2]).padStart(2,"0")+":"+(m[3]||"00")):"+02:00",sIso=new Date(cyDay+"T05:00:00"+off).toISOString(),eIso=new Date(cyDay+"T21:00:00"+off).toISOString();return sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").gte("published_at",sIso).lte("published_at",eIso).order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(1000).then(function(x){return x},function(){return{data:[]}})})(),
   sb.from("briefing_dossiers").select("item_id").then(function(x){return x},function(){return{data:[]}})
  ]).then(function(res){
   var r=res[0],rr=res[1]||{},ov=res[2]||{},bm=res[3]||{},lf=res[4]||{},ds=res[5]||{};
