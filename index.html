@@ -647,13 +647,24 @@ body.livemode .filters,body.livemode #chips{display:none!important}
 .fb-end-btns{display:flex;flex-wrap:wrap;gap:8px}
 .fb-end-btns button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .fb-end-btns button.pri{background:#0047AB;border-color:#0047AB;color:#fff}
+
+.wrap{padding-top:12px}
+header.mast{background:#f8fafc;color:#0b1d3a;border-top:1px solid #dfe5ee;border-bottom:0;box-shadow:none;margin-top:26px}
+header.mast .mast-in{padding:11px 24px;align-items:center;gap:8px 16px}
+header.mast .kicker{font-size:10px;letter-spacing:.1em;color:#0047ab;margin:0}
+header.mast h1{font-size:14.5px;font-weight:700;color:#0b1d3a;margin:1px 0 0;line-height:1.25}
+header.mast .sub{font-size:11.5px;color:#5c6e8a;margin:2px 0 0;line-height:1.35}
+header.mast .upd{font-size:11px;color:#7b8aa3;margin:2px 0 0}
+header.mast .home{font-size:12px;padding:4px 10px;border-radius:7px}
+header.mast .sess{gap:8px}
+header.mast .sess .who{font-size:11.5px;color:#475569}
+header.mast .sess .out{font-size:12px;padding:4px 10px;border-radius:7px}
+header.mast .lang button{font-size:11.5px;padding:4px 9px}
+#foot{padding:8px 24px 22px;background:#f8fafc}
+@media(max-width:640px){.wrap{padding-top:8px}header.mast .mast-in{padding:10px 14px}}
 </style>
 </head>
 <body>
-<header class="mast"><div class="mast-in">
-<div><div class="kicker" id="kicker"></div><h1 id="h1"></h1><p class="sub" id="sub"></p><div class="upd" id="upd"></div></div>
-<button type="button" class="home" id="homeBtn">Αρχική σελίδα</button><div class="sess"><span class="who" id="who" hidden></span><button class="out" id="signout" hidden></button><div class="lang"><button data-l="el" class="on">EL</button><button data-l="en">EN</button></div></div>
-</div></header>
 <main class="login" id="login" hidden><div class="lcard">
 <h2 id="lH"></h2><p class="mut" id="lP"></p>
 <div id="stepE"><label for="em" id="lE"></label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="name@presidency.gov.cy"><button class="go" id="send"></button></div>
@@ -679,6 +690,10 @@ body.livemode .filters,body.livemode #chips{display:none!important}
 </main>
 </div>
 <main id="brief" hidden></main>
+<header class="mast"><div class="mast-in">
+<div><div class="kicker" id="kicker"></div><h1 id="h1"></h1><p class="sub" id="sub"></p><div class="upd" id="upd"></div></div>
+<button type="button" class="home" id="homeBtn">Αρχική σελίδα</button><div class="sess"><span class="who" id="who" hidden></span><button class="out" id="signout" hidden></button><div class="lang"><button data-l="el" class="on">EL</button><button data-l="en">EN</button></div></div>
+</div></header>
 <footer id="foot" hidden></footer>
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true"></aside>
