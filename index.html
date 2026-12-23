@@ -523,6 +523,17 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.sharepop,.ddoc,.fb{font-fam
 .scstars .scbtn{width:26px;height:28px;border:0;background:transparent;padding:1px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
 .scstars .scbtn svg{width:21px;height:21px;display:block;fill:#fff;stroke:#b8c2d1;stroke-width:1.6;stroke-linejoin:round;transition:fill .12s,stroke .12s,transform .12s}
 .scstars .scbtn:hover svg{transform:scale(1.1)}
+.scstars.livestars{border:1px solid #cbd5e1;border-radius:999px;padding:0 8px 0 3px;background:#fff;flex-wrap:nowrap;gap:0;max-width:100%}
+.scstars.livestars:hover{border-color:#0047AB;box-shadow:0 0 0 2px rgba(0,71,171,.12)}
+.scstars.livestars .scbtn{width:22px;height:24px}
+.scstars.livestars .scbtn svg{width:17px;height:17px}
+.scstars.livestars .scbtn:hover{background:#eef4ff}
+.scstars.livestars .sn{font-size:.74rem;font-weight:700;margin-left:4px;white-space:nowrap;color:#334155}
+.scstars.livestars.s1 .sn{color:#991b1b}.scstars.livestars.s2 .sn{color:#b45309}.scstars.livestars.s4 .sn,.scstars.livestars.s5 .sn{color:#166534}
+.scstars.livestars .ov-tag{margin-left:6px;white-space:nowrap}
+.br-rate{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.br-rlbl{font-size:.8rem;font-weight:700;color:#0047AB}
+@media(max-width:480px){.scstars.livestars .scbtn{width:20px;height:22px}.scstars.livestars .scbtn svg{width:16px;height:16px}.scstars.livestars{flex-wrap:wrap}}
 .scstars .scbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 .scstars.s1 .scbtn.fill svg{fill:#b91c1c;stroke:#b91c1c}
 .scstars.s2 .scbtn.fill svg{fill:#ea580c;stroke:#ea580c}
@@ -940,7 +951,44 @@ function scoreStars(i){
  return '<span class="scstars s'+n+'" data-scwrap="1" role="radiogroup" aria-label="'+esc((el?"Βαθμολογία: ":"Score: ")+STAR_TIP[S.lang][n])+'" title="'+esc(STAR_TIP[S.lang][n])+'">'+btns+'<span class="sn">'+n+'/5</span>'+ov+'</span>';
 }
 function overrideHtml(i){return ""}
+function starCtl(day,id,n,ov,withLbl){
+ const el=S.lang==="el";
+ const ovh=ov?'<span class="ov-tag" title="'+esc(el?"Τροποποιήθηκε από την ομάδα":"Modified by team")+'">'+esc(el?"Τροποποιήθηκε από την ομάδα":"Team override")+'</span>':"";
+ const btns=[1,2,3,4,5].map(function(v){
+  return '<button type="button" class="scbtn'+(v<=n?" fill":"")+'" data-score-day="'+esc(day)+'" data-score-id="'+esc(id)+'" data-score-val="'+v+'" role="radio" aria-checked="'+(v===n?"true":"false")+'" aria-label="'+esc(STAR_TIP[S.lang][v])+'" title="'+esc(STAR_TIP[S.lang][v])+'">'+STAR_SVG+'</button>';
+ }).join("");
+ return '<span class="scstars livestars s'+n+'" data-scwrap="1" role="radiogroup" aria-label="'+esc((el?"Βαθμολόγηση: ":"Rating: ")+STAR_TIP[S.lang][n])+'" title="'+esc((el?"Πατήστε για βαθμολόγηση: ":"Click to rate: ")+STAR_TIP[S.lang][n])+'">'+btns+'<span class="sn">'+n+'/5 · '+esc(liveStarShortLabel(n,el))+'</span>'+ovh+'</span>';
+}
+function liveGroupStars(g){
+ if(g.matched)return starCtl(g.matched._date,g.matched.id,starScore(g.matched),isOverridden(g.matched));
+ return starCtl(g.liveDay,"live:"+g.id,g.stars,g.liveOv);
+}
+let BRIEF_CUR=null;
+function saveLiveScore(day,id,stars){
+ if(!CODE_OF_STAR[stars]||!day)return;
+ const k=oKey(day,id);
+ if(stars===3){
+  delete OSTORE[k];
+  if(AUTH.sb&&MY_EMAIL){AUTH.sb.from("briefing_overrides").delete().eq("id",k).then(function(r){if(r.error)console.warn("override delete err",r.error)})}
+ }else{
+  const sent=STAR_STORE[stars],now=new Date().toISOString();
+  OSTORE[k]={sentiment:sent,code:CODE_OF_STAR[stars],by:MY_EMAIL||"local@user",at:now};
+  if(AUTH.sb&&MY_EMAIL){AUTH.sb.from("briefing_overrides").upsert({id:k,day_date:day,story_id:id,override_sentiment:sent,updated_by:MY_EMAIL,updated_at:now},{onConflict:"id"}).then(function(r){if(r.error)console.warn("override upsert err",r.error)})}
+ }
+ render();
+ refreshBriefStars();
+}
+function refreshBriefStars(){
+ const b=$("brief");
+ if(!BRIEF_CUR||!b||b.hidden)return;
+ const gk=BRIEF_CUR.group&&BRIEF_CUR.group.id;
+ const g=gk?LAST_LIVE_GROUPS.find(function(x){return x.id===gk}):null;
+ const y=window.scrollY||0;
+ renderBriefAnalysis(BRIEF_CUR.row,g||BRIEF_CUR.group,S.lang);
+ try{window.scrollTo(0,y)}catch(e){}
+}
 function saveScore(day,id,stars){
+ if(String(id).indexOf("live:")===0){saveLiveScore(day,id,stars);return}
  const it=all.find(function(x){return x.id===id&&x._date===day})||all.find(function(x){return x.id===id});
  if(!it||!CODE_OF_STAR[stars])return;
  const k=oKey(day,id);
@@ -1658,7 +1706,8 @@ function groupLiveStories(rows){
   const coverage=dedup.filter(function(x){return x!==lead});
   const latestIso=g.rows.reduce(function(mx,x){const v=String(x.published_at||x.fetched_at||"");return v>mx?v:mx},"");
   // Every group is evaluated on 1..5 stars: curated dossier uses starScore(matched) (respecting overrides); non-curated neutral items are 3★
-  const stars=g.matched?starScore(g.matched):3;
+  const liveDay=liveDayKey(latestIso);const lov=g.matched?null:OSTORE[oKey(liveDay,"live:"+g.key)];
+  const stars=g.matched?starScore(g.matched):(lov?tierStars(lov.code):3);
   const topic=(g.matched&&g.matched.topic)||g.label||(lead.theme&&lead.theme!=="Πολιτικές εξελίξεις"?lead.theme:"Γενική επικαιρότητα");
   return{
    id:g.key,
@@ -1668,6 +1717,8 @@ function groupLiveStories(rows){
    count:dedup.length,
    matched:g.matched,
    stars:stars,
+   liveDay:liveDay,
+   liveOv:!!lov,
    topic:topic,
    latestIso:latestIso
   };
@@ -1708,6 +1759,7 @@ function cleanSnippet(text,maxLen){
  return /[.!?;…]$/.test(out)?out:(out+"...");
 }
 function renderBriefAnalysis(row,group,lang){
+ BRIEF_CUR={row:row,group:group};
  const el=lang!=="en";
  const b=$("brief");
  const url=safeUrl(row.url);
@@ -1729,7 +1781,7 @@ function renderBriefAnalysis(row,group,lang){
  document.title=row.title+" | "+(el?"Σύντομη Ανάλυση":"Brief Analysis");
  b.innerHTML='<div class="br-wrap"><div class="br-bar"><button type="button" class="br-back" data-brclose="1">'+esc(backLbl)+'</button><div class="br-act">'+(url!=="#"?'<a class="br-btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Αρχικό δημοσίευμα ↗":"Original article ↗")+'</a>':"")+'</div></div>'+
   '<div class="br-card">'+
-  '<div class="br-top"><span class="kl-sbadge s3">'+starGlyph(3)+' 3/5 · '+esc(el?"Ουδέτερο":"Neutral")+'</span><span class="br-out">'+esc(row.outlet||"")+(srcLbl?" · "+esc(srcLbl):"")+(dtTxt?" · "+esc(dtTxt):"")+'</span></div>'+
+  '<div class="br-top"><span class="br-rate"><span class="br-rlbl">'+esc(el?"Βαθμολόγηση:":"Rating:")+'</span>'+(group?liveGroupStars(group):starCtl(liveDayKey(row.published_at||row.fetched_at),"live:fr:"+row.id,3,false))+'</span><span class="br-out">'+esc(row.outlet||"")+(srcLbl?" · "+esc(srcLbl):"")+(dtTxt?" · "+esc(dtTxt):"")+'</span></div>'+
   '<h1 class="br-h1">'+esc(row.title||"")+'</h1>'+
   (row.summary?'<p class="br-lead">'+esc(cleanSnippet(row.summary))+'</p>':"")+
   '<div class="br-note"><h4>'+esc(el?"Σύντομη Εκτίμηση για την Κύπρο":"Brief Cyprus Impact Note")+'</h4><p>'+esc(el?noteEl:noteEn)+'</p></div>'+
@@ -1830,7 +1882,7 @@ function renderLive(u){
    const dk=liveDayKey(iso);
    const sd=resolveSocialMetrics(g.matched,g.allRows);
    const mkdHtml=mkdBtnHtml("live:"+g.id,cleanLead(r.title),sd,el);
-   const starHtml='<span class="kl-sbadge s'+g.stars+'" title="'+esc(STAR_TIP[S.lang][g.stars])+'">'+starGlyph(g.stars)+' '+g.stars+'/5 · '+esc(liveStarShortLabel(g.stars,el))+'</span>';
+   const starHtml=liveGroupStars(g);
    const cntHtml=g.count>1?'<span class="kl-gcnt">'+g.count+' '+esc(el?"μέσα":"outlets")+'</span>':"";
    const covHtml=g.coverage.length?('<div class="kl-gsources" aria-label="'+esc(el?"Άλλα ΜΜΕ που καλύπτουν το θέμα":"Other outlets covering this story")+'"><span class="kl-gsources-lbl">'+esc(el?"Επίσης:":"Also:")+'</span>'+g.coverage.map(function(c){return '<a href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener noreferrer" title="'+esc(c.outlet+": "+c.title)+'">'+esc(c.outlet)+'</a>'}).join("")+'</div>'):"";
    const trendProof=(function(){
