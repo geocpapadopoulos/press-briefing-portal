@@ -631,6 +631,10 @@ body.flipmode .dayhead.ke,body.flipmode .filters{display:none!important}
 @media(max-width:900px){.kl-layout{grid-template-columns:1fr;gap:17px}}
 @media(max-width:560px){.kl-row{grid-template-columns:43px minmax(0,1fr);gap:9px;padding:13px 10px}.kl-row h3{font-size:1rem}.kl-time{font-size:.81rem}.kl-fbar{grid-template-columns:minmax(0,1fr) minmax(110px,37%)}.kl-topics button{padding:.37rem .56rem}.kl-stats{gap:8px 12px;font-size:13px}.kl-upd{margin-left:0}.kl-hot-h{padding:10px 12px 0}.kl-bubbles-wrap{padding:4px 8px 8px}}
 body.livemode .filters,body.livemode #chips{display:none!important}
+.kl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.br-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tab-bm{display:inline-flex;align-items:center;gap:5px}.tab-bm svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex:none}.bmcnt{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#0047ab;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:1.5}.tab.on .bmcnt{background:#fff;color:#0047ab}
+@media(max-width:560px){#tabs{display:flex!important;flex-wrap:wrap;gap:4px}#tabs .tab{flex:1 1 auto;white-space:nowrap;padding:7px 8px;font-size:12.5px;text-align:center;justify-content:center}#tabs .tab-bm svg{display:none}}
+.bm-wrap .kl-title{padding:14px 4px}.bm-empty{text-align:center;padding:30px 16px}.bm-empty p{margin:8px 0 14px;color:#64748b}.bm-back{border:1px solid #0047ab;background:#0047ab;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}.bm-note{font-size:12px!important;color:#94a3b8!important}.bm-old{font-weight:650}
 .kl-row p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 .kl-tbtn{background:none;border:0;padding:0;margin:0;text-align:left;font:inherit;color:var(--kl-ink);cursor:pointer;overflow-wrap:anywhere;display:inline}
@@ -1009,10 +1013,23 @@ function bookmarkBtn(i){
  const lbl=el?(on?"Αποθηκευμένο":"Αποθήκευση"):(on?"Saved":"Bookmark");
  return '<button type="button" class="bmbtn'+(on?" on":"")+'" data-bm-day="'+esc(i._date)+'" data-bm-id="'+esc(i.id)+'" aria-pressed="'+(on?"true":"false")+'" aria-label="'+esc(lbl)+'" title="'+esc(lbl)+'">'+BM_SVG+'<span>'+esc(lbl)+'</span></button>';
 }
+function bmBtnKey(day,id){return bookmarkBtn({_date:day,id:id})}
+const BM_LIVE_LS="pbp_bm_live_meta";
+function bmLiveCache(){try{return JSON.parse(localStorage.getItem(BM_LIVE_LS)||"{}")||{}}catch(e){return {}}}
+function bmLiveCacheSet(k,v){try{const c=bmLiveCache();if(v)c[k]=v;else delete c[k];localStorage.setItem(BM_LIVE_LS,JSON.stringify(c))}catch(e){}}
+function liveGroupsNow(){try{const safe=LIVE_ROWS.filter(isSafeLiveRow).slice().sort(function(a,b){return String(b.published_at||b.fetched_at||"").localeCompare(String(a.published_at||a.fetched_at||""))});return groupLiveStories(safe)}catch(e){return LAST_LIVE_GROUPS||[]}}
+function findLiveGroup(gid){const f=function(g){return String(g.id)===String(gid)};return (LAST_LIVE_GROUPS||[]).find(f)||liveGroupsNow().find(f)||null}
+function liveBmBtn(g){return g.matched?bookmarkBtn(g.matched):bmBtnKey(g.liveDay,"live:"+g.id)}
+function liveShareBtn(g,iconOnly){return g.matched?shareBtn("story",g.matched.id,g.matched._date,iconOnly):shareBtn("live",String(g.id),g.liveDay,iconOnly)}
 function toggleBookmark(day,id){
  const k=oKey(day,id),was=!!BSTORE[k];
  if(was)delete BSTORE[k]; else BSTORE[k]=true;
+ if(String(id).indexOf("live:")===0){
+  if(was)bmLiveCacheSet(k,null);
+  else{const g=findLiveGroup(String(id).slice(5));if(g){const r=g.lead;bmLiveCacheSet(k,{title:cleanLead(r.title||""),outlet:r.outlet||"",url:safeUrl(r.url),summary:r.summary?cleanLead(cleanSnippet(r.summary)).slice(0,400):"",iso:g.latestIso||r.published_at||r.fetched_at||"",topic:g.topic||"",stars:g.stars,rowId:r.id})}}
+ }
  render();
+ try{const bx=$("brief");if(bx&&!bx.hidden&&BRIEF_CUR)renderBriefAnalysis(BRIEF_CUR.row,BRIEF_CUR.group,S.lang)}catch(e){}
  if(S.openId===id)openItem(id,true);
  if(AUTH.sb&&MY_EMAIL){
   if(was){AUTH.sb.from("briefing_bookmarks").delete().match({user_email:MY_EMAIL,day_date:day,story_id:id}).then(function(r){if(r.error)console.warn("bm del err",r.error)})}
@@ -1779,7 +1796,7 @@ function renderBriefAnalysis(row,group,lang){
  }
  const covHtml=(group&&group.coverage&&group.coverage.length)?('<div class="kl-gsources" style="margin-top:14px"><span class="kl-gsources-lbl">'+esc(el?"Άλλα ΜΜΕ που καλύπτουν το θέμα:":"Other outlets covering this story:")+'</span>'+group.coverage.map(function(c){return '<a href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener noreferrer" title="'+esc(c.outlet+": "+c.title)+'">'+esc(c.outlet)+'</a>'}).join("")+'</div>'):"";
  document.title=row.title+" | "+(el?"Σύντομη Ανάλυση":"Brief Analysis");
- b.innerHTML='<div class="br-wrap"><div class="br-bar"><button type="button" class="br-back" data-brclose="1">'+esc(backLbl)+'</button><div class="br-act">'+(url!=="#"?'<a class="br-btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Αρχικό δημοσίευμα ↗":"Original article ↗")+'</a>':"")+'</div></div>'+
+ b.innerHTML='<div class="br-wrap"><div class="br-bar"><button type="button" class="br-back" data-brclose="1">'+esc(backLbl)+'</button><div class="br-act">'+(group?liveBmBtn(group)+liveShareBtn(group,false):"")+(url!=="#"?'<a class="br-btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Αρχικό δημοσίευμα ↗":"Original article ↗")+'</a>':"")+'</div></div>'+
   '<div class="br-card">'+
   '<div class="br-top"><span class="br-rate"><span class="br-rlbl">'+esc(el?"Βαθμολόγηση:":"Rating:")+'</span>'+(group?liveGroupStars(group):starCtl(liveDayKey(row.published_at||row.fetched_at),"live:fr:"+row.id,3,false))+'</span><span class="br-out">'+esc(row.outlet||"")+(srcLbl?" · "+esc(srcLbl):"")+(dtTxt?" · "+esc(dtTxt):"")+'</span></div>'+
   '<h1 class="br-h1">'+esc(row.title||"")+'</h1>'+
@@ -1804,6 +1821,49 @@ function openLiveAnalysis(rowId){
  Dossier.enter();b.hidden=false;
  try{window.scrollTo(0,0)}catch(e){}
  renderBriefAnalysis(row,group||null,S.lang);
+}
+function renderBookmarks(u){
+ const el=S.lang==="el";const cache=bmLiveCache();const groups=liveGroupsNow();
+ const cards=Object.keys(BSTORE).map(function(k){
+  const ix=k.indexOf("::");const day=k.slice(0,ix),id=k.slice(ix+2);
+  if(id.indexOf("live:")===0){
+   const gid=id.slice(5);const g=groups.find(function(x){return String(x.id)===gid});
+   if(g){const r=g.lead;return {k:k,day:day,id:id,iso:g.latestIso||r.published_at||r.fetched_at||day,g:g}}
+   const c=cache[k];return {k:k,day:day,id:id,iso:(c&&c.iso)||day,c:c||null};
+  }
+  const i=all.find(function(x){return x._date===day&&x.id===id});
+  return {k:k,day:day,id:id,iso:(i&&(i.published_at||i.time&&(day+"T"+i.time)))||day+"T00:00",i:i||null};
+ }).sort(function(a,b){return String(b.iso).localeCompare(String(a.iso))});
+ let h='<section class="live-wrap ke-live bm-wrap"><div class="kl-title"><h2>'+esc(el?"Αποθηκευμένα άρθρα":"Bookmarked articles")+'</h2><p>'+esc(el?("Σύνολο: "+cards.length+". Από Ζωντανή Ροή και Ανάλυση Τύπου, νεότερα πρώτα."):("Total: "+cards.length+". From Live Feed and Press Analysis, newest first."))+'</p></div>';
+ if(!cards.length){return h+'<div class="kl-panel kl-empty bm-empty"><b>'+esc(el?"Δεν έχετε αποθηκεύσει ακόμη άρθρα.":"No bookmarked articles yet.")+'</b><p>'+esc(el?"Πατήστε «Αποθήκευση» σε οποιοδήποτε άρθρο για να εμφανιστεί εδώ.":"Tap Bookmark on any article to see it here.")+'</p><button type="button" class="bm-back" data-t="live">'+esc(el?"Επιστροφή στη Ζωντανή Ροή":"Back to Live Feed")+'</button></div></section>'}
+ function dt(iso){try{const f=fmtCyTime(iso);if(f)return f}catch(e){}return String(iso||"").slice(0,10)}
+ h+='<div class="kl-panel">'+cards.map(function(c){
+  let meta="",head="",snip="",acts="",stars="",mk="";
+  if(c.g){const g=c.g,r=g.lead,url=safeUrl(r.url);
+   stars=liveGroupStars(g);mk=mkdBtnHtml("live:"+g.id,cleanLead(r.title),resolveSocialMetrics(g.matched,g.allRows),el);
+   meta='<span class="kl-pub">'+esc(r.outlet||"")+'</span><span aria-hidden="true">·</span><span>'+esc(dt(c.iso))+'</span>'+(g.topic?'<span aria-hidden="true">·</span><span>'+esc(g.topic)+'</span>':"");
+   head='<button type="button" class="kl-tbtn" data-lopen="'+esc(r.id)+'">'+esc(cleanLead(r.title))+'</button>';
+   if(r.summary&&url!=="#")snip='<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(cleanLead(cleanSnippet(r.summary)))+'</a>';
+   else if(url!=="#")snip='<a class="kl-snip kl-snip-fb" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Άνοιγμα αρχικού δημοσιεύματος":"Open original article")+'</a>';
+   acts=bmBtnKey(c.day,c.id)+shareBtn("live",String(g.id),c.day,false);
+  }else if(c.i){const i=c.i,url=articleUrl(i);
+   stars=scoreStars(i);
+   meta='<span class="kl-pub">'+esc(i.outlet||i.source||"")+'</span><span aria-hidden="true">·</span><span>'+esc(c.day.slice(8,10)+"."+c.day.slice(5,7)+"."+c.day.slice(0,4))+'</span>'+(i.topic?'<span aria-hidden="true">·</span><span>'+esc(i.topic)+'</span>':"");
+   head='<button type="button" class="kl-tbtn" data-id="'+esc(i.id)+'">'+esc(title(i))+'</button>';
+   const sm=i.summary||i.snippet||"";
+   if(sm)snip=url?'<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(cleanLead(cleanSnippet(sm)))+'</a>':'<p>'+esc(cleanLead(cleanSnippet(sm)))+'</p>';
+   acts=bookmarkBtn(i)+shareBtn("story",i.id,i._date,false);
+  }else{const m=c.c,gid=c.id.slice(5);
+   const url=m&&m.url&&/^https:\/\//.test(m.url)?m.url:"";
+   stars=m&&m.stars?starBadgeN(m.stars):"";
+   meta='<span class="kl-pub">'+esc((m&&m.outlet)||(el?"Ζωντανή Ροή":"Live Feed"))+'</span><span aria-hidden="true">·</span><span>'+esc(m&&m.iso?dt(m.iso):c.day)+'</span>'+(m&&m.topic?'<span aria-hidden="true">·</span><span>'+esc(m.topic)+'</span>':"");
+   head='<span class="bm-old">'+esc((m&&m.title)||((el?"Αποθηκευμένη είδηση ":"Saved story ")+c.day))+'</span>';
+   snip=(url?'<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc((m&&m.summary)||(el?"Άνοιγμα αρχικού δημοσιεύματος":"Open original article"))+'</a>':"")+'<p class="bm-note">'+esc(el?"Η είδηση δεν βρίσκεται πλέον στην τρέχουσα Ζωντανή Ροή.":"This story is no longer in the current Live Feed.")+'</p>';
+   acts=bmBtnKey(c.day,c.id)+(m?shareBtn("live",gid,c.day,false):"");
+  }
+  return '<article class="kl-row bm-row"><div class="kl-time"><time>'+esc(String(c.iso).length>10&&!/T00:00/.test(c.iso)?liveHM(c.iso):"")+'</time><small>'+esc(c.day.slice(8,10)+"."+c.day.slice(5,7))+'</small></div><div class="kl-body"><div class="kl-meta">'+meta+stars+mk+'</div><h3>'+head+'</h3>'+snip+'<div class="kl-acts">'+acts+'</div></div></article>';
+ }).join("")+'</div></section>';
+ return h;
 }
 function renderLive(u){
  const el=S.lang==="el";
@@ -1896,7 +1956,7 @@ function renderLive(u){
    const trendHtml=trendProof?('<div class="live-eng"><span class="soc-hot">'+esc(el?"Δημοφιλές στα ΜΚΔ":"Trending")+'</span><span class="kl-sproof">'+esc(trendProof)+'</span></div>'):"";
    return '<article class="kl-row"><div class="kl-time"><time datetime="'+esc(iso||"")+'">'+esc(liveHM(iso))+'</time>'+(dk&&dk!==today?'<small>'+esc(dk.slice(8,10)+"."+dk.slice(5,7))+'</small>':"")+'</div><div class="kl-body"><div class="kl-meta"><span class="kl-pub">'+esc(r.outlet)+'</span>'+(g.topic?'<span aria-hidden="true">·</span><span>'+esc(g.topic)+'</span>':"")+(k!=="cyprus"?'<span class="lsrc '+k+'">'+esc(k==="facebook"?fbLbl(g.allRows):kindLbl[k])+'</span>':"")+starHtml+cntHtml+mkdHtml+'</div>'+
     '<h3><button type="button" class="kl-tbtn" data-lopen="'+esc(r.id)+'">'+esc(cleanLead(r.title))+'</button></h3>'+
-    (r.summary?(url!=="#"?'<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(cleanLead(cleanSnippet(r.summary)))+'</a>':'<p>'+esc(cleanLead(cleanSnippet(r.summary)))+'</p>'):(url!=="#"?'<a class="kl-snip kl-snip-fb" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Άνοιγμα αρχικού δημοσιεύματος ↗":"Open original article ↗")+'</a>':""))+covHtml+trendHtml+'</div></article>';
+    (r.summary?(url!=="#"?'<a class="kl-snip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(cleanLead(cleanSnippet(r.summary)))+'</a>':'<p>'+esc(cleanLead(cleanSnippet(r.summary)))+'</p>'):(url!=="#"?'<a class="kl-snip kl-snip-fb" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(el?"Άνοιγμα αρχικού δημοσιεύματος ↗":"Open original article ↗")+'</a>':""))+covHtml+trendHtml+'<div class="kl-acts">'+liveBmBtn(g)+liveShareBtn(g,false)+'</div></div></article>';
   }).join("")+(shown.length>lim?'<div class="kl-more"><button type="button" data-lmore="1">'+esc(el?"Περισσότερες ειδήσεις":"More news")+' ('+(shown.length-lim)+')</button></div>':"")+'</div>';
  }
  const ment=[["Κυβερνητικός Εκπρόσωπος","Κωνσταντίνος Λετυμπιώτης","@letymbiotis","@letymbiotis OR \"Κωνσταντίνος Λετυμπιώτης\" OR \"Κυβερνητικός Εκπρόσωπος\""],["Πρόεδρος της Δημοκρατίας","Νίκος Χριστοδουλίδης","@christodoulides","@Christodulides OR \"Νίκος Χριστοδουλίδης\" OR \"Πρόεδρος της Δημοκρατίας\""]];
@@ -2291,7 +2351,7 @@ function fbPlayTurn(){
  FB_BUSY=true;
  setTimeout(function(){leaves.forEach(function(l){if(l.parentNode)l.parentNode.removeChild(l)});FB_BUSY=false},500);
 }
-function render(){const u=U[S.lang];document.documentElement.lang=S.lang;document.body.classList.toggle("flipmode",S.tab==="flip");document.body.classList.toggle("livemode",S.tab==="live");
+function render(){const u=U[S.lang];document.documentElement.lang=S.lang;document.body.classList.toggle("flipmode",S.tab==="flip");document.body.classList.toggle("livemode",S.tab==="live"||S.tab==="bm");
  $("kicker").textContent=u.kicker;$("h1").textContent=u.h1;$("sub").textContent=u.sub;$("upd").textContent=u.upd+fmt(DATA.generated);
  $("calBtnT").textContent=S.lang==="el"?"Ημερολόγιο":"Calendar";$("balBtnT").textContent=S.lang==="el"?"Ισοζύγιο":"Balance";$("calBtnD").textContent=S.allDays?"":("· "+short(S.date));$("calBtn").className="toolbtn"+(S.panel==="cal"?" on":"");$("balBtn").className="toolbtn"+(S.panel==="bal"?" on":"");$("calBtn").setAttribute("aria-expanded",S.panel==="cal"?"true":"false");$("balBtn").setAttribute("aria-expanded",S.panel==="bal"?"true":"false");$("calPop").hidden=S.panel!=="cal";$("balPop").hidden=S.panel!=="bal";
  $("calT").textContent=u.cal;$("allBtn").textContent=u.all;$("allBtn").className="btn full"+(S.allDays?" on":"");$("balT").textContent=u.bal;
@@ -2299,7 +2359,7 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;documen
  opts($("fTopic"),u.topic,"topic");opts($("fOutlet"),u.outlet,"outlet");opts($("fTarget"),u.target,"target");
  document.querySelectorAll(".lang button").forEach(function(b){b.className=b.dataset.l===S.lang?"on":""});
  const negN=all.filter(function(i){return !isIrr(i)&&isNeg(i)}).length;
- $("tabs").innerHTML=[["live",u.live],["front",u.front],["flip",u.flip],["reb",u.reb+" ("+negN+")"],["trends",u.trends]].map(function(t){return '<button class="tab'+(S.tab===t[0]?" on":"")+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'}).join("");
+ $("tabs").innerHTML=[["live",u.live],["front",u.front],["flip",u.flip],["reb",u.reb+" ("+negN+")"],["trends",u.trends],["bm",S.lang==="el"?"Αποθηκευμένα":"BOOKMARKS"]].map(function(t){return '<button class="tab'+(S.tab===t[0]?" on":"")+(t[0]==="bm"?" tab-bm":"")+'" data-t="'+t[0]+'">'+(t[0]==="bm"?BM_SVG:"")+esc(t[1])+(t[0]==="bm"?'<span class="bmcnt">'+Object.keys(BSTORE).length+'</span>':"")+'</button>'}).join("");
  let h=u.dow.map(function(d){return '<div class="dow">'+d+'</div>'}).join("");const first=(new Date("2026-12-01T12:00:00").getDay()+6)%7;
  for(let k=0;k<first;k++)h+="<div></div>";
  for(let dd=1;dd<=31;dd++){const ds="2026-12-"+(dd<10?"0":"")+dd;const day=days.find(function(x){return x.date===ds});
@@ -2338,6 +2398,7 @@ function render(){const u=U[S.lang];document.documentElement.lang=S.lang;documen
   else if(S.flipScroll){S.flipScroll=false;const fb=v.querySelector(".fb");if(fb&&fb.getBoundingClientRect().top<0){const top=fb.getBoundingClientRect().top+window.pageYOffset-8;window.scrollTo(0,Math.max(0,top))}}
  }
  else if(S.tab==="live"){v.innerHTML=renderLive(u)}
+ else if(S.tab==="bm"){v.innerHTML=renderBookmarks(u)}
  else if(S.tab==="reb"){const ng=sorted(list).filter(isNeg);
   if(!ng.length){v.innerHTML=emptyHtml(true);return}
   v.innerHTML='<div class="cards">'+ng.map(function(i){return '<div class="card" data-id="'+esc(i.id)+'" style="border-left-color:'+tierCol(effTier(i))+'">'+scoreStars(i)+' <span class="mut">· '+esc(i.outlet)+', '+pg(i,u)+' · '+short(i._date)+'</span><h4>'+esc(title(i))+'</h4>'+(i.rebuttal?'<div class="rh"><b>'+esc(u.rebut)+'</b>'+'<a class="more" href="?brief='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">'+esc(u.more)+' ↗</a>'+'</div>':'')+'<p>'+esc(i.rebuttal||i.summary)+'</p>'+(i.comms_response?'<div class="cr"><b>'+esc(u.comms)+'</b><p>'+esc(i.comms_response)+'</p></div>':'')+(i.evidence?'<div class="rh"><b>'+esc(u.evid)+'</b></div><p>'+esc(i.evidence)+'</p>':'')+(i.comm_support?'<div class="cr"><b>'+esc(u.csup)+'</b><p>'+esc(i.comm_support)+'</p></div>':'')+'</div>'}).join("")+'</div>'}
@@ -2387,6 +2448,19 @@ function sharePayload(btn,mode){
   const text=an?(base+"\n\n"+an):base;
   const copy=m==="full"?text:(url||t);
   return {kind:kind,mode:m,title:t,url:url,text:text,copy:copy,preview:an?clipTxt(an,120):"",note:url?"":(el?"Έντυπο δημοσίευμα χωρίς δημόσιο σύνδεσμο άρθρου. Κοινοποιείται ο τίτλος.":"Print item without a public article link. The headline is shared.")};
+ }
+ if(kind==="live"){
+  const g=findLiveGroup(key);const c=bmLiveCache()[oKey(btn.dataset.shareDay||"","live:"+key)]||{};
+  const r=g?g.lead:null;
+  const t=cleanLead((r&&r.title)||c.title||"")||(el?"Είδηση":"News item");
+  let url=r?safeUrl(r.url):(c.url||"#");if(!/^https:\/\//.test(url||""))url="";
+  const outlet=(r&&r.outlet)||c.outlet||"";const st=g?g.stars:(c.stars||3);
+  const meta=[outlet,st+"/5 "+liveStarShortLabel(st,el)].filter(Boolean).join(" · ");
+  const sum=r&&r.summary?cleanLead(cleanSnippet(r.summary)):(c.summary||"");
+  const base=t+"\n"+meta+(url?"\n"+url:"");
+  const text=(m==="full"&&sum)?(base+"\n\n"+sum):base;
+  const copy=m==="full"?text:(url?(t+"\n"+url):base);
+  return {kind:kind,mode:m,title:t,url:url,text:text.replace(/[\u2013\u2014]/g,"-"),copy:copy.replace(/[\u2013\u2014]/g,"-"),preview:m==="full"&&sum?clipTxt(sum,120):"",note:url?"":(el?"Χωρίς δημόσιο σύνδεσμο άρθρου. Κοινοποιείται ο τίτλος.":"No public article link. The headline is shared.")};
  }
  const day=btn.dataset.shareDay;
  const items=(day==="all"?all:all.filter(function(i){return i._date===day})).filter(matchF).filter(function(i){return i.topic===key});
