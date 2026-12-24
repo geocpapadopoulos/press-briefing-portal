@@ -2634,7 +2634,7 @@ function errKey(e){var s=((e&&(e.code||e.error_code))||"")+" "+((e&&e.message)||
  if(s.indexOf("signup")>=0||s.indexOf("not allowed")>=0||s.indexOf("database error")>=0||s.indexOf("422")>=0)return"deny";if(s.indexOf("expired")>=0||s.indexOf("invalid")>=0||s.indexOf("403")>=0)return"code";return"err"}
 function send(){var v=$("em").value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg("bad");return}
  email=v;$("send").disabled=true;$("resend").disabled=true;msg("");
- sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.search}}).then(function(r){$("send").disabled=false;$("resend").disabled=false;
+ sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname+location.search}}).then(function(r){$("send").disabled=false;$("resend").disabled=false;
   if(r.error){msg(errKey(r.error));return}paint();step(true)})}
 function verify(){var c=$("code").value.replace(/\D/g,"");if(c.length<6){msg("code");return}$("verify").disabled=true;msg("");
  sb.auth.verifyOtp({email:email,token:c,type:"email"}).then(function(r){$("verify").disabled=false;if(r.error){msg(errKey(r.error));return}})}
