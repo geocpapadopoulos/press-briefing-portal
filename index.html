@@ -204,7 +204,7 @@ body.briefmode header.mast,body.briefmode .wrap,body.briefmode #foot,body.briefm
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
 figure.chart{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}figure.chart svg{display:block;width:100%;height:auto}figure.chart figcaption{font-size:12px;color:var(--mut);padding:4px 4px 0}
 .dhl{font-size:12.5px;color:var(--ink2);display:flex;gap:8px;align-items:center;margin-top:8px}.dhl .sw{flex:none;width:14px;height:14px;border-radius:3px;background:#d35400}
-.tblw{overflow-x:auto;max-width:100%}.dtbl{width:100%;border-collapse:collapse;font-size:13.5px}.dtbl th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;font-weight:600}.dtbl td{border-bottom:1px solid var(--line);padding:7px 9px;vertical-align:top}.dtbl tr:nth-child(even) td{background:#f8f9fb}
+.tblw{overflow-x:auto;max-width:100%}.dtbl{width:100%;border-collapse:collapse;font-size:13.5px}.dtbl th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-weight:600;white-space:nowrap}.dtbl td{border-bottom:1px solid var(--line);padding:7px 9px;vertical-align:top}.dtbl tr:nth-child(even) td{background:#f8f9fb}
 .cap{font-size:12px;color:var(--mut);margin-top:6px}
 .ddoc .comms{text-align:justify}
 .dsb li{font-weight:600;color:var(--navy)}
@@ -789,22 +789,28 @@ function esc(s){var A=String.fromCharCode(38);return String(s==null?"":s).replac
 function fmt(v,d){var s=Number(v).toFixed(d);var p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p.join(",")}
 function dmy(s){var p=String(s).split("-");return p.length===3?(+p[2])+"."+(+p[1])+"."+p[0]:s}
 function chart(c,idx){
- var W=560,Hh=300,ml=46,mr=16,mt=40,mb=46,pw=W-ml-mr,ph=Hh-mt-mb,pts=(Array.isArray(c.points)?c.points:[]).map(function(p){return Array.isArray(p)?p:[p&&(p.label||p.name||p.x)||"",p&&(p.value!=null?p.value:p.y)]}).filter(function(p){return p[1]!=null&&!isNaN(+p[1])}),n=pts.length,d=c.dec==null?1:c.dec;if(!n)return"";
+ var pts=(Array.isArray(c.points)?c.points:[]).map(function(p){return Array.isArray(p)?p:[p&&(p.label||p.name||p.x)||"",p&&(p.value!=null?p.value:p.y)]}).filter(function(p){return p[1]!=null&&!isNaN(+p[1])}),n=pts.length,d=c.dec==null?1:c.dec;if(!n)return"";
+ var W=560,ml=46,mr=16,mt=40,pw=W-ml-mr,ph=214,step=pw/n,maxCh=Math.max(10,Math.floor(step/7.0));
+ var wrapped=pts.map(function(p){var words=String(p[0]).split(/\s+/),lines=[],cur="";words.forEach(function(w){if(!cur)cur=w;else if((cur+" "+w).length<=maxCh)cur+=" "+w;else{lines.push(cur);cur=w}});if(cur)lines.push(cur);return lines.slice(0,3).map(function(ln,li,arr){return li===arr.length-1&&lines.length>3?ln.slice(0,Math.max(4,maxCh-1))+"…":ln})});
+ var maxLines=Math.max.apply(null,wrapped.map(function(l){return l.length}));
+ var mb=28+maxLines*14,Hh=mt+ph+mb;
  var vals=pts.map(function(p){return +p[1]}),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
- var lo=c.type==="line"?Math.max(0,mn-(mx-mn)*0.6-(mx===mn?1:0)):0,hi=mx+(mx-lo)*0.12;if(hi===lo)hi=lo+1;
+ var lo=c.type==="line"?Math.max(0,mn-(mx-mn)*0.6-(mx===mn?1:0)):0,hi=mx+(mx-lo)*0.14;if(hi===lo)hi=lo+1;
+ if(d===0&&hi-lo<=6){lo=Math.floor(lo);hi=Math.ceil(mx)}
  function y(v){return mt+ph-(v-lo)/(hi-lo)*ph}
- var step=pw/n,o=[];
+ var o=[];
  o.push('<svg class="dchart" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(c.title)+'" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Noto Sans, Arial, sans-serif">');
  o.push('<rect x="0" y="0" width="'+W+'" height="'+Hh+'" fill="#ffffff"/>');
- o.push('<text x="'+ml+'" y="22" font-size="15" font-weight="700" fill="'+NAVY+'">'+esc(c.title)+'</text>');
- o.push('<text x="'+(W-mr)+'" y="22" font-size="12" text-anchor="end" fill="#6b7486">'+esc(c.unit)+'</text>');
- for(var g=0;g<=4;g++){var gv=lo+(hi-lo)*g/4,gy=y(gv);o.push('<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#e3e6ec"/>');o.push('<text x="'+(ml-6)+'" y="'+(gy+4).toFixed(1)+'" font-size="11" text-anchor="end" fill="#6b7486">'+fmt(gv,gv>=100?0:(d>0?1:0))+'</text>')}
+ o.push('<text x="'+ml+'" y="22" font-size="14.5" font-weight="700" fill="'+NAVY+'">'+esc(c.title)+'</text>');
+ o.push('<text x="'+(W-mr)+'" y="22" font-size="11.5" text-anchor="end" fill="#6b7486">'+esc(c.unit)+'</text>');
+ var gSteps=(d===0&&hi-lo<=6)?Math.max(1,Math.round(hi-lo)):4;
+ for(var g=0;g<=gSteps;g++){var gv=lo+(hi-lo)*g/gSteps,gy=y(gv);o.push('<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#e3e6ec"/>');o.push('<text x="'+(ml-6)+'" y="'+(gy+4).toFixed(1)+'" font-size="11" text-anchor="end" fill="#6b7486">'+fmt(gv,(d===0||gv>=100)?0:1)+'</text>')}
  var line=[];
- pts.forEach(function(p,i){var cx=ml+step*i+step/2,v=+p[1],is23=String(p[0])==="2023",col=is23?HL:NAVY,yy=y(v);
+ pts.forEach(function(p,i){var cx=ml+step*i+step/2,v=+p[1],lbl=String(p[0]),is23=lbl==="2023",col=is23?HL:NAVY,yy=y(v);
   if(c.type==="bar"){var bw=Math.min(70,step*0.58);o.push('<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(mt+ph-yy).toFixed(1)+'" rx="3" fill="'+col+'"'+(is23?' stroke="#8a3600" stroke-width="2"':'')+'/>')}
   else line.push([cx,yy,is23,v]);
   o.push('<text x="'+cx.toFixed(1)+'" y="'+(yy-8).toFixed(1)+'" font-size="'+(is23?13:12)+'" text-anchor="middle" font-weight="'+(is23?800:600)+'" fill="'+col+'">'+fmt(v,d)+'</text>');
-  o.push('<text x="'+cx.toFixed(1)+'" y="'+(mt+ph+20)+'" font-size="'+(is23?14:12.5)+'" text-anchor="middle" font-weight="'+(is23?800:500)+'" fill="'+(is23?HL:"#3d4a63")+'">'+esc(p[0])+'</text>')});
+  var lns=wrapped[i];o.push('<text x="'+cx.toFixed(1)+'" y="'+(mt+ph+18)+'" font-size="'+(is23?13:11.5)+'" text-anchor="middle" font-weight="'+(is23?800:500)+'" fill="'+(is23?HL:"#3d4a63")+'">'+lns.map(function(ln,li){return'<tspan x="'+cx.toFixed(1)+'" dy="'+(li===0?0:14)+'">'+esc(ln)+'</tspan>'}).join("")+'</text>')});
  if(line.length){o.push('<polyline fill="none" stroke="'+NAVY+'" stroke-width="2.5" points="'+line.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")+'"/>');
   line.forEach(function(q){o.push('<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(q[2]?7:4.5)+'" fill="'+(q[2]?HL:NAVY)+'" stroke="#fff" stroke-width="1.5"/>')})}
  o.push('<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+(mt+ph)+'" y2="'+(mt+ph)+'" stroke="#9aa3b2"/></svg>');
