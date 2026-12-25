@@ -1341,8 +1341,8 @@ function cyTodayWindow(){
  const tz=(parts.find(function(p){return p.type==="timeZoneName"})||{value:"GMT+2"}).value;
  const m=tz.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
  const off=m?(m[1]+String(m[2]).padStart(2,"0")+":"+(m[3]||"00")):"+02:00";
- const startIso=new Date(cyDay+"T05:00:00"+off).toISOString();
- const endIso=new Date(cyDay+"T21:00:00"+off).toISOString();
+ const startIso=new Date(cyDay+"T04:45:00"+off).toISOString();
+ const endIso=new Date(cyDay+"T21:15:00"+off).toISOString();
  return{day:cyDay,startIso:startIso,endIso:endIso,startMs:Date.parse(startIso),endMs:Date.parse(endIso)};
 }
 function isInCyDayWindow(iso,win){
@@ -1968,7 +1968,7 @@ function renderLive(u){
  const ment=[["Κυβερνητικός Εκπρόσωπος","Κωνσταντίνος Λετυμπιώτης","@letymbiotis","@letymbiotis OR \"Κωνσταντίνος Λετυμπιώτης\" OR \"Κυβερνητικός Εκπρόσωπος\""],["Πρόεδρος της Δημοκρατίας","Νίκος Χριστοδουλίδης","@christodoulides","@Christodulides OR \"Νίκος Χριστοδουλίδης\" OR \"Πρόεδρος της Δημοκρατίας\""]];
  const cyWin=cyTodayWindow();
  const daySafe=safe.filter(function(r){return isInCyDayWindow(r.published_at||r.fetched_at,cyWin)});
- h+='</div><aside class="kl-side"><div class="kl-card kl-ment"><div class="kl-ment-h"><h3>'+esc(el?"Αναφορές":"Mentions")+'</h3><p>'+esc(el?"05:00 έως 21:00 · Ώρα Κύπρου":"05:00 to 21:00 · Cyprus time (cumulative)")+'</p></div>'+
+ h+='</div><aside class="kl-side"><div class="kl-card kl-ment"><div class="kl-ment-h"><h3>'+esc(el?"Αναφορές":"Mentions")+'</h3><p>'+esc(el?"04:45 έως 21:15 · Ώρα Κύπρου":"04:45 to 21:15 · Cyprus time (cumulative)")+'</p></div>'+
   ment.map(function(m){const seenM={};const hits=daySafe.filter(function(r){const t=norm((r.title||"")+" "+(r.summary||""));if(!matchMentKey(t,m[2]))return false;const k=liveNormUrl(r.url||"")||String(r.id);if(seenM[k])return false;seenM[k]=1;return true});const ex=hits[0];
    return '<article><div class="kl-ment-t"><div><p>'+esc(m[0])+'</p><h4>'+esc(m[1])+'</h4></div><span>'+hits.length+'</span></div>'+(ex?'<div class="kl-ment-ex"><button type="button" class="kl-tbtn" data-lopen="'+esc(ex.id)+'">'+esc(ex.title)+'</button><p>'+esc(ex.outlet)+' · '+esc(liveHM(ex.published_at||ex.fetched_at))+'</p></div>':"")+
     '<div class="kl-ment-a"><button type="button" data-lment="'+esc(m[2])+'">'+esc(el?"Δημοσιεύματα":"Posts")+'</button><a href="https://x.com/search?q='+encodeURIComponent("("+m[3]+")")+'&src=typed_query&f=live" target="_blank" rel="noopener noreferrer">'+esc(el?"Αναζήτηση στο X":"Search on X")+'</a></div></article>'}).join("")+'</div>'+
@@ -2652,7 +2652,7 @@ function load(session){if(started)return;started=true;show("loading");$("who").t
   sb.from("briefing_ratings").select("day_date,target_type,target_key,user_email,rating").then(function(x){return x},function(){return{data:[]}}),
   sb.from("briefing_overrides").select("id,day_date,story_id,override_sentiment,updated_by,updated_at").then(function(x){return x},function(){return{data:[]}}),
   sb.from("briefing_bookmarks").select("user_email,day_date,story_id,created_at").then(function(x){return x},function(){return{data:[]}}),
-  (function(){var now=new Date(),cyDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Nicosia"}).format(now),ps=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Nicosia",timeZoneName:"shortOffset"}).formatToParts(now),tz=(ps.find(function(p){return p.type==="timeZoneName"})||{value:"GMT+2"}).value,m=tz.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/),off=m?(m[1]+String(m[2]).padStart(2,"0")+":"+(m[3]||"00")):"+02:00",sIso=new Date(cyDay+"T05:00:00"+off).toISOString(),eIso=new Date(cyDay+"T21:00:00"+off).toISOString();return sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").gte("published_at",sIso).lte("published_at",eIso).order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(1000).then(function(x){return x},function(){return{data:[]}})})(),
+  (function(){var now=new Date(),cyDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Nicosia"}).format(now),ps=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Nicosia",timeZoneName:"shortOffset"}).formatToParts(now),tz=(ps.find(function(p){return p.type==="timeZoneName"})||{value:"GMT+2"}).value,m=tz.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/),off=m?(m[1]+String(m[2]).padStart(2,"0")+":"+(m[3]||"00")):"+02:00",sIso=new Date(cyDay+"T04:45:00"+off).toISOString(),eIso=new Date(cyDay+"T21:15:00"+off).toISOString();return sb.from("briefing_live_feed").select("id,source_type,outlet,title,summary,url,theme,published_at,fetched_at,engagement,is_trending").gte("published_at",sIso).lte("published_at",eIso).order("published_at",{ascending:false,nullsFirst:false}).order("fetched_at",{ascending:false}).limit(1000).then(function(x){return x},function(){return{data:[]}})})(),
   sb.from("briefing_dossiers").select("item_id").then(function(x){return x},function(){return{data:[]}})
  ]).then(function(res){
   var r=res[0],rr=res[1]||{},ov=res[2]||{},bm=res[3]||{},lf=res[4]||{},ds=res[5]||{};
